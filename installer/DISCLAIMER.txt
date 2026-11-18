@@ -1,0 +1,19 @@
+TorahPublishing - M.M. Publishing
+Installation notice
+
+This add-in executes Microsoft Word VBA macros. Macros may modify document
+content, formatting, styles, and footnotes. Keep backups of important documents
+before using it, and review all changes before saving or sharing results.
+
+The publisher does not guarantee that every macro will suit every document.
+Verify compatibility with your desktop Word/Windows environment and fonts.
+You are responsible for reviewing changes and deciding whether to retain them.
+
+This package is unsigned. Install it only if you trust its publisher and source.
+Installation does not override Office security or your organization's policies.
+Some environments require an administrator-approved signed version.
+
+Acknowledgement: I have read this notice, understand that macros can change
+documents, and will keep backups, review changes, and verify compatibility.
+
+This practical installation notice is not a substitute for legal review.

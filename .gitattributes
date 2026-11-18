@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.frx binary
+*.png binary
+*.dotm binary
+*.exe binary
+

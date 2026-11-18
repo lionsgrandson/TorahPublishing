@@ -1,0 +1,13 @@
+# REVIEW TEMPLATE: confirm exact schema and accepted source-build route in SignPath.
+github-build-policies:
+  version: '1.0'
+  disallow_reruns: true
+  runners:
+    require_github_hosted: true
+github-scm-policies:
+  version: '1.0'
+  ruleset_constraints:
+    - allow_bypass_actors: false
+      rules:
+        - type: non_fast_forward
+        - type: deletion

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <office-oxml-file path="TorahPublishing.dotm">
+      <office-macro-sign />
+    </office-oxml-file>
+  </zip-file>
+</artifact-configuration>

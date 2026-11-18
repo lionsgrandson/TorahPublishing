@@ -1,0 +1,137 @@
+"""Source verification and deterministic OOXML assembly. Does not execute VBA."""
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import hashlib
+import io
+import json
+import re
+import xml.etree.ElementTree as ET
+import olefile
+from oletools.olevba import VBA_Parser
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def source_code(text):
+    if 'Attribute VB_Name' in text:
+        text = text[text.index('Attribute VB_Name'):]
+    text = re.sub(r'(?m)^Attribute[^\r\n]*(?:\r?\n)?', '', text)
+    return '\n'.join(line.rstrip() for line in text.replace('\r\n', '\n').splitlines() if line.strip())
+
+
+def source_modules():
+    return {p.name: source_code(p.read_text(encoding='utf-8'))
+            for folder in ('source/vba', 'source/forms')
+            for p in (ROOT / folder).iterdir() if p.suffix in ('.bas', '.cls', '.frm')}
+
+
+def manual_bundle():
+    modules = source_modules()
+    names = ['ToolkitConfig.bas'] + sorted(n for n in modules if n.endswith('.bas') and n != 'ToolkitConfig.bas')
+    pieces = [re.sub(r'(?im)^Option Explicit\s*$', '', modules[n]).strip() for n in names]
+    names_found = re.findall(r'(?im)^\s*(?:(?:Public|Private|Friend|Static)\s+)?(?:Sub|Function)\s+(\w+)', '\n'.join(pieces))
+    if len({n.lower() for n in names_found}) != len(names_found):
+        raise ValueError('Duplicate procedures prevent a safe manual import bundle.')
+    if modules['ThisDocument.cls']:
+        raise ValueError('Manual bundle requires explicit handling of nonempty ThisDocument.')
+    # Legacy NormalToolkit uses implicit variables. Do not add Option Explicit to it.
+    # This changes import organization only, not the procedures or their statements.
+    return 'Attribute VB_Name = "ToolkitAll"\n' + '\n\n'.join(pieces) + '\n'
+
+
+def verify_template(path):
+    path = Path(path)
+    parser = VBA_Parser(str(path))
+    try:
+        actual = {name: source_code(code) for _, _, name, code in parser.extract_macros()}
+    finally:
+        parser.close()
+    expected = source_modules()
+    mode = 'individual-modules'
+    if 'ToolkitAll.bas' in actual:
+        mode = 'manual-consolidated-import'
+        expected = {n: c for n, c in expected.items() if not n.endswith('.bas')}
+        expected['ToolkitAll.bas'] = source_code(manual_bundle())
+    if actual != expected:
+        mismatches = sorted(n for n in actual.keys() | expected.keys() if actual.get(n) != expected.get(n))
+        raise ValueError('Template VBA differs from repository source: ' + ', '.join(mismatches))
+    with ZipFile(path) as z:
+        with olefile.OleFileIO(io.BytesIO(z.read('word/vbaProject.bin'))) as project:
+            for form in ('UserForm1', 'UserForm2', 'frmFileOrder'):
+                raw = (ROOT / 'source/forms' / (form + '.frx')).read_bytes()
+                with olefile.OleFileIO(io.BytesIO(raw[24:])) as resource:
+                    for stream in ('f', 'o'):
+                        if resource.openstream(stream).read() != project.openstream([form, stream]).read():
+                            raise ValueError('Form designer differs from source: ' + form + '/' + stream)
+        for name in z.namelist():
+            if name.endswith('.rels') and any(r.get('TargetMode') == 'External' for r in ET.fromstring(z.read(name))):
+                raise ValueError('External package relationship must be reviewed: ' + name)
+    return {'sha256': digest(path), 'modules': len(actual), 'sourceVerified': True,
+            'designerResourcesVerified': True, 'buildMode': mode}
+
+
+def finalize_template(input_path, output_path):
+    relns = 'http://schemas.openxmlformats.org/package/2006/relationships'
+    ctns = 'http://schemas.openxmlformats.org/package/2006/content-types'
+    with ZipFile(input_path) as z:
+        parts = {n: z.read(n) for n in z.namelist() if not n.startswith(('customUI/', 'docProps/'))}
+    # A new Word template may retain the developer profile's attached-template path.
+    # Keep the public artifact self-contained and omit personal document properties.
+    for name in list(parts):
+        if name.endswith('.rels'):
+            tree = ET.fromstring(parts[name])
+            for node in list(tree):
+                if node.get('TargetMode') == 'External' or 'docProps/' in node.get('Target', '') or node.get('Type', '').endswith('ui/extensibility'):
+                    tree.remove(node)
+            parts[name] = ET.tostring(tree, encoding='utf-8', xml_declaration=True)
+    if 'word/settings.xml' in parts:
+        settings = ET.fromstring(parts['word/settings.xml'])
+        for node in list(settings):
+            if node.tag.endswith('}attachedTemplate'):
+                settings.remove(node)
+        parts['word/settings.xml'] = ET.tostring(settings, encoding='utf-8', xml_declaration=True)
+    rels = ET.fromstring(parts['_rels/.rels'])
+    ET.SubElement(rels, '{%s}Relationship' % relns, {'Id': 'TorahPublishingRibbon',
+                  'Type': 'http://schemas.microsoft.com/office/2007/relationships/ui/extensibility',
+                  'Target': 'customUI/customUI.xml'})
+    parts['_rels/.rels'] = ET.tostring(rels, encoding='utf-8', xml_declaration=True)
+    types = ET.fromstring(parts['[Content_Types].xml'])
+    for node in list(types):
+        if node.get('PartName', '').startswith(('/customUI/', '/docProps/')):
+            types.remove(node)
+    ET.SubElement(types, '{%s}Override' % ctns, {'PartName': '/customUI/customUI.xml', 'ContentType': 'application/xml'})
+    if not any(n.get('Extension') == 'png' for n in types):
+        ET.SubElement(types, '{%s}Default' % ctns, {'Extension': 'png', 'ContentType': 'image/png'})
+    parts['[Content_Types].xml'] = ET.tostring(types, encoding='utf-8', xml_declaration=True)
+    parts['customUI/customUI.xml'] = (ROOT / 'source/ribbon/customUI.xml').read_bytes()
+    parts['customUI/images/publisher-logo.png'] = (ROOT / 'source/assets/publisher-logo.png').read_bytes()
+    image_rels = ET.Element('{%s}Relationships' % relns)
+    ET.SubElement(image_rels, '{%s}Relationship' % relns, {'Id': 'PublisherLogo',
+                  'Type': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image', 'Target': 'images/publisher-logo.png'})
+    parts['customUI/_rels/customUI.xml.rels'] = ET.tostring(image_rels, encoding='utf-8', xml_declaration=True)
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output_path, 'w', compression=ZIP_DEFLATED, compresslevel=9) as z:
+        for name, data in sorted(parts.items()):
+            item = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            item.compress_type = ZIP_DEFLATED
+            item.external_attr = 0o100644 << 16
+            z.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return verify_template(output_path)
+
+
+def source_manifest():
+    folders = ('source', 'installer', 'tools', 'tests', 'signpath', '.github')
+    paths = [p for folder in folders for p in (ROOT / folder).rglob('*')
+             if p.is_file() and '__pycache__' not in p.parts]
+    paths += [ROOT / p for p in ('VERSION', 'requirements-build.txt', 'requirements-build.lock', 'global.json')]
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(paths) if p.exists()}
+
+
+def write_json(path, value):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')

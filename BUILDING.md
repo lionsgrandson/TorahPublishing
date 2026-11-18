@@ -1,0 +1,71 @@
+# Build from source
+
+## Prerequisites
+
+Use a clean Windows development profile, Python 3.14, the .NET SDK pinned by
+`global.json`, and licensed desktop Word. Install `requirements-build.txt` in a
+virtual environment. The installer compiler downloads a hash-pinned Microsoft
+reference-assembly package into ignored build storage and checks its NuGet signatures.
+End users do not need the developer tools.
+
+## VBA template
+
+`python tools/build_word.py` creates a **new** Word template and imports the
+repository's modules and complete forms. It does not use a client DOTM as its
+build seed, install an add-in, edit Normal.dotm or change Trust Center. It refuses
+when VBA project automation is unavailable. Use only an authorized development
+environment; do not weaken recipient macro settings.
+
+After successful import, select this working project's Debug > Compile command
+in Word's VBA editor, verify no compile error and no broken reference, then save
+and close the working template. Record the exact saved file hash and compile
+evidence. The script's import status is not proof that native compilation passed.
+
+The source uses Office/Word/MSForms references supplied by the local Office
+installation. Importing complete user forms adds the Forms reference; inspect
+Tools > References if a reference is unavailable. No Office runtime is redistributed.
+
+### Manual import when programmatic access is unavailable
+
+Run `python tools/build_word.py --prepare-manual` in a fresh checkout/build directory.
+It opens a new template and creates `build/manual-import/ToolkitAll.bas`. In VBE,
+select **WordSourceWorking**, not Normal or an installed add-in. Use File > Import
+to import that BAS and each of the three `source/forms/*.frm` files. Keep each
+FRX alongside its FRM. Compile, save and close the template.
+
+The generated BAS combines standard modules deterministically, preserving their
+procedures and constants. Module headers and Option Explicit directives are
+omitted because the legacy NormalToolkit module contains implicit variables.
+No algorithms are rewritten. The normal automated import retains individual
+modules; verification recognizes both layouts and checks their exact source.
+The generator refuses duplicate procedure names or a nonempty ThisDocument that
+would need additional handling. This manual path is for local development; it
+does not satisfy SignPath's automated hosted-build requirement by itself.
+
+Run `python tools/finalize.py`. It embeds the exact Ribbon/logo, omits personal
+document properties and external attached-template links, normalizes ZIP ordering
+and timestamps, then verifies all source and form data against the repository.
+It writes `out/TorahPublishing.dotm` and a provenance manifest. It rejects an
+unexpected module, changed procedure, form-data difference or external relationship.
+
+## Installer
+
+Run `python tools/build_installer.py` after finalizing the template. It verifies
+the template's source/resources, embeds its SHA-256, and compiles the native C#
+installer with deterministic Roslyn settings. Output and provenance go to `out/`.
+
+Run `python tools/test_reproducible_installer.py --template out/TorahPublishing.dotm`
+to compare two EXE builds of that fixed input. This proves only the installer
+compilation scope, not byte-identical VBA compilation across Word versions.
+
+Run `python tools/test_native.py` for install/update/rollback/removal, locking,
+Word-process detection and acknowledgement checks in disposable fixture paths.
+It uses a harmless test payload and does not install into the user's Word Startup.
+An actual release additionally needs separate recipient Word/runtime testing.
+
+## What is not yet automated
+
+Native Word compilation and qualifying licensed Word provisioning on a GitHub-hosted
+runner remain unresolved. The production-signing workflow deliberately stops there.
+Do not upload an old compiled template and call it a source build. Discuss the
+supported route with SignPath before enabling that workflow.

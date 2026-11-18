@@ -1,0 +1,17 @@
+{
+  "basis": "r9 release",
+  "templateSha256": "9ab35462851b6745b8561d245f5de81e97c8ded501a2ce7925f93e21ccda71b8",
+  "nativeFormHeaderExportBasis": "unlocked r6 working copy",
+  "designerDataBasis": "exact r9 form f/o streams",
+  "formResourceSha256": {
+    "UserForm1": "063abc209efbcefbfacc5d07960f2dace6837f34f2475c89e224538242d60dd2",
+    "UserForm2": "2e57dfc1e5da588e5534a92fa8545e4ac84886765c862c21f398410fc03cabe8",
+    "frmFileOrder": "80182faa743c6ce314d3d6f7bce492aa0dbd60ff7d795966f99bba929b2d0ec5"
+  },
+  "installerChanges": [
+    "Stable AssemblyProduct for signing metadata restrictions",
+    "Manifest identity aligned with existing assembly revision 9"
+  ],
+  "publicationApproved": false,
+  "licenseApproved": false
+}

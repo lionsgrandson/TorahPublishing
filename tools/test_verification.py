@@ -1,0 +1,46 @@
+"""Exercise verification with actual Office artifacts, including tampered copies."""
+import argparse
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
+import io
+import olefile
+from project import ROOT, verify_template, finalize_template, digest, write_json
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--template', required=True, type=Path)
+args = parser.parse_args()
+checks = {}
+checks['source_and_designers_match'] = verify_template(args.template)['sourceVerified']
+with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
+    folder = Path(temporary)
+    with ZipFile(args.template) as z:
+        original = {n: z.read(n) for n in z.namelist()}
+    def package(name, replacements):
+        path = folder / name
+        with ZipFile(path, 'w', ZIP_DEFLATED) as z:
+            for n, content in (original | replacements).items():
+                z.writestr(n, content)
+        return path
+    def refused(path):
+        try:
+            verify_template(path)
+            return False
+        except ValueError:
+            return True
+    external = b'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="bad" Type="test" Target="https://example.invalid/" TargetMode="External"/></Relationships>'
+    checks['external_link_refused'] = refused(package('external.dotm', {'word/_rels/review.xml.rels': external}))
+    binary = io.BytesIO(original['word/vbaProject.bin'])
+    with olefile.OleFileIO(binary, write_mode=True) as ole:
+        stream = ole.openstream(['frmFileOrder', 'f']).read()
+        ole.write_stream(['frmFileOrder', 'f'], stream[:-1] + bytes([stream[-1] ^ 1]))
+    checks['changed_designer_refused'] = refused(package('changed-form.dotm', {'word/vbaProject.bin': binary.getvalue()}))
+    first, second = folder / 'first.dotm', folder / 'second.dotm'
+    finalize_template(args.template, first)
+    finalize_template(args.template, second)
+    checks['deterministic_ooxml_assembly'] = digest(first) == digest(second)
+    with ZipFile(first) as z:
+        checks['personal_document_properties_omitted'] = not any(n.startswith('docProps/') for n in z.namelist())
+assert all(checks.values()), checks
+write_json(ROOT / 'build/verification-test-results.json', {'status': 'PASS', 'checks': checks})
+print('PASS:', len(checks), 'real-artifact source/resource/packaging checks.')

@@ -1,0 +1,14 @@
+/.venv/
+/build/
+/out/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*-private.*
+*-credentials.*
+

@@ -1,0 +1,35 @@
+{
+  "status": "proposed-not-applied",
+  "maintainer": "lionsgrandson",
+  "github": {
+    "repositoryVisibility": "pending-client-approval",
+    "defaultWorkflowPermission": "read",
+    "allowActionsToApprovePullRequests": false,
+    "privateVulnerabilityReporting": true,
+    "protectMainAndReleaseTagsFromForcePushAndDeletion": true,
+    "reviewUntrustedContributionsBeforeMerge": true,
+    "signingEnvironment": "signpath-production",
+    "environmentBranches": ["main"],
+    "environmentReviewer": "lionsgrandson",
+    "mfaEnrollment": "account-owner-action-required",
+    "mfaVerified": false
+  },
+  "signpath": {
+    "projectSlug": "torahpublishing",
+    "trustedBuildSystem": "GitHub.com",
+    "allowedBranch": "main",
+    "requireGithubHostedJobs": true,
+    "artifactConfigurations": {
+      "word-template": "signpath/template.xml",
+      "installer": "signpath/installer.xml"
+    },
+    "signingPolicies": [
+      {"slug": "release-vba", "manualApprovalRequired": true},
+      {"slug": "release-exe", "manualApprovalRequired": true}
+    ],
+    "ciTokenRole": "submitter-only",
+    "ciMayApproveRequests": false,
+    "mfaEnrollment": "account-owner-action-required",
+    "mfaVerified": false
+  }
+}

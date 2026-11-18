@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="TorahPublishingTab" label="TorahPublishing.com">
+        <group id="TPGroup0" label="להכניס הערת שוליים">
+          <button label="Hebrew fnote" imageMso="OutlinePromoteToHeading" id="TPOriginal0_1" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup1" label="מראה מקומות">
+          <button label="(MRM STYLE)" imageMso="DiagramTargetInsertClassic" id="TPOriginal1_0" onAction="TPOriginalAction" size="large" />
+          <box id="TPStack1" boxStyle="vertical">
+            <button label="(+)" imageMso="OutlineMoveUp" id="TPOriginal1_1" onAction="TPOriginalAction" size="normal" />
+            <button label="undo (+-)" imageMso="RecurrenceEdit" id="TPOriginal1_2" onAction="TPOriginalAction" size="normal" />
+            <button label="(-)" imageMso="OutlineMoveDown" id="TPOriginal1_3" onAction="TPOriginalAction" size="normal" />
+          </box>
+          <button label="[MRM STYLE]" imageMso="DiagramTargetInsertClassic" id="TPOriginal1_4" onAction="TPOriginalAction" size="large" />
+          <box id="TPStack5" boxStyle="vertical">
+            <button label="[+]" imageMso="OutlineMoveUp" id="TPOriginal1_5" onAction="TPOriginalAction" size="normal" />
+            <button label="undo [+-]" imageMso="RecurrenceEdit" id="TPOriginal1_6" onAction="TPOriginalAction" size="normal" />
+            <button label="[-]" imageMso="OutlineMoveDown" id="TPOriginal1_7" onAction="TPOriginalAction" size="normal" />
+          </box>
+        </group>
+        <group id="TPGroup3" label="כותרות">
+          <button label="כותרת סימן" imageMso="BlackAndWhiteInverseGrayscale" id="TPOriginal3_0" onAction="TPOriginalAction" size="large" />
+          <button label="כותרת ראשי" imageMso="BlackAndWhiteGrayscale" id="TPOriginal3_1" onAction="TPOriginalAction" size="large" />
+          <button label="כותרת סעיף" imageMso="BlackAndWhiteBlackWithGrayscaleFill" id="TPOriginal3_2" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup4" label="רווח בין שורות">
+          <button label="less space" imageMso="GridSettings" id="TPOriginal4_0" onAction="TPOriginalAction" size="large" />
+          <button label="more space" imageMso="ViewGridlinesFrontPage" id="TPOriginal4_1" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup5" label="לסמן הפניות">
+          <box id="TPReferenceSwitches" boxStyle="vertical">
+            <button label="ON" imageMso="TagMarkComplete" id="TPOriginal5_0" onAction="TPOriginalAction" size="normal" />
+            <button label="OFF" imageMso="Delete" id="TPOriginal5_1" onAction="TPOriginalAction" size="normal" />
+          </box>
+        </group>
+        <group id="TPGroup6" label="להסיר ניקוד וטעמים">
+          <button label="Erase Nikkud" imageMso="QueryUnionQuery" id="TPOriginal6_0" onAction="TPOriginalAction" size="large" />
+          <button label="Erase Taamim" imageMso="VisibilityVisible" id="TPOriginal6_1" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup7" label="גמטריה">
+          <button label="select for gematria" imageMso="EquationMatrixGallery" id="TPOriginal7_0" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup8" label="מיזוג קבצים וסיכום מסמך">
+          <button label="DOC Summary" imageMso="FrameCreateRight" id="TPOriginal8_0" onAction="TPOriginalAction" size="large" />
+          <button label="Merge Files" imageMso="SlidesPerPage9Slides" id="TPOriginal8_1" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPGroup9" label="M.M. Publishing">
+          <button label="TorahPublishing.com" image="PublisherLogo" id="TPOriginal9_0" onAction="TPOriginalAction" size="large" />
+        </group>
+        <group id="TPAdditional" label="Document tools">
+          <menu id="TPToolsMenu" label="More tools" imageMso="FileOpen" size="normal">
+            <button id="TPCombineButton" label="Combine documents" onAction="TPCombine" imageMso="FileOpen" />
+            <button id="TPFootnotesButton" label="Footnotes to inline copy" onAction="TPFootnotes" imageMso="FootnoteInsert" />
+            <button id="TPUsage" label="Usage help" onAction="TPHelp" imageMso="Help" />
+          </menu>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
