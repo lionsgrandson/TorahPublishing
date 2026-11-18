@@ -11,6 +11,32 @@ from oletools.olevba import VBA_Parser
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Exact reviewed frmFileOrder layout only. MS-OFORMS alignment/string padding
+# is undefined and may be rewritten from memory by Word during native import.
+# https://learn.microsoft.com/openspecs/office_file_formats/ms-oforms/622ed335-0723-4491-b271-e4767d7453e3
+# Hash all meaningful bytes after clearing ONLY the documented padding offsets.
+# A changed layout/property is not recognized and still fails strict comparison.
+FORM_PADDING = {
+    'f': (247, (86, 116, 117, 118, 158),
+          '4dbc233a1f783dc426810d9c15da4976e2ee9c89057b4a37bdf8c43bdd7206d3'),
+    'o': (208, (19, 50, 51, 73, 74, 75, 106, 107, 127, 158, 159, 175, 206, 207),
+          '2dce34517b3fffcadcd652c51d433e922fbc34bd0bea06cb332963466dd37d7f')
+}
+
+
+def canonical_designer_stream(form, stream, data):
+    if form != 'frmFileOrder' or stream not in FORM_PADDING:
+        return data
+    size, offsets, expected_hash = FORM_PADDING[stream]
+    if len(data) != size:
+        return data
+    canonical = bytearray(data)
+    for offset in offsets:
+        canonical[offset] = 0
+    if hashlib.sha256(canonical).hexdigest() != expected_hash:
+        return data
+    return bytes(canonical)
+
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -65,13 +91,16 @@ def verify_template(path):
                 raw = (ROOT / 'source/forms' / (form + '.frx')).read_bytes()
                 with olefile.OleFileIO(io.BytesIO(raw[24:])) as resource:
                     for stream in ('f', 'o'):
-                        if resource.openstream(stream).read() != project.openstream([form, stream]).read():
+                        expected_data = canonical_designer_stream(form, stream, resource.openstream(stream).read())
+                        actual_data = canonical_designer_stream(form, stream, project.openstream([form, stream]).read())
+                        if expected_data != actual_data:
                             raise ValueError('Form designer differs from source: ' + form + '/' + stream)
         for name in z.namelist():
             if name.endswith('.rels') and any(r.get('TargetMode') == 'External' for r in ET.fromstring(z.read(name))):
                 raise ValueError('External package relationship must be reviewed: ' + name)
     return {'sha256': digest(path), 'modules': len(actual), 'sourceVerified': True,
-            'designerResourcesVerified': True, 'buildMode': mode}
+            'designerResourcesVerified': True, 'buildMode': mode,
+            'designerComparison': 'Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized.'}
 
 
 def finalize_template(input_path, output_path):
@@ -79,6 +108,18 @@ def finalize_template(input_path, output_path):
     ctns = 'http://schemas.openxmlformats.org/package/2006/content-types'
     with ZipFile(input_path) as z:
         parts = {n: z.read(n) for n in z.namelist() if not n.startswith(('customUI/', 'docProps/'))}
+    # Remove uninitialized padding from form serialization without altering VBA
+    # source/P-code or any form property. Unrecognized layouts are untouched.
+    if 'word/vbaProject.bin' in parts:
+        binary = io.BytesIO(parts['word/vbaProject.bin'])
+        with olefile.OleFileIO(binary, write_mode=True) as project:
+            for form in ('UserForm1', 'UserForm2', 'frmFileOrder'):
+                for stream in ('f', 'o'):
+                    data = project.openstream([form, stream]).read()
+                    canonical = canonical_designer_stream(form, stream, data)
+                    if canonical != data:
+                        project.write_stream([form, stream], canonical)
+        parts['word/vbaProject.bin'] = binary.getvalue()
     # A new Word template may retain the developer profile's attached-template path.
     # Keep the public artifact self-contained and omit personal document properties.
     for name in list(parts):

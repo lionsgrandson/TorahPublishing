@@ -30,8 +30,13 @@ Tools > References if a reference is unavailable. No Office runtime is redistrib
 Run `python tools/build_word.py --prepare-manual` in a fresh checkout/build directory.
 It opens a new template and creates `build/manual-import/ToolkitAll.bas`. In VBE,
 select **WordSourceWorking**, not Normal or an installed add-in. Use File > Import
-to import that BAS and each of the three `source/forms/*.frm` files. Keep each
+to import that BAS and each of the three staged `build/manual-import/*.frm` files. Keep each
 FRX alongside its FRM. Compile, save and close the template.
+
+Git stores text with LF endings. The staging step writes CRLF import files because
+VBE can otherwise treat a form as a standard module and discard its designer.
+Do not import the LF-only repository forms directly. The automated importer also
+checks each imported component's name and type and refuses a mis-imported form.
 
 The generated BAS combines standard modules deterministically, preserving their
 procedures and constants. Module headers and Option Explicit directives are
@@ -47,6 +52,12 @@ document properties and external attached-template links, normalizes ZIP orderin
 and timestamps, then verifies all source and form data against the repository.
 It writes `out/TorahPublishing.dotm` and a provenance manifest. It rejects an
 unexpected module, changed procedure, form-data difference or external relationship.
+
+Word rewrites undefined alignment/string padding during form import. For the exact
+reviewed frmFileOrder layout, finalization clears only specified padding bytes to
+zero and compares every meaningful byte. This is bounded by a layout hash; a
+changed property/layout is not silently normalized. VBA source and P-code are not
+rewritten. See [Microsoft's padding definition](https://learn.microsoft.com/openspecs/office_file_formats/ms-oforms/622ed335-0723-4491-b271-e4767d7453e3).
 
 ## Installer
 

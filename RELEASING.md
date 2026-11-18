@@ -1,12 +1,17 @@
 # Account setup and release approvals
 
-Preparation files are local. No GitHub repository settings, SignPath account,
-secrets, MFA enrollment or production signing policies have been activated.
+The sanitized repository is now private on GitHub. Actions use read-only workflow
+permissions and approved sources with SHA pinning required. Source/native checks
+have passed in GitHub CI. Branch protection and environment required reviewers
+were rejected by GitHub for the current private-repository plan; no upgrade or
+public exposure was made. No SignPath account, secrets, MFA enrollment or
+production signing policy has been activated. An onboarding inquiry has been sent
+without source attachments or access grants; the formal Foundation application remains pending.
 
 1. Obtain and retain the copyright owners' approval for public source, the chosen
    license, each contribution, and the logo/form resources. Activate LICENSE only
    after approval. Update publication flags truthfully; keep approval records private.
-2. Confirm the repository owner/name. Create the repository with this sanitized
+2. The private repository is `lionsgrandson/TorahPublishing`, containing this sanitized
    history. Do not push the parent workspace or its client archives. Protect main
    and release tags against deletion/force pushes; require reviewed workflow changes.
 3. Enable/verify GitHub MFA for every maintainer. The current read-only account
@@ -25,6 +30,9 @@ secrets, MFA enrollment or production signing policies have been activated.
    reviewer and main-only deployment policy. Add secret SIGNPATH_SUBMITTER_TOKEN and
    variables SIGNPATH_ORGANIZATION_ID and SIGNPATH_PROJECT_SLUG. Tokens must be
    created/stored through the owners' accounts, never committed or put in local docs.
+   Set repository variable SIGNPATH_ENVIRONMENT_PROTECTION_VERIFIED only after
+   actual required-reviewer protection is available and verified. The current plan
+   does not supply that protection for this private repository, so do not set it.
 8. Replace the deliberate hosted-builder stop only after a qualifying implementation
    is reviewed. Set SIGNPATH_HOSTED_VBA_READY only then, and record the acceptance
    in PUBLICATION_APPROVAL.json. Every job leading to OSS signing must be hosted by GitHub.

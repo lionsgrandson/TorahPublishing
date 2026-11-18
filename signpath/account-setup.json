@@ -1,18 +1,25 @@
 {
-  "status": "proposed-not-applied",
+  "status": "partially-applied-private-only",
   "maintainer": "lionsgrandson",
   "github": {
-    "repositoryVisibility": "pending-client-approval",
+    "repositoryVisibility": "private",
     "defaultWorkflowPermission": "read",
     "allowActionsToApprovePullRequests": false,
     "privateVulnerabilityReporting": true,
     "protectMainAndReleaseTagsFromForcePushAndDeletion": true,
     "reviewUntrustedContributionsBeforeMerge": true,
     "signingEnvironment": "signpath-production",
-    "environmentBranches": ["main"],
+    "environmentBranches": [
+      "main"
+    ],
     "environmentReviewer": "lionsgrandson",
     "mfaEnrollment": "account-owner-action-required",
-    "mfaVerified": false
+    "mfaVerified": false,
+    "repositoryUrl": "https://github.com/lionsgrandson/TorahPublishing",
+    "shaPinningRequired": true,
+    "allowedActions": "GitHub-owned plus exact pinned SignPath action",
+    "branchProtectionStatus": "unavailable-on-current-private-repository-plan",
+    "environmentReviewerStatus": "required-reviewer-rule-rejected-by-current-plan"
   },
   "signpath": {
     "projectSlug": "torahpublishing",
@@ -24,8 +31,14 @@
       "installer": "signpath/installer.xml"
     },
     "signingPolicies": [
-      {"slug": "release-vba", "manualApprovalRequired": true},
-      {"slug": "release-exe", "manualApprovalRequired": true}
+      {
+        "slug": "release-vba",
+        "manualApprovalRequired": true
+      },
+      {
+        "slug": "release-exe",
+        "manualApprovalRequired": true
+      }
     ],
     "ciTokenRole": "submitter-only",
     "ciMayApproveRequests": false,

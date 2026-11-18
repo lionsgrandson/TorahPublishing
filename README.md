@@ -3,7 +3,7 @@
 Word publishing tools for Hebrew/Torah documents: text and footnote formatting,
 bracket adjustments, gematria and document merging. Windows desktop Word required.
 
-**This repository is a local preparation copy. Public source release and licensing
+**This repository is private preparation. Public source release and licensing
 await the client's approval. No SignPath membership or signed release is claimed.**
 
 The source reflects the existing r9 macro behavior. It includes all 15 VBA modules,
@@ -20,6 +20,10 @@ passwords, Office binaries or private correspondence are included.
 
 Run `python tools/check_repository.py` and, on Windows with the pinned .NET SDK,
 `python tools/test_native.py`. These checks do not install the add-in into Word.
+
+A fresh local template has been built through the staged native Word import and
+compile path and verified against this source. GitHub CI also runs the source and
+native installer checks. This does not establish a hosted automated VBA compiler.
 
 The current signing workflow intentionally stops before requests: SignPath's free
 GitHub OSS route requires GitHub-hosted jobs, while VBA compilation currently needs

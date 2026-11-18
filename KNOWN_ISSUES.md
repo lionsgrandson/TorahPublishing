@@ -9,9 +9,13 @@
 - Clean-recipient Word behavior and Office publisher trust require independent
   testing of the exact final signed artifact.
 - Programmatic VBA build is blocked on the preparation machine by existing Office
-  policy. A manual source-import path is provided; a fresh compiled template has
-  not been completed in this preparation.
+  policy. The staged manual source-import path has now compiled successfully in
+  Word, with source and designer verification. Fresh Word/runtime regression on
+  a separate recipient profile remains required before distribution.
 - The GitHub-hosted VBA compiler/provisioning needed for free SignPath signing is
   unresolved. The release workflow deliberately stops before signing.
 - The current installer notice/UI describe unsigned software. Update and retest
   those messages after actual signing exists, before shipping a signed release.
+- GitHub rejected protected branches and required environment reviewers for this
+  private repository on the current billing plan. Neither was marked configured;
+  production signing stays disabled, and no plan upgrade or public exposure was made.

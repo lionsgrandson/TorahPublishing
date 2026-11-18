@@ -35,6 +35,13 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
         stream = ole.openstream(['frmFileOrder', 'f']).read()
         ole.write_stream(['frmFileOrder', 'f'], stream[:-1] + bytes([stream[-1] ^ 1]))
     checks['changed_designer_refused'] = refused(package('changed-form.dotm', {'word/vbaProject.bin': binary.getvalue()}))
+    padding_binary = io.BytesIO(original['word/vbaProject.bin'])
+    with olefile.OleFileIO(padding_binary, write_mode=True) as ole:
+        stream = bytearray(ole.openstream(['frmFileOrder', 'f']).read())
+        stream[86] ^= 1
+        ole.write_stream(['frmFileOrder', 'f'], bytes(stream))
+    checks['reviewed_alignment_padding_accepted'] = verify_template(package(
+        'padding-only.dotm', {'word/vbaProject.bin': padding_binary.getvalue()}))['designerResourcesVerified']
     first, second = folder / 'first.dotm', folder / 'second.dotm'
     finalize_template(args.template, first)
     finalize_template(args.template, second)

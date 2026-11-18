@@ -11,7 +11,7 @@ jobs:
   sign:
     # No job can start before owner approval and a qualifying hosted Word builder.
     # This workflow has no publishing permission or automatic release/upload step.
-    if: github.ref == 'refs/heads/main' && vars.SIGNPATH_HOSTED_VBA_READY == 'true'
+    if: github.ref == 'refs/heads/main' && vars.SIGNPATH_HOSTED_VBA_READY == 'true' && vars.SIGNPATH_ENVIRONMENT_PROTECTION_VERIFIED == 'true'
     runs-on: windows-2025
     timeout-minutes: 60
     environment: signpath-production

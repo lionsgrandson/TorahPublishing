@@ -2,8 +2,24 @@
 import argparse
 from pathlib import Path
 import re
+import shutil
 import sys
 from project import ROOT, source_modules, write_json, manual_bundle
+
+
+def stage_imports(folder):
+    """VBE's form-designer importer requires native CRLF headers, unlike Git text."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for source_folder in ('source/vba', 'source/forms'):
+        for source in sorted((ROOT / source_folder).iterdir()):
+            target = folder / source.name
+            if source.suffix in ('.bas', '.cls', '.frm'):
+                text = source.read_text(encoding='utf-8')
+                if not text.isascii():
+                    raise ValueError('VBE import encoding needs explicit handling: ' + source.name)
+                target.write_bytes(text.replace('\r\n', '\n').replace('\n', '\r\n').encode('ascii'))
+            elif source.suffix == '.frx':
+                shutil.copyfile(source, target)
 
 
 def main():
@@ -26,13 +42,13 @@ def main():
         report['builtFromBlankTemplate'] = True
         if args.prepare_manual:
             folder = ROOT / 'build/manual-import'
-            folder.mkdir(exist_ok=True)
+            stage_imports(folder)
             (folder / 'ToolkitAll.bas').write_text(manual_bundle(), encoding='ascii', newline='\r\n')
             doc.SaveAs2(str(output), 15)
             word.Visible = True
             leave_open = True
             report.update(status='MANUAL_IMPORT_REQUIRED', workingFile=str(output),
-                          message='Import ToolkitAll.bas and the three full source/forms/*.frm files into THIS project. '
+                          message='Import ToolkitAll.bas and the three staged build/manual-import/*.frm files into THIS project. '
                                   'Do not edit Normal. Use Debug > Compile, save, close, and run finalize.py.')
         else:
             try:
@@ -42,6 +58,8 @@ def main():
                 raise RuntimeError('Word denies programmatic VBA project access. Use an authorized build environment '
                                    'or --prepare-manual. No security setting was changed.') from exc
             project.Name = 'TorahPublishing'
+            imports = ROOT / 'build/word-imports'
+            stage_imports(imports)
             for folder in ('source/vba', 'source/forms'):
                 for source in sorted((ROOT / folder).iterdir()):
                     if source.suffix not in ('.bas', '.cls', '.frm'):
@@ -54,7 +72,10 @@ def main():
                         if code:
                             module.AddFromString(code)
                     else:
-                        project.VBComponents.Import(str(source))
+                        imported = project.VBComponents.Import(str(imports / source.name))
+                        expected_type = 3 if source.suffix == '.frm' else 1
+                        if imported.Type != expected_type or imported.Name != source.stem:
+                            raise RuntimeError('VBE imported the wrong component type/name: ' + source.name)
             if any(reference.IsBroken for reference in project.References):
                 raise RuntimeError('Broken VBA reference; do not release this build.')
             doc.SaveAs2(str(output), 15)
