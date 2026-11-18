@@ -13,8 +13,8 @@
       "main"
     ],
     "environmentReviewer": "lionsgrandson",
-    "mfaEnrollment": "account-owner-action-required",
-    "mfaVerified": false,
+    "mfaEnrollment": "already-enabled-verified-in-Moshe-Chrome-profile-2026-11-18",
+    "mfaVerified": true,
     "repositoryUrl": "https://github.com/lionsgrandson/TorahPublishing",
     "shaPinningRequired": true,
     "allowedActions": "GitHub-owned plus exact pinned SignPath action",

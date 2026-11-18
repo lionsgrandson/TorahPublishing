@@ -14,9 +14,10 @@ without source attachments or access grants; the formal Foundation application r
 2. The private repository is `lionsgrandson/TorahPublishing`, containing this sanitized
    history. Do not push the parent workspace or its client archives. Protect main
    and release tags against deletion/force pushes; require reviewed workflow changes.
-3. Enable/verify GitHub MFA for every maintainer. The current read-only account
-   lookup did not expose MFA state, so it is unverified. The account owner must
-   complete factor enrollment and retain recovery codes privately.
+3. GitHub MFA for the current maintainer, lionsgrandson, was verified as enabled
+   in the account security page using the Moshe Chrome profile on 18 November
+   2026. Verify MFA for any additional maintainers before granting release access.
+   Account owners retain recovery codes privately; none were accessed here.
 4. Resolve the hosted Word build constraint with SignPath, then submit the actual
    public repository, release/download information and honest reputation evidence.
    Membership and inclusion of VBA macro signing in the free program are unconfirmed.
