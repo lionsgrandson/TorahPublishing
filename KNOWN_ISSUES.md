@@ -1,5 +1,8 @@
 # Known limits
 
+- A previous installer-embedded template contained `mc:Ignorable` prefixes no longer declared by XML serialization in `word/settings.xml`. The current source avoids dropping those namespace declarations and rejects this error in verification. The corrected source still requires a **fresh compile and clean Word recipient test** before declaring the incident fixed.
+- Direct DOTM distribution avoids the EXE/SmartScreen layer, **not** Word VBA policy, enterprise macro restrictions or template compatibility problems.
+
 - Some inherited bracket/shrink routines have documented errors on mixed-font
   selections. This source preparation preserves the client's macro behavior.
 - Legacy English-footnote direction/caret handling can vary with document context

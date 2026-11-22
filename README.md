@@ -1,10 +1,24 @@
-# TorahPublishing — source review preparation
+# TorahPublishing — Word VBA add-in
 
 Word publishing tools for Hebrew/Torah documents: text and footnote formatting,
 bracket adjustments, gematria and document merging. Windows desktop Word required.
 
 **This repository is private preparation. Public source release and licensing
 await the client's approval. No SignPath membership or signed release is claimed.**
+
+## Primary client delivery: direct Word template (no EXE)
+
+The preferred release is `TorahPublishing-Word-Addin.zip`, containing the exact compiled `TorahPublishing.dotm`, [step-by-step installation and update instructions](INSTALL_DOTM.md), and its SHA-256 checksum. Users copy the reviewed template into their configured Word Startup folder. There is **no EXE installer** in this delivery.
+
+To produce the package **after** a fresh native Word compile and `python tools/finalize.py`:
+
+```sh
+python tools/package_dotm.py
+```
+
+The source verification rejects invalid OOXML `mc:Ignorable` namespace prefixes, the defect observed in an older embedded installer payload. Distribution requires separate testing of the final `.dotm` in desktop Word on a clean recipient machine; static verification is not runtime acceptance. Word's VBA trust and enterprise policy restrictions remain applicable.
+
+The old EXE source is retained only for backwards compatibility; it is not the recommended download, and signing research does not block manual template distribution.
 
 The source reflects the existing r9 macro behavior. It includes all 15 VBA modules,
 all three complete FRM/FRX forms, Ribbon XML, publisher logo, native installer and

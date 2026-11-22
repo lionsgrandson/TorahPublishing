@@ -6,6 +6,7 @@ import io
 import json
 import re
 import xml.etree.ElementTree as ET
+from xml.dom import minidom
 import olefile
 from oletools.olevba import VBA_Parser
 
@@ -23,6 +24,47 @@ FORM_PADDING = {
           '2dce34517b3fffcadcd652c51d433e922fbc34bd0bea06cb332963466dd37d7f')
 }
 
+
+
+MC_NS = 'http://schemas.openxmlformats.org/markup-compatibility/2006'
+WORD_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+
+
+def validate_ignorable_prefixes(xml_bytes, part_name):
+    """Reject mc:Ignorable prefixes whose xmlns declarations were lost on serialization."""
+    document = minidom.parseString(xml_bytes)
+    try:
+        for node in document.getElementsByTagName('*'):
+            ignored = node.getAttributeNS(MC_NS, 'Ignorable')
+            for prefix in ignored.split():
+                ancestor = node
+                while ancestor is not None and ancestor.nodeType == ancestor.ELEMENT_NODE:
+                    if ancestor.hasAttribute('xmlns:' + prefix):
+                        break
+                    ancestor = ancestor.parentNode
+                else:
+                    raise ValueError(
+                        'Unbound mc:Ignorable namespace prefix ' + prefix + ' in ' + part_name
+                    )
+    finally:
+        document.unlink()
+
+
+def remove_attached_template(xml_bytes):
+    """Remove developer-only attached template without dropping xmlns used by mc:Ignorable."""
+    document = minidom.parseString(xml_bytes)
+    try:
+        root = document.documentElement
+        for node in list(root.childNodes):
+            if (node.nodeType == node.ELEMENT_NODE and node.namespaceURI == WORD_NS
+                    and node.localName == 'attachedTemplate'):
+                root.removeChild(node)
+                node.unlink()
+        output = document.toxml(encoding='utf-8')
+    finally:
+        document.unlink()
+    validate_ignorable_prefixes(output, 'word/settings.xml')
+    return output
 
 def canonical_designer_stream(form, stream, data):
     if form != 'frmFileOrder' or stream not in FORM_PADDING:
@@ -96,6 +138,8 @@ def verify_template(path):
                         if expected_data != actual_data:
                             raise ValueError('Form designer differs from source: ' + form + '/' + stream)
         for name in z.namelist():
+            if name.endswith(('.xml', '.rels')):
+                validate_ignorable_prefixes(z.read(name), name)
             if name.endswith('.rels') and any(r.get('TargetMode') == 'External' for r in ET.fromstring(z.read(name))):
                 raise ValueError('External package relationship must be reviewed: ' + name)
     return {'sha256': digest(path), 'modules': len(actual), 'sourceVerified': True,
@@ -130,11 +174,7 @@ def finalize_template(input_path, output_path):
                     tree.remove(node)
             parts[name] = ET.tostring(tree, encoding='utf-8', xml_declaration=True)
     if 'word/settings.xml' in parts:
-        settings = ET.fromstring(parts['word/settings.xml'])
-        for node in list(settings):
-            if node.tag.endswith('}attachedTemplate'):
-                settings.remove(node)
-        parts['word/settings.xml'] = ET.tostring(settings, encoding='utf-8', xml_declaration=True)
+        parts['word/settings.xml'] = remove_attached_template(parts['word/settings.xml'])
     rels = ET.fromstring(parts['_rels/.rels'])
     ET.SubElement(rels, '{%s}Relationship' % relns, {'Id': 'TorahPublishingRibbon',
                   'Type': 'http://schemas.microsoft.com/office/2007/relationships/ui/extensibility',
@@ -156,6 +196,9 @@ def finalize_template(input_path, output_path):
     parts['customUI/_rels/customUI.xml.rels'] = ET.tostring(image_rels, encoding='utf-8', xml_declaration=True)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    for name, data in parts.items():
+        if name.endswith(('.xml', '.rels')):
+            validate_ignorable_prefixes(data, name)
     with ZipFile(output_path, 'w', compression=ZIP_DEFLATED, compresslevel=9) as z:
         for name, data in sorted(parts.items()):
             item = ZipInfo(name, (1980, 1, 1, 0, 0, 0))

@@ -1,5 +1,9 @@
 # Account setup and release approvals
 
+**Current client distribution choice:** a verified standalone `TorahPublishing.dotm` in `TorahPublishing-Word-Addin.zip`, not an executable installer. Follow [INSTALL_DOTM.md](INSTALL_DOTM.md) and [BUILDING.md](BUILDING.md). Build and verify the exact compiled template, run the namespace regression test, publish its checksum independently, and pass a fresh Windows Word recipient test before distributing. No signing account or GitHub automation is required for this manual path, but Office macro trust / organizational policies still apply.
+
+The remaining signing discussion below is optional future work, not a prerequisite to the manual distribution.
+
 The sanitized repository is now private on GitHub. Actions use read-only workflow
 permissions and approved sources with SHA pinning required. Source/native checks
 have passed in GitHub CI. Branch protection and environment required reviewers
