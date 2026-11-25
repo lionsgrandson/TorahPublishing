@@ -31,6 +31,11 @@ class NativeTests {
             settings[mpolicy]=custom;Check("Conflicting folder policies fail without guessing",()=>Fails(()=>StartupFolders.Resolve(read,root,"16.0")));settings.Clear();
             settings[user]="relative\\folder";Check("Relative startup folder refused",()=>Fails(()=>StartupFolders.Resolve(read,root,"16.0")));
             settings[user]="%TP_UNKNOWN_VARIABLE%\\Word";Check("Unresolved environment variable refused",()=>Fails(()=>StartupFolders.Resolve(read,root,"16.0")));
+            settings[user]="C:relative";Check("Drive-relative startup folder refused",()=>Fails(()=>StartupFolders.Resolve(read,root,"16.0")));
+            settings[user]="\\current-drive";Check("Current-drive rooted startup folder refused",()=>Fails(()=>StartupFolders.Resolve(read,root,"16.0")));settings.Clear();
+            Check("Missing AppData refused",()=>Fails(()=>StartupFolders.Resolve(read,"","16.0")));
+            Check("UNC share accepted as absolute",()=>StartupFolders.FullyQualified(@"\\server\share\startup"));
+            Check("Device path refused",()=>!StartupFolders.FullyQualified(@"\\?\C:\startup"));
             settings[user]="%APPDATA%\\custom";Check("Startup folder environment variables expanded",()=>StartupFolders.Resolve(read,root,"16.0")==Path.Combine(Environment.GetEnvironmentVariable("APPDATA"),"custom"));
             string extracted;
             using(var embedded=new EmbeddedPayload()){extracted=embedded.FilePath;Check("Single EXE contains exact validated Word payload",()=>Engine.Hash(extracted)==BuildInfo.Hash);}

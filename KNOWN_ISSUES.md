@@ -22,3 +22,6 @@
 - GitHub rejected protected branches and required environment reviewers for this
   private repository on the current billing plan. Neither was marked configured;
   production signing stays disabled, and no plan upgrade or public exposure was made.
+
+- Startup path resolution now rejects drive-relative/current-drive paths and missing roaming AppData instead of resolving against the installer's working directory. This is a preventative source fix, not proof of the customer's original path error. Windows CI and clean Word recipient testing are required.
+- Installer internal template and state names remain `TorahPublishing` for backward compatibility. Full artifact renaming requires a tested migration; the visible setup title and product metadata now use TorahPublishingTools.

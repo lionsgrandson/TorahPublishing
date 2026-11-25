@@ -11,7 +11,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 [assembly:System.Reflection.AssemblyTitle("TorahPublishing Word Add-in Setup")]
 [assembly:System.Reflection.AssemblyDescription("Word publishing tools for M.M. Publishing")]
-[assembly:System.Reflection.AssemblyProduct("TorahPublishing")]
+[assembly:System.Reflection.AssemblyProduct("TorahPublishingTools")]
 [assembly:System.Reflection.AssemblyCompany("CodeCrafter")]
 [assembly:System.Reflection.AssemblyVersion("1.1.0.9")]
 [assembly:System.Reflection.AssemblyFileVersion("1.1.0.9")]
@@ -59,7 +59,7 @@ public static class Engine {
     public static void TargetAvailable(string target) {
         if(!File.Exists(target)) return;
         try {using(var file=new FileStream(target,FileMode.Open,FileAccess.Read,FileShare.None)) {}}
-        catch(IOException) {throw new Exception("The installed TorahPublishing add-in is in use. Save your work, close Word, and retry. If no Word window is visible, restart Windows and run setup before opening Word. Your existing add-in was preserved.");}
+        catch(IOException ex) {throw new IOException("Cannot obtain exclusive access to the installed add-in at "+target+". Save your work, close Word, and retry. If no Word window is visible, restart Windows before opening Word. Your existing add-in was preserved. HRESULT: 0x"+ex.HResult.ToString("X8"),ex);}
     }
     public static void CheckDownloaded(string payload) {
         // Reading ADS via Win32 also works on .NET Framework, whose File APIs reject ':' streams.
@@ -124,7 +124,7 @@ public static class Engine {
         string mp=Path.Combine(state,"installed.json"),jp=Path.Combine(state,"transaction.json");if(!File.Exists(mp) && !File.Exists(jp)) return "No managed installation found.";
         using(var gate=new FileStream(Path.Combine(state,"install.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) {
             string target=File.Exists(mp)?Read<Manifest>(mp).target:Read<Journal>(jp).target;
-            if(!Path.IsPathRooted(target) || Path.GetFileName(target)!="TorahPublishing.dotm") throw new Exception("Invalid installation target.");
+            if(!StartupFolders.FullyQualified(target) || Path.GetFileName(target)!="TorahPublishing.dotm") throw new Exception("Invalid installation target.");
             if(File.Exists(mp)) Valid(Read<Manifest>(mp),target);Recover(Path.GetDirectoryName(target),state);
             if(!File.Exists(mp)) return "Interrupted clean install recovered. No installation remains.";
             Manifest m=Read<Manifest>(mp);Valid(m,m.target);
@@ -149,6 +149,11 @@ public static class RegistrySettings {
     }
 }
 public static class StartupFolders {
+    // Path.IsPathRooted accepts drive-relative C:folder and current-drive \\folder paths.
+    public static bool FullyQualified(string path) {
+        if(String.IsNullOrWhiteSpace(path)) return false;
+        return System.Text.RegularExpressions.Regex.IsMatch(path, @"^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+(?:[\\/]|$))") && !path.StartsWith(@"\\?\") && !path.StartsWith(@"\\.\");
+    }
     public static string Resolve(Func<string,string,object> read,string appdata,string version) {
         string enforced=null;
         foreach(string key in new[]{"HKCU\\Software\\Policies\\Microsoft\\Office\\"+version+"\\Word\\Options","HKLM\\Software\\Policies\\Microsoft\\Office\\"+version+"\\Word\\Options","HKCU\\Software\\Microsoft\\Office\\"+version+"\\Word\\Options"}) {
@@ -158,14 +163,15 @@ public static class StartupFolders {
             if(!(setting is string)) throw new Exception("Word's Startup folder setting is not a path string. Please contact support.");
             string raw=((string)setting).Trim().Trim('"');if(raw.Length==0)continue;
             string p=Environment.ExpandEnvironmentVariables(raw);
-            if(!Path.IsPathRooted(p) || p.IndexOf('%')>=0) throw new Exception("Word's configured Startup folder is not a complete path. Please contact support.");
+            if(!FullyQualified(p) || p.IndexOf('%')>=0) throw new Exception("Word's configured Startup folder is not a complete path. Please contact support.");
             p=Path.GetFullPath(p);
             if(!policy)return p;
             if(enforced!=null && !String.Equals(enforced,p,StringComparison.OrdinalIgnoreCase))throw new Exception("Conflicting Word Startup folder policies were found. Please contact your administrator.");
             enforced=p;
         }
         if(enforced!=null)return enforced;
-        return Path.Combine(appdata,"Microsoft","Word","STARTUP");
+        if(!FullyQualified(appdata)) throw new Exception("Windows roaming AppData is unavailable or not an absolute path. Setup cannot safely locate Word Startup.");
+        return Path.GetFullPath(Path.Combine(appdata,"Microsoft","Word","STARTUP"));
     }
 }
 public static class WindowsProcesses {
@@ -234,7 +240,7 @@ public class InstallerForm:Form {
     public Button ChangeAction=new Button();public bool RemoveMode {get;private set;}string installationNotice;
     public void SelectMode(bool remove) {
         RemoveMode=remove;Acknowledge.Checked=false;Proceed.Enabled=false;
-        Text="TorahPublishing "+PackageInfo.Version+" - "+(remove?"Uninstall":"Setup")+" - M.M. Publishing";
+        Text="TorahPublishingTools "+PackageInfo.Version+" - "+(remove?"Uninstall":"Setup")+" - M.M. Publishing";
         Notice.Text=remove?"Uninstall the managed TorahPublishing add-in? Backups and unrelated templates will be retained. Save your work and close Word windows first.\r\n\r\n"+installationNotice:installationNotice;
         Acknowledge.Text=remove?"I confirm that I want to uninstall the managed TorahPublishing add-in.":"I have read the notice, trust this unsigned package, and authorize installation.";
         Proceed.Text=remove?"Uninstall":"Install";ChangeAction.Text=remove?"Install instead":"Uninstall...";
