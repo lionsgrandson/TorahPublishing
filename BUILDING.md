@@ -56,7 +56,21 @@ zero and compares every meaningful byte. This is bounded by a layout hash; a
 changed property/layout is not silently normalized. VBA source and P-code are not
 rewritten. See [Microsoft's padding definition](https://learn.microsoft.com/openspecs/office_file_formats/ms-oforms/622ed335-0723-4491-b271-e4767d7453e3).
 
-## Installer
+## Primary release: installable DOTM without an EXE
+
+After the Word template has been natively compiled and saved, run:
+
+```sh
+python tools/finalize.py
+python -m unittest discover -s tests -p 'test_template_namespace.py'
+python tools/package_dotm.py
+```
+
+This generates `out/TorahPublishing.dotm` and `out/TorahPublishing-Word-Addin.zip`. The ZIP contains the DOTM, [INSTALL_DOTM.md](INSTALL_DOTM.md) and a checksum manifest. Publish the verified SHA-256 through a separate trusted channel. No PowerShell script, native executable, installer self-copy or registry changes are used by this delivery option.
+
+Test the **exact** output DOTM on a clean Windows desktop Word recipient profile before announcing a release. Confirm the Ribbon loads, each essential callback executes on an expendable document, no unexpected prompts occur, and a manual update/remove works. Static ZIP/VBA verification cannot substitute for this check. A damaged older DOTM cannot be cured by simply copying it to Startup; rebuild from the editable Word source.
+
+## Legacy installer (not the preferred client download)
 
 Run `python tools/build_installer.py` after finalizing the template. It verifies
 the template's source/resources, embeds its SHA-256, and compiles the native C#

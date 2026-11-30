@@ -110,6 +110,17 @@ def clean_settings(data):
     return result
 
 
+# Keep the earlier public helper names for existing packaging tests/callers.
+def validate_ignorable_prefixes(xml_bytes, part_name):
+    try:
+        validate_markup_namespaces(xml_bytes, part_name)
+    except ValueError as exc:
+        raise ValueError('Unbound mc:Ignorable namespace prefix: ' + str(exc)) from exc
+
+
+remove_attached_template = clean_settings
+
+
 def verify_template(path):
     path = Path(path)
     parser = VBA_Parser(str(path))

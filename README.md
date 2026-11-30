@@ -38,3 +38,10 @@ An installer signature does not separately sign the embedded VBA project.
 
 The existing public website is [torahpublishing.com](https://torahpublishing.com/).
 Do not assume its download has been updated to this source revision.
+
+## Manual template option
+
+The [manual installation guide](INSTALL_DOTM.md) and `tools/package_dotm.py` remain
+available for deployments that prefer a template ZIP. The current maintainer also
+builds and tests the standalone EXE requested for automated installation and removal.
+Both distributions must use the same source-verified, Word-tested template.
