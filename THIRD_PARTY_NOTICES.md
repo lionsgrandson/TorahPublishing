@@ -1,8 +1,8 @@
 # Dependency and asset review
 
-The publishing macros originated with the client. Public licensing of every
-contribution and the M.M. Publishing logo remains subject to owner confirmation.
-Do not treat availability in an older source ZIP as proof of licensing rights.
+The publishing macros, complete form resources and bundled M.M. Publishing logo
+are published under MIT with the publisher authorization conveyed on 30 November
+2026. The license does not grant trademark rights or imply publisher endorsement.
 
 Build tools are not shipped to end users: Python (PSF license), pywin32 (PSF
 license), oletools/olefile (BSD licenses), the .NET SDK and Microsoft's .NET

@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
-from project import ROOT, source_modules, write_json, manual_bundle
+from project import ROOT, source_modules, write_json
 
 
 def stage_imports(folder):
@@ -43,12 +43,14 @@ def main():
         if args.prepare_manual:
             folder = ROOT / 'build/manual-import'
             stage_imports(folder)
-            (folder / 'ToolkitAll.bas').write_text(manual_bundle(), encoding='ascii', newline='\r\n')
+            if source_modules()['ThisDocument.cls']:
+                raise RuntimeError('Manual import needs explicit handling of nonempty ThisDocument.')
             doc.SaveAs2(str(output), 15)
             word.Visible = True
             leave_open = True
             report.update(status='MANUAL_IMPORT_REQUIRED', workingFile=str(output),
-                          message='Import ToolkitAll.bas and the three staged build/manual-import/*.frm files into THIS project. '
+                          message='Import each staged build/manual-import/*.bas and *.frm file individually into THIS project. '
+                                  'Keep original module names; do not consolidate module-qualified callbacks. '
                                   'Do not edit Normal. Use Debug > Compile, save, close, and run finalize.py.')
         else:
             try:

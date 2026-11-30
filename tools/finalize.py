@@ -7,9 +7,10 @@ from project import ROOT, finalize_template, write_json, source_manifest, digest
 parser = argparse.ArgumentParser()
 parser.add_argument('--input', type=Path, default=ROOT / 'build/WordSourceWorking.dotm')
 parser.add_argument('--output', type=Path, default=ROOT / 'out/TorahPublishing.dotm')
+parser.add_argument('--compile-evidence', type=Path, default=ROOT / 'build/native-compile-evidence.json')
 args = parser.parse_args()
 result = finalize_template(args.input, args.output)
-evidence_path = ROOT / 'build/native-compile-evidence.json'
+evidence_path = args.compile_evidence
 if evidence_path.exists():
     evidence = json.loads(evidence_path.read_text(encoding='utf-8'))
     if evidence.get('nativeCompileVerified') is True and evidence.get('workingTemplateSha256') == digest(args.input):

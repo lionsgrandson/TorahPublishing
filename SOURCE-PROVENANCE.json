@@ -12,6 +12,6 @@
     "Stable AssemblyProduct for signing metadata restrictions",
     "Manifest identity aligned with existing assembly revision 9"
   ],
-  "publicationApproved": false,
-  "licenseApproved": false
+  "publicationApproved": true,
+  "licenseApproved": true
 }

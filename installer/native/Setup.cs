@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly:System.Reflection.AssemblyDescription("Word publishing tools for M.M. Publishing")]
 [assembly:System.Reflection.AssemblyProduct("TorahPublishing")]
 [assembly:System.Reflection.AssemblyCompany("CodeCrafter")]
-[assembly:System.Reflection.AssemblyVersion("1.1.0.9")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.0.9")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.10")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.0.10")]
 
 namespace TorahPublishingSetup {
 public class Manifest {
@@ -266,7 +266,7 @@ public class InstallerForm:Form {
 }
 static class Program {
     [STAThread] static int Main(string[] args) {
-        SetupLog.Add("Installer r9; Windows="+Environment.OSVersion+"; CLR="+Environment.Version+"; 64-bit="+Environment.Is64BitProcess);
+        SetupLog.Add("Installer r10; Windows="+Environment.OSVersion+"; CLR="+Environment.Version+"; 64-bit="+Environment.Is64BitProcess);
         bool remove=Array.IndexOf(args,"/uninstall")>=0,cli=Array.IndexOf(args,"/quiet")>=0;
         if(args.Length>0 && !cli && !(args.Length==1 && remove)) {MessageBox.Show("Open Setup.exe normally, or use /uninstall for removal.","TorahPublishing");return 1;}
         try {

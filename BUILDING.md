@@ -28,24 +28,21 @@ Tools > References if a reference is unavailable. No Office runtime is redistrib
 ### Manual import when programmatic access is unavailable
 
 Run `python tools/build_word.py --prepare-manual` in a fresh checkout/build directory.
-It opens a new template and creates `build/manual-import/ToolkitAll.bas`. In VBE,
-select **WordSourceWorking**, not Normal or an installed add-in. Use File > Import
-to import that BAS and each of the three staged `build/manual-import/*.frm` files. Keep each
-FRX alongside its FRM. Compile, save and close the template.
+It opens a new template and stages CRLF imports in `build/manual-import/`. In VBE,
+select **WordSourceWorking**, not Normal or an installed add-in. Import each of the
+11 BAS files and all three FRM files **one at a time**, keeping each FRX alongside
+its FRM. Do not import the empty ThisDocument.cls as a second class.
+Compile, save and close the working template. Verify the project references only
+VBA, Word, OLE, Office and Microsoft Forms; no existing add-in may supply modules.
 
-Git stores text with LF endings. The staging step writes CRLF import files because
-VBE can otherwise treat a form as a standard module and discard its designer.
-Do not import the LF-only repository forms directly. The automated importer also
-checks each imported component's name and type and refuses a mis-imported form.
+Keep the original module names: Ribbon callbacks explicitly call NormalToolkit.
+The earlier consolidated ToolkitAll import could compile against an installed
+copy but was not self-contained. Consolidated templates are now refused by source
+verification. Manual Word compilation does not meet the hosted-build requirement.
 
-The generated BAS combines standard modules deterministically, preserving their
-procedures and constants. Module headers and Option Explicit directives are
-omitted because the legacy NormalToolkit module contains implicit variables.
-No algorithms are rewritten. The normal automated import retains individual
-modules; verification recognizes both layouts and checks their exact source.
-The generator refuses duplicate procedure names or a nonempty ThisDocument that
-would need additional handling. This manual path is for local development; it
-does not satisfy SignPath's automated hosted-build requirement by itself.
+Git stores text with LF endings. The staging step writes CRLF because VBE can
+otherwise import a form as a standard module and discard its designer. The
+programmatic importer checks each imported component's name and type.
 
 Run `python tools/finalize.py`. It embeds the exact Ribbon/logo, omits personal
 document properties and external attached-template links, normalizes ZIP ordering

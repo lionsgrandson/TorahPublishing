@@ -1,35 +1,40 @@
-# TorahPublishing — source review preparation
+# TorahPublishing
 
-Word publishing tools for Hebrew/Torah documents: text and footnote formatting,
+Word publishing tools for Hebrew and Torah documents: text and footnote formatting,
 bracket adjustments, gematria and document merging. Windows desktop Word required.
 
-**This repository is private preparation. Public source release and licensing
-await the client's approval. No SignPath membership or signed release is claimed.**
-
-The source reflects the existing r9 macro behavior. It includes all 15 VBA modules,
-all three complete FRM/FRX forms, Ribbon XML, publisher logo, native installer and
-build/verification tools. No client documents, old delivery archives, project-viewing
-passwords, Office binaries or private correspondence are included.
+Published under the [MIT license](LICENSE) with the publisher's authorization.
+The repository contains all 15 original VBA modules, three complete FRM/FRX forms,
+Ribbon XML, publisher logo, native installer and build/verification tools.
+No client documents, credentials, private correspondence or Office binaries are included.
 
 - [Build and verify](BUILDING.md)
+- [Installation and removal](INSTALLATION.md)
+- [Known issues and support](KNOWN_ISSUES.md)
 - [Code signing policy](CODE_SIGNING_POLICY.md)
-- [Privacy](PRIVACY.md)
-- [Security](SECURITY.md)
-- [License status](LICENSE-PENDING.md) and [asset/dependency review](THIRD_PARTY_NOTICES.md)
-- [Release and account setup](RELEASING.md)
+- [Privacy](PRIVACY.md) and [security](SECURITY.md)
+- [Dependencies and assets](THIRD_PARTY_NOTICES.md)
+- [Release setup](RELEASING.md)
 
-Run `python tools/check_repository.py` and, on Windows with the pinned .NET SDK,
-`python tools/test_native.py`. These checks do not install the add-in into Word.
+Installer revision 10 fixes a source-packaging defect that dropped XML namespace
+declarations referenced by Word's markup compatibility attributes. Word rejected
+the previous source-built template as corrupt. The builder now preserves those
+namespaces and rejects undefined compatibility prefixes. Fresh builds retain the
+original module names so qualified Ribbon callbacks are self-contained.
 
-A fresh local template has been built through the staged native Word import and
-compile path and verified against this source. GitHub CI also runs the source and
-native installer checks. This does not establish a hosted automated VBA compiler.
+Run `python tools/check_repository.py`, `python tools/test_import_staging.py`,
+`python tools/test_markup_namespaces.py` and `python tools/test_native.py`.
+An actual release also requires a native Word compile, opening the final packaged
+DOTM in Word and testing the exact installer and macros after a Word restart.
 
-The current signing workflow intentionally stops before requests: SignPath's free
-GitHub OSS route requires GitHub-hosted jobs, while VBA compilation currently needs
-desktop Word and a native compile step. This compatibility issue must be resolved
-with SignPath before enabling production signing. Checking a committed DOTM's
-source does not substitute for a qualifying source build on their trusted runner.
+## Signing status
 
-Installer builds are deterministic for a fixed template input. Word VBA rebuilds
-are verified by source/designer equivalence; bit-identical Word output is not claimed.
+No certificate or signed release is claimed. SignPath confirmed that its free
+Foundation program can cover Windows executable signing, but not Word VBA signing.
+VBA signing requires their Advanced offering. Foundation acceptance and a supported
+GitHub-hosted Word build remain unresolved. Signing workflows stay disabled until
+these requirements are met; a local Word build is not presented as a hosted build.
+An installer signature does not separately sign the embedded VBA project.
+
+The existing public website is [torahpublishing.com](https://torahpublishing.com/).
+Do not assume its download has been updated to this source revision.

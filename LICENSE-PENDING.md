@@ -1,10 +1,8 @@
-# License approval pending
+# License status
 
-This local review copy does not grant a new public license to the client's code
-or artwork. The proposed license is in `licensing/MIT.proposed.txt`; it is a draft,
-not an active grant. The copyright owners must approve source publication,
-licensing, contributions and included artwork before a public push or release.
+The MIT license in [LICENSE](LICENSE) is active. The publisher authorized open-source
+publication on 30 November 2026 through the maintainer. Earlier private-preparation
+history retained a proposed license; that pending status no longer applies.
 
-After approval, record its scope outside the public repository, activate the
-approved `LICENSE`, resolve third-party notices, and update PUBLICATION_APPROVAL.json.
-Do not claim SignPath open-source eligibility while those steps are pending.
+Source, complete form resources and bundled artwork are covered by the license.
+No trademark rights or endorsement by the publisher are granted.

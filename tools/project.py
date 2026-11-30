@@ -6,6 +6,7 @@ import io
 import json
 import re
 import xml.etree.ElementTree as ET
+from xml.dom import minidom
 import olefile
 from oletools.olevba import VBA_Parser
 
@@ -69,6 +70,46 @@ def manual_bundle():
     return 'Attribute VB_Name = "ToolkitAll"\n' + '\n\n'.join(pieces) + '\n'
 
 
+def validate_markup_namespaces(data, name):
+    """MC attributes contain prefix strings that ElementTree cannot preserve."""
+    pending = []
+    scopes = []
+    mc = 'http://schemas.openxmlformats.org/markup-compatibility/2006'
+    try:
+        for event, value in ET.iterparse(io.BytesIO(data), events=('start-ns', 'start', 'end')):
+            if event == 'start-ns':
+                pending.append(value)
+            elif event == 'start':
+                scope = dict(scopes[-1]) if scopes else {'xml': 'http://www.w3.org/XML/1998/namespace'}
+                scope.update(pending)
+                pending.clear()
+                scopes.append(scope)
+                for attribute in ('Ignorable', 'MustUnderstand', 'ProcessContent', 'PreserveElements', 'PreserveAttributes'):
+                    for token in value.get('{%s}%s' % (mc, attribute), '').split():
+                        prefix = token.split(':', 1)[0]
+                        if prefix not in scope:
+                            raise ValueError('Undefined markup-compatibility prefix ' + prefix + ' in ' + name)
+            else:
+                scopes.pop()
+    except ET.ParseError as exc:
+        raise ValueError('Invalid package XML: ' + name) from exc
+
+
+def clean_settings(data):
+    # Keep namespace declarations, including ones referenced only in mc:Ignorable.
+    # ElementTree rewrites prefixes/drops unused declarations, corrupting Word's MC.
+    document = minidom.parseString(data)
+    root = document.documentElement
+    for node in list(root.childNodes):
+        if node.namespaceURI == 'http://schemas.openxmlformats.org/wordprocessingml/2006/main' and node.localName == 'attachedTemplate':
+            root.removeChild(node)
+            node.unlink()
+    result = document.toxml(encoding='utf-8')
+    document.unlink()
+    validate_markup_namespaces(result, 'word/settings.xml')
+    return result
+
+
 def verify_template(path):
     path = Path(path)
     parser = VBA_Parser(str(path))
@@ -78,10 +119,6 @@ def verify_template(path):
         parser.close()
     expected = source_modules()
     mode = 'individual-modules'
-    if 'ToolkitAll.bas' in actual:
-        mode = 'manual-consolidated-import'
-        expected = {n: c for n, c in expected.items() if not n.endswith('.bas')}
-        expected['ToolkitAll.bas'] = source_code(manual_bundle())
     if actual != expected:
         mismatches = sorted(n for n in actual.keys() | expected.keys() if actual.get(n) != expected.get(n))
         raise ValueError('Template VBA differs from repository source: ' + ', '.join(mismatches))
@@ -96,6 +133,8 @@ def verify_template(path):
                         if expected_data != actual_data:
                             raise ValueError('Form designer differs from source: ' + form + '/' + stream)
         for name in z.namelist():
+            if name.endswith(('.xml', '.rels')):
+                validate_markup_namespaces(z.read(name), name)
             if name.endswith('.rels') and any(r.get('TargetMode') == 'External' for r in ET.fromstring(z.read(name))):
                 raise ValueError('External package relationship must be reviewed: ' + name)
     return {'sha256': digest(path), 'modules': len(actual), 'sourceVerified': True,
@@ -130,11 +169,7 @@ def finalize_template(input_path, output_path):
                     tree.remove(node)
             parts[name] = ET.tostring(tree, encoding='utf-8', xml_declaration=True)
     if 'word/settings.xml' in parts:
-        settings = ET.fromstring(parts['word/settings.xml'])
-        for node in list(settings):
-            if node.tag.endswith('}attachedTemplate'):
-                settings.remove(node)
-        parts['word/settings.xml'] = ET.tostring(settings, encoding='utf-8', xml_declaration=True)
+        parts['word/settings.xml'] = clean_settings(parts['word/settings.xml'])
     rels = ET.fromstring(parts['_rels/.rels'])
     ET.SubElement(rels, '{%s}Relationship' % relns, {'Id': 'TorahPublishingRibbon',
                   'Type': 'http://schemas.microsoft.com/office/2007/relationships/ui/extensibility',

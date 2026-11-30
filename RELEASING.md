@@ -1,4 +1,17 @@
-# Account setup and release approvals
+# Release and signing setup
+
+Source publication under MIT was authorized on 30 November 2026. No signing service
+acceptance, certificate, production token or signed release is claimed.
+
+SignPath confirmed on 18 November that Foundation does not include VBA signing;
+its Advanced offering is required for DOTM signing. Locally compiled VBA does not
+qualify as a trusted hosted build. The Foundation installer application must disclose
+these facts. Production signing remains blocked. Do not enable the prepared dual
+VBA/EXE workflow as though both were free or the hosted compiler were accepted.
+
+The following historical setup plan identifies the remaining technical controls;
+its earlier client-approval prerequisite is satisfied by the current authorization.
+
 
 The sanitized repository is now private on GitHub. Actions use read-only workflow
 permissions and approved sources with SHA pinning required. Source/native checks
