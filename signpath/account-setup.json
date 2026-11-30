@@ -1,8 +1,8 @@
 {
-  "status": "partially-applied-private-only",
+  "status": "public-source-published-signpath-onboarding-pending",
   "maintainer": "lionsgrandson",
   "github": {
-    "repositoryVisibility": "private",
+    "repositoryVisibility": "public",
     "defaultWorkflowPermission": "read",
     "allowActionsToApprovePullRequests": false,
     "privateVulnerabilityReporting": true,
@@ -18,8 +18,8 @@
     "repositoryUrl": "https://github.com/lionsgrandson/TorahPublishing",
     "shaPinningRequired": true,
     "allowedActions": "GitHub-owned plus exact pinned SignPath action",
-    "branchProtectionStatus": "unavailable-on-current-private-repository-plan",
-    "environmentReviewerStatus": "required-reviewer-rule-rejected-by-current-plan"
+    "branchProtectionStatus": "not-yet-reconfigured-after-publication",
+    "environmentReviewerStatus": "not-yet-reconfigured-after-publication"
   },
   "signpath": {
     "projectSlug": "torahpublishing",
@@ -43,6 +43,8 @@
     "ciTokenRole": "submitter-only",
     "ciMayApproveRequests": false,
     "mfaEnrollment": "account-owner-action-required",
-    "mfaVerified": false
+    "mfaVerified": false,
+    "freeFoundationVbaSigningAvailable": false,
+    "githubHostedVbaBuildAccepted": false
   }
 }

@@ -4,7 +4,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="TorahPublishing-Setup.exe" product-name="TorahPublishing"
+    <pe-file path="TorahPublishing-Setup.exe" product-name="TorahPublishingTools"
              product-version="${version}" file-version="${version}" company-name="CodeCrafter">
       <authenticode-sign />
     </pe-file>
