@@ -1,69 +1,54 @@
 # Release and signing setup
 
-Source publication under MIT was authorized on 30 November 2026. No signing service
-acceptance, certificate, production token or signed release is claimed.
+Source publication under MIT was authorized on 30 November 2026. The current request
+is a tested standalone Windows installer. The manual DOTM ZIP remains an alternative;
+see INSTALLATION.md and INSTALL_DOTM.md. The website download has not been updated.
+No certificate or signed release is claimed.
 
-SignPath confirmed on 18 November that Foundation does not include VBA signing;
-its Advanced offering is required for DOTM signing. Locally compiled VBA does not
-qualify as a trusted hosted build. The Foundation installer application must disclose
-these facts. Production signing remains blocked. Do not enable the prepared dual
-VBA/EXE workflow as though both were free or the hosted compiler were accepted.
+## Current repository controls
 
-The following historical setup plan identifies the remaining technical controls;
-its earlier client-approval prerequisite is satisfied by the current authorization.
+Main requires the hosted `check` status, blocks force pushes/deletion, and applies
+protection to administrators. The signpath-production environment requires review
+by lionsgrandson and permits protected branches only. GitHub MFA was verified for
+this maintainer on 18 November. Actions use read-only permissions and pinned approved
+actions. No signing secrets have been installed.
 
+SIGNPATH_ENVIRONMENT_PROTECTION_VERIFIED is true after verifying those controls.
+SIGNPATH_HOSTED_VBA_READY is false, so the prepared signing workflow cannot run.
+No SignPath acceptance, account MFA, production token or signing request is claimed.
 
-**Current client distribution choice:** a verified standalone `TorahPublishing.dotm` in `TorahPublishing-Word-Addin.zip`, not an executable installer. Follow [INSTALL_DOTM.md](INSTALL_DOTM.md) and [BUILDING.md](BUILDING.md). Build and verify the exact compiled template, run the namespace regression test, publish its checksum independently, and pass a fresh Windows Word recipient test before distributing. No signing account or GitHub automation is required for this manual path, but Office macro trust / organizational policies still apply.
+## Foundation application
 
-The remaining signing discussion below is optional future work, not a prerequisite to the manual distribution.
+The full source and bundled resources are published under MIT with the publisher's
+authorization. Retain that authorization privately and review new contributions
+and assets before publishing. Do not publish the parent workspace or client files.
 
-The sanitized repository is now private on GitHub. Actions use read-only workflow
-permissions and approved sources with SHA pinning required. Source/native checks
-have passed in GitHub CI. Branch protection and environment required reviewers
-were rejected by GitHub for the current private-repository plan; no upgrade or
-public exposure was made. No SignPath account, secrets, MFA enrollment or
-production signing policy has been activated. An onboarding inquiry has been sent
-without source attachments or access grants; the formal Foundation application remains pending.
+SignPath confirmed on 18 November that Foundation covers Windows EXE signing but
+not Word VBA signing; VBA requires their Advanced offering. Locally compiled VBA
+does not meet their hosted-build rule. The prepared Foundation application is for
+EXE review only and discloses this unresolved dependency. Consent to the required
+Code of Conduct and personal-data processing must precede submission. Marketing
+is optional and stays unchecked. No free VBA coverage or accepted builder is claimed.
 
-1. Obtain and retain the copyright owners' approval for public source, the chosen
-   license, each contribution, and the logo/form resources. Activate LICENSE only
-   after approval. Update publication flags truthfully; keep approval records private.
-2. The private repository is `lionsgrandson/TorahPublishing`, containing this sanitized
-   history. Do not push the parent workspace or its client archives. Protect main
-   and release tags against deletion/force pushes; require reviewed workflow changes.
-3. GitHub MFA for the current maintainer, lionsgrandson, was verified as enabled
-   in the account security page using the Moshe Chrome profile on 18 November
-   2026. Verify MFA for any additional maintainers before granting release access.
-   Account owners retain recovery codes privately; none were accessed here.
-4. Resolve the hosted Word build constraint with SignPath, then submit the actual
-   public repository, release/download information and honest reputation evidence.
-   Membership and inclusion of VBA macro signing in the free program are unconfirmed.
-5. After acceptance, enable SignPath MFA, add the GitHub trusted build system,
-   link the project, and restrict source refs/workflows and artifact metadata.
-   Confirm the XML configurations in this directory with the service.
-6. Create `release-vba` and `release-exe` signing policies with **manual approval**.
-   Give CI a submitter role only. Assign approvers separately in the service.
-   Do not give an approval credential to Actions.
-7. Create the `signpath-production` GitHub environment with the agreed human release
-   reviewer and main-only deployment policy. Add secret SIGNPATH_SUBMITTER_TOKEN and
-   variables SIGNPATH_ORGANIZATION_ID and SIGNPATH_PROJECT_SLUG. Tokens must be
-   created/stored through the owners' accounts, never committed or put in local docs.
-   Set repository variable SIGNPATH_ENVIRONMENT_PROTECTION_VERIFIED only after
-   actual required-reviewer protection is available and verified. The current plan
-   does not supply that protection for this private repository, so do not set it.
-8. Replace the deliberate hosted-builder stop only after a qualifying implementation
-   is reviewed. Set SIGNPATH_HOSTED_VBA_READY only then, and record the acceptance
-   in PUBLICATION_APPROVAL.json. Every job leading to OSS signing must be hosted by GitHub.
-9. Build/verify source, compile VBA, sign/verify VBA, compile the EXE embedding that
-   signed template, sign/verify the EXE, and test the exact signed bytes independently.
-   Record source commit, compiler/dependency hashes, requests, signatures and test results.
-10. Publication is a later owner-approved action. This workflow has no release/write
-    permission and does not publish artifacts to the website or GitHub Releases.
+The proposed installer artifact configuration matches AssemblyProduct
+TorahPublishingTools. Confirm the project name, artifact configuration and pipeline
+with SignPath before enabling any requests.
 
-The existing installer notice and UI explicitly describe an unsigned package.
-Before distributing a signed version, update that wording to verified signing
-status and retest. Do not claim signatures or Office trust before verification.
+## Remaining release steps
 
-See [SignPath GitHub checks](https://docs.signpath.io/trusted-build-systems/github),
-[artifact configuration](https://docs.signpath.io/artifact-configuration/reference),
-and [program terms](https://signpath.org/terms).
+1. Obtain Foundation eligibility/build guidance and acceptance. A local template
+   source check is not an accepted hosted compilation pipeline.
+2. After acceptance, configure SignPath MFA and trusted GitHub build provenance.
+   Assign submitter-only CI credentials; each signature needs manual approval.
+3. Implement and review a permitted hosted Word build. Set the hosted-builder gate
+   true only after it exists and SignPath accepts it.
+4. The prepared dual VBA/EXE workflow is a design for a service tier that supports
+   VBA. Do not enable it as though that tier were the free Foundation program.
+5. If VBA signing is obtained separately, sign/verify the final template first,
+   embed its exact bytes/hash, then sign/verify the EXE. An EXE signature does not
+   separately sign or authorize VBA macros.
+6. Retain the source commit, compiler and artifact hashes, signature/request evidence
+   and exact-artifact tests. Test on the recipient's Word/version before calling
+   recipient deployment complete. Publish only verified signing claims.
+
+The workflow has no automatic website/GitHub release publication permission.

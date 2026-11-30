@@ -18,8 +18,9 @@
     "repositoryUrl": "https://github.com/lionsgrandson/TorahPublishing",
     "shaPinningRequired": true,
     "allowedActions": "GitHub-owned plus exact pinned SignPath action",
-    "branchProtectionStatus": "not-yet-reconfigured-after-publication",
-    "environmentReviewerStatus": "not-yet-reconfigured-after-publication"
+    "branchProtectionStatus": "enabled-required-check-strict-no-force-push-no-deletion-enforced-for-admins",
+    "environmentReviewerStatus": "required-reviewer-lionsgrandson-verified",
+    "environmentBranchPolicy": "protected-branches-only"
   },
   "signpath": {
     "projectSlug": "torahpublishing",

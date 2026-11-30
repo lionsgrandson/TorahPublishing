@@ -56,7 +56,7 @@ zero and compares every meaningful byte. This is bounded by a layout hash; a
 changed property/layout is not silently normalized. VBA source and P-code are not
 rewritten. See [Microsoft's padding definition](https://learn.microsoft.com/openspecs/office_file_formats/ms-oforms/622ed335-0723-4491-b271-e4767d7453e3).
 
-## Primary release: installable DOTM without an EXE
+## Manual template ZIP option
 
 After the Word template has been natively compiled and saved, run:
 
