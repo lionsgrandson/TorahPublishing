@@ -17,18 +17,17 @@ its earlier client-approval prerequisite is satisfied by the current authorizati
 
 The remaining signing discussion below is optional future work, not a prerequisite to the manual distribution.
 
-The sanitized repository is now private on GitHub. Actions use read-only workflow
-permissions and approved sources with SHA pinning required. Source/native checks
-have passed in GitHub CI. Branch protection and environment required reviewers
-were rejected by GitHub for the current private-repository plan; no upgrade or
-public exposure was made. No SignPath account, secrets, MFA enrollment or
-production signing policy has been activated. An onboarding inquiry has been sent
-without source attachments or access grants; the formal Foundation application remains pending.
+The sanitized repository is public under MIT. Main requires the hosted `check`
+status, blocks force pushes/deletion, and applies protection to administrators.
+The signpath-production environment requires review by lionsgrandson and permits
+protected branches only. Actions have no signing secret. The hosted Word builder
+remains unavailable, so SIGNPATH_HOSTED_VBA_READY is false and signing cannot run.
+No SignPath account/MFA, acceptance or production signing request is claimed.
 
-1. Obtain and retain the copyright owners' approval for public source, the chosen
+1. Retain the copyright owners' approval (publication authorized on 30 November 2026); review any new assets before publishing. Previously required: obtain approval for public source, the chosen
    license, each contribution, and the logo/form resources. Activate LICENSE only
    after approval. Update publication flags truthfully; keep approval records private.
-2. The private repository is `lionsgrandson/TorahPublishing`, containing this sanitized
+2. The repository is `lionsgrandson/TorahPublishing`, containing this sanitized
    history. Do not push the parent workspace or its client archives. Protect main
    and release tags against deletion/force pushes; require reviewed workflow changes.
 3. GitHub MFA for the current maintainer, lionsgrandson, was verified as enabled
@@ -49,8 +48,7 @@ without source attachments or access grants; the formal Foundation application r
    variables SIGNPATH_ORGANIZATION_ID and SIGNPATH_PROJECT_SLUG. Tokens must be
    created/stored through the owners' accounts, never committed or put in local docs.
    Set repository variable SIGNPATH_ENVIRONMENT_PROTECTION_VERIFIED only after
-   actual required-reviewer protection is available and verified. The current plan
-   does not supply that protection for this private repository, so do not set it.
+   actual required-reviewer protection is available and verified. That required-reviewer protection was enabled and verified after public publication; the variable is now true.
 8. Replace the deliberate hosted-builder stop only after a qualifying implementation
    is reviewed. Set SIGNPATH_HOSTED_VBA_READY only then, and record the acceptance
    in PUBLICATION_APPROVAL.json. Every job leading to OSS signing must be hosted by GitHub.

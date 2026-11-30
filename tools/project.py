@@ -134,6 +134,18 @@ def verify_template(path):
         mismatches = sorted(n for n in actual.keys() | expected.keys() if actual.get(n) != expected.get(n))
         raise ValueError('Template VBA differs from repository source: ' + ', '.join(mismatches))
     with ZipFile(path) as z:
+        if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
+            raise ValueError('Invalid or ambiguous template ZIP package.')
+        if z.read('customUI/customUI.xml') != (ROOT / 'source/ribbon/customUI.xml').read_bytes():
+            raise ValueError('Ribbon differs from repository source.')
+        if z.read('customUI/images/publisher-logo.png') != (ROOT / 'source/assets/publisher-logo.png').read_bytes():
+            raise ValueError('Ribbon logo differs from repository source.')
+        image_relationships = minidom.parseString(z.read('customUI/_rels/customUI.xml.rels'))
+        try:
+            if image_relationships.documentElement.tagName != 'Relationships' or image_relationships.documentElement.namespaceURI != 'http://schemas.openxmlformats.org/package/2006/relationships':
+                raise ValueError('Ribbon image relationships require the Office-compatible default namespace.')
+        finally:
+            image_relationships.unlink()
         with olefile.OleFileIO(io.BytesIO(z.read('word/vbaProject.bin'))) as project:
             for form in ('UserForm1', 'UserForm2', 'frmFileOrder'):
                 raw = (ROOT / 'source/forms' / (form + '.frx')).read_bytes()

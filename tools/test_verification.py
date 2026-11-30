@@ -30,6 +30,11 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
             return True
     external = b'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="bad" Type="test" Target="https://example.invalid/" TargetMode="External"/></Relationships>'
     checks['external_link_refused'] = refused(package('external.dotm', {'word/_rels/review.xml.rels': external}))
+    checks['changed_ribbon_refused'] = refused(package('changed-ribbon.dotm', {
+        'customUI/customUI.xml': original['customUI/customUI.xml'].replace(b'TorahPublishing.com', b'Changed title')}))
+    import xml.etree.ElementTree as ET
+    checks['prefixed_ribbon_image_relationships_refused'] = refused(package('prefixed-ribbon.dotm', {
+        'customUI/_rels/customUI.xml.rels': ET.tostring(ET.fromstring(original['customUI/_rels/customUI.xml.rels']))}))
     binary = io.BytesIO(original['word/vbaProject.bin'])
     with olefile.OleFileIO(binary, write_mode=True) as ole:
         stream = ole.openstream(['frmFileOrder', 'f']).read()
