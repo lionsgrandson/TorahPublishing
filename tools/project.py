@@ -1,6 +1,6 @@
 """Source verification and deterministic OOXML assembly. Does not execute VBA."""
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 import hashlib
 import io
 import json
@@ -136,6 +136,8 @@ def verify_template(path):
     with ZipFile(path) as z:
         if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
             raise ValueError('Invalid or ambiguous template ZIP package.')
+        if any(z.getinfo(n).compress_type != ZIP_STORED for n in z.namelist() if n.startswith('customUI/')):
+            raise ValueError('Ribbon resources must be stored without ZIP compression for Word compatibility.')
         if z.read('customUI/customUI.xml') != (ROOT / 'source/ribbon/customUI.xml').read_bytes():
             raise ValueError('Ribbon differs from repository source.')
         if z.read('customUI/images/publisher-logo.png') != (ROOT / 'source/assets/publisher-logo.png').read_bytes():
@@ -208,9 +210,8 @@ def finalize_template(input_path, output_path):
     parts['[Content_Types].xml'] = ET.tostring(types, encoding='utf-8', xml_declaration=True)
     parts['customUI/customUI.xml'] = (ROOT / 'source/ribbon/customUI.xml').read_bytes()
     parts['customUI/images/publisher-logo.png'] = (ROOT / 'source/assets/publisher-logo.png').read_bytes()
-    # Word's Ribbon resource loader fails to render this tab when its image
-    # relationships use an ns0 prefix, even though the XML is namespace-equivalent.
-    # Keep the default namespace used by Office's own customUI relationship writer.
+    # Keep the default namespace used by Office's customUI relationship writer.
+    # Ribbon resource ZIP compression is handled separately below.
     parts['customUI/_rels/customUI.xml.rels'] = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<Relationships xmlns="' + relns + '"><Relationship Id="PublisherLogo" '
@@ -221,9 +222,13 @@ def finalize_template(input_path, output_path):
     with ZipFile(output_path, 'w', compression=ZIP_DEFLATED, compresslevel=9) as z:
         for name, data in sorted(parts.items()):
             item = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
-            item.compress_type = ZIP_DEFLATED
+            item.compress_type = ZIP_STORED if name.startswith('customUI/') else ZIP_DEFLATED
             item.external_attr = 0o100644 << 16
-            z.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+            # On the tested Word build, deflating these exact Ribbon resources
+            # silently hid the tab while storing them restored it. Preserve the
+            # tested Office package form independently of generic ZIP validity.
+            z.writestr(item, data, compress_type=item.compress_type,
+                       compresslevel=9 if item.compress_type == ZIP_DEFLATED else None)
     return verify_template(output_path)
 
 

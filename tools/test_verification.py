@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import io
 import olefile
 from project import ROOT, verify_template, finalize_template, digest, write_json
@@ -16,11 +16,11 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
     folder = Path(temporary)
     with ZipFile(args.template) as z:
         original = {n: z.read(n) for n in z.namelist()}
-    def package(name, replacements):
+    def package(name, replacements, compress_ribbon=False):
         path = folder / name
         with ZipFile(path, 'w', ZIP_DEFLATED) as z:
             for n, content in (original | replacements).items():
-                z.writestr(n, content)
+                z.writestr(n, content, compress_type=ZIP_STORED if n.startswith('customUI/') and not compress_ribbon else ZIP_DEFLATED)
         return path
     def refused(path):
         try:
@@ -32,6 +32,7 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
     checks['external_link_refused'] = refused(package('external.dotm', {'word/_rels/review.xml.rels': external}))
     checks['changed_ribbon_refused'] = refused(package('changed-ribbon.dotm', {
         'customUI/customUI.xml': original['customUI/customUI.xml'].replace(b'TorahPublishing.com', b'Changed title')}))
+    checks['deflated_ribbon_resources_refused'] = refused(package('deflated-ribbon.dotm', {}, compress_ribbon=True))
     import xml.etree.ElementTree as ET
     checks['prefixed_ribbon_image_relationships_refused'] = refused(package('prefixed-ribbon.dotm', {
         'customUI/_rels/customUI.xml.rels': ET.tostring(ET.fromstring(original['customUI/_rels/customUI.xml.rels']))}))
@@ -54,6 +55,7 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
     with ZipFile(first) as z:
         checks['personal_document_properties_omitted'] = not any(n.startswith('docProps/') for n in z.namelist())
         checks['ribbon_images_use_word_compatible_default_namespace'] = b'<Relationships xmlns=' in z.read('customUI/_rels/customUI.xml.rels')
+        checks['ribbon_resources_stored_without_compression'] = all(z.getinfo(n).compress_type == ZIP_STORED for n in z.namelist() if n.startswith('customUI/'))
 assert all(checks.values()), checks
 write_json(ROOT / 'build/verification-test-results.json', {'status': 'PASS', 'checks': checks})
 print('PASS:', len(checks), 'real-artifact source/resource/packaging checks.')
