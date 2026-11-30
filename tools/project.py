@@ -196,10 +196,14 @@ def finalize_template(input_path, output_path):
     parts['[Content_Types].xml'] = ET.tostring(types, encoding='utf-8', xml_declaration=True)
     parts['customUI/customUI.xml'] = (ROOT / 'source/ribbon/customUI.xml').read_bytes()
     parts['customUI/images/publisher-logo.png'] = (ROOT / 'source/assets/publisher-logo.png').read_bytes()
-    image_rels = ET.Element('{%s}Relationships' % relns)
-    ET.SubElement(image_rels, '{%s}Relationship' % relns, {'Id': 'PublisherLogo',
-                  'Type': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image', 'Target': 'images/publisher-logo.png'})
-    parts['customUI/_rels/customUI.xml.rels'] = ET.tostring(image_rels, encoding='utf-8', xml_declaration=True)
+    # Word's Ribbon resource loader fails to render this tab when its image
+    # relationships use an ns0 prefix, even though the XML is namespace-equivalent.
+    # Keep the default namespace used by Office's own customUI relationship writer.
+    parts['customUI/_rels/customUI.xml.rels'] = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<Relationships xmlns="' + relns + '"><Relationship Id="PublisherLogo" '
+        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+        'Target="images/publisher-logo.png" /></Relationships>').encode('utf-8')
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output_path, 'w', compression=ZIP_DEFLATED, compresslevel=9) as z:

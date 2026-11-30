@@ -48,6 +48,7 @@ with TemporaryDirectory(prefix='verify-', dir=ROOT / 'build') as temporary:
     checks['deterministic_ooxml_assembly'] = digest(first) == digest(second)
     with ZipFile(first) as z:
         checks['personal_document_properties_omitted'] = not any(n.startswith('docProps/') for n in z.namelist())
+        checks['ribbon_images_use_word_compatible_default_namespace'] = b'<Relationships xmlns=' in z.read('customUI/_rels/customUI.xml.rels')
 assert all(checks.values()), checks
 write_json(ROOT / 'build/verification-test-results.json', {'status': 'PASS', 'checks': checks})
 print('PASS:', len(checks), 'real-artifact source/resource/packaging checks.')
