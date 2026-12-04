@@ -153,7 +153,7 @@ workflow fails closed before signing and has no publishing permission.
 
 ## Compatibility check
 
-`COMPATIBILITY.csv` enumerates 576 combinations. Only the available Windows 11 /
+`COMPATIBILITY.csv` enumerates 288 combinations. Only the available Windows 11 /
 Microsoft 365 desktop Word 64-bit / English display / en-US locale / current
 non-elevated token / local-files combination has partial compile/package/fixture
 evidence. Macro UI execution is incomplete. Windows 10, perpetual Word 2024/LTSC

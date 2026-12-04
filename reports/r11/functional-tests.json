@@ -2,16 +2,19 @@
   "unitTests": {
     "status": "PASS",
     "count": 15,
-    "command": "build/qa-venv/Scripts/python -m unittest discover -s tests -v"
+    "failures": [],
+    "errors": [],
+    "skipped": []
   },
   "isolatedDependencyCheck": {
     "status": "PASS",
-    "command": "build/qa-venv/Scripts/python -m pip check",
-    "requirements": "Hash-pinned requirements-build.lock; no system site-packages"
+    "command": "python -m pip check",
+    "requirements": "Hash-pinned isolated build environment",
+    "output": "No broken requirements found.\n"
   },
   "hostPythonDependencyCheck": {
-    "status": "FAIL",
-    "scope": "Unrelated pre-existing shared Python environment; project validation uses the isolated pinned environment"
+    "status": "NOT USED",
+    "scope": "Pre-existing shared Python conflicts were observed; project validation uses the isolated pinned environment"
   },
   "nativeFixtures": {
     "status": "PASS",

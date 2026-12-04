@@ -5,6 +5,7 @@ import itertools
 import json
 import shutil
 import subprocess
+import sys
 from project import ROOT, digest, source_manifest, verify_template, write_json
 
 folder = ROOT / 'reports/r11'
@@ -27,6 +28,7 @@ def clean(value):
 
 
 reports = {
+    'unit-tests.json': 'unit-test-results.json',
     'native-tests.json': 'native-test-results.json',
     'release-artifact-tests.json': 'release-artifact-results.json',
     'unicode-compiled.json': 'compiled-unicode-results.json',
@@ -77,10 +79,17 @@ provenance=dict(release=revision,sourceCommit=commit,workingTreeStatus=subproces
     reproducibleScope='Fixed-input EXE rebuilt twice with identical output basename and bytes. Word VBA bit reproducibility is not claimed.',
     limitations=['Local licensed Word compilation is not an approved hosted build.','Commit identifies reviewed source; report-only follow-up commits may occur without changing artifact bytes.'])
 write_json(folder/'build-provenance.json',clean(provenance))
-checks=dict(unitTests=dict(status='PASS',count=15,command='build/qa-venv/Scripts/python -m unittest discover -s tests -v'),
-    isolatedDependencyCheck=dict(status='PASS',command='build/qa-venv/Scripts/python -m pip check',requirements='Hash-pinned requirements-build.lock; no system site-packages'),
-    hostPythonDependencyCheck=dict(status='FAIL',scope='Unrelated pre-existing shared Python environment; project validation uses the isolated pinned environment'),
-    nativeFixtures=dict(status='PASS',count=50),exactReleaseAssembly=dict(status='PASS',count=12),importChecks=dict(status='PASS',count=12),namespaceChecks=dict(status='PASS',count=9),packageChecks=dict(status='PASS',count=11),signatureVerifierChecks=dict(status='PASS',count=5),runtimeStatus='PASS' if complete else 'NOT TESTED / INCOMPLETE',productionAcceptance='BLOCKED')
+def result_count(name):
+    value=json.loads((folder/name).read_text(encoding='utf-8'))
+    items=value.get('results', value.get('checks'))
+    passed=all(items.values()) if isinstance(items,dict) else all(row.get('status')=='PASS' for row in items)
+    return dict(status='PASS' if passed else 'FAIL',count=len(items))
+
+dependency=subprocess.run([sys.executable,'-m','pip','check'],capture_output=True,encoding='utf-8')
+checks=dict(unitTests=json.loads((folder/'unit-tests.json').read_text(encoding='utf-8')),
+    isolatedDependencyCheck=dict(status='PASS' if dependency.returncode==0 else 'FAIL',command='python -m pip check',requirements='Hash-pinned isolated build environment',output=dependency.stdout),
+    hostPythonDependencyCheck=dict(status='NOT USED',scope='Pre-existing shared Python conflicts were observed; project validation uses the isolated pinned environment'),
+    nativeFixtures=result_count('native-tests.json'),exactReleaseAssembly=result_count('release-artifact-tests.json'),importChecks=result_count('import-staging.json'),namespaceChecks=result_count('markup-namespaces.json'),packageChecks=result_count('package-verification.json'),signatureVerifierChecks=result_count('signature-verifier-tests.json'),runtimeStatus='PASS' if complete else 'NOT TESTED / INCOMPLETE',productionAcceptance='BLOCKED')
 write_json(folder/'functional-tests.json',checks)
 
 # Artifact delivery is local, with hashes and reports. Never publish or sign here.

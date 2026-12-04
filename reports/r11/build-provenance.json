@@ -6,28 +6,13 @@
     "distribution": "unsigned-diagnostic-release-candidate",
     "productionApproved": false
   },
-  "sourceCommit": "7f5873971980ed05911b87e912cd2a8485de2213",
+  "sourceCommit": "9d29139e9bd62ade3d3e0b507b0f3ff8b8ccdc82",
   "workingTreeStatus": [
-    " M reports/r11/COMPATIBILITY.csv",
-    " M reports/r11/antivirus.json",
-    " M reports/r11/environment.json",
-    " M reports/r11/exe-manifest.json",
-    " M reports/r11/hash-lookups.json",
-    " M reports/r11/import-staging.json",
-    " M reports/r11/macro-analysis.json",
-    " M reports/r11/markup-namespaces.json",
-    " M reports/r11/native-compile.json",
-    " M reports/r11/native-tests.json",
-    " M reports/r11/office-bitness.json",
-    " M reports/r11/package-verification.json",
-    " M reports/r11/release-artifact-tests.json",
-    " M reports/r11/reproducibility.json",
-    " M reports/r11/signature-verifier-tests.json",
-    " M reports/r11/signing-status.json",
-    " M reports/r11/unicode-compiled.json",
-    " M reports/r11/vba-references.json",
-    " M reports/r11/word-package-open.json",
-    " M reports/r11/word-runtime.json"
+    " M .github/workflows/ci.yml",
+    " M reports/r11/AUDIT.md",
+    " M tools/write_release_report.py",
+    "?? reports/r11/unit-tests.json",
+    "?? tools/test_suite.py"
   ],
   "sourceFiles": [
     {
@@ -40,7 +25,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "16249eeb70b9dab13f3f93ad9a38219c37a7efee834bda24dd71316895a0a7be"
+      "sha256": "92dfd1438dc6a37604e32112508a24ee0ad0fb702fb7dd16455137e38d8e2cc2"
     },
     {
       "path": ".github/workflows/sign-release.yml",
@@ -327,6 +312,10 @@
       "sha256": "ccedd2f24fd18612adee58bd88b4809ceb758108d38d2c587d891aca8731d07c"
     },
     {
+      "path": "tools/test_suite.py",
+      "sha256": "f8ddd871af2fb7a51a88adba6b21814df47dba18898a7184c155299c9bd6db39"
+    },
+    {
       "path": "tools/test_verification.py",
       "sha256": "1463ea376b4245064f410cc85e98be9e8557edc260a13bf030e154aa80190671"
     },
@@ -340,7 +329,7 @@
     },
     {
       "path": "tools/write_release_report.py",
-      "sha256": "66c166d41b25673ee2054c8335ea2daa1c6f1e2990bf2715d08470a9646a60a8"
+      "sha256": "cbe13673f226ffd7d84d442431752579c7a722c923b79c60c116ff7ec19b07b2"
     },
     {
       "path": "VERSION",
