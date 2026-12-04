@@ -6,15 +6,8 @@
     "distribution": "unsigned-diagnostic-release-candidate",
     "productionApproved": false
   },
-  "sourceCommit": "fba98b18a6f2d6b5fcef50fe8917ed05ec47946d",
-  "workingTreeStatus": [
-    " M source/vba/DeliveryRibbon.bas",
-    " M source/vba/NormalToolkit.bas",
-    " M tools/word_runtime.py",
-    "?? CHANGELOG.md",
-    "?? reports/",
-    "?? tools/write_release_report.py"
-  ],
+  "sourceCommit": "3dda7a37de83efa1c55fb1eb2508a6bcfd7671bb",
+  "workingTreeStatus": [],
   "sourceFiles": {
     ".github/action-pins.json": "f524ead2358442eb2da2688d77811de7be866f491dec1161f5cbffdefbb70c7d",
     ".github/CODEOWNERS": "a5d4533b8e34891cfbbabe83c2bc07ffb2c571cc9870e8e542e1f783ea491046",
