@@ -6,10 +6,28 @@
     "distribution": "unsigned-diagnostic-release-candidate",
     "productionApproved": false
   },
-  "sourceCommit": "bceded529fe04f3877f6ef865340ae776475f802",
+  "sourceCommit": "7f5873971980ed05911b87e912cd2a8485de2213",
   "workingTreeStatus": [
-    " M reports/r11/AUDIT.md",
-    " M tools/write_release_report.py"
+    " M reports/r11/COMPATIBILITY.csv",
+    " M reports/r11/antivirus.json",
+    " M reports/r11/environment.json",
+    " M reports/r11/exe-manifest.json",
+    " M reports/r11/hash-lookups.json",
+    " M reports/r11/import-staging.json",
+    " M reports/r11/macro-analysis.json",
+    " M reports/r11/markup-namespaces.json",
+    " M reports/r11/native-compile.json",
+    " M reports/r11/native-tests.json",
+    " M reports/r11/office-bitness.json",
+    " M reports/r11/package-verification.json",
+    " M reports/r11/release-artifact-tests.json",
+    " M reports/r11/reproducibility.json",
+    " M reports/r11/signature-verifier-tests.json",
+    " M reports/r11/signing-status.json",
+    " M reports/r11/unicode-compiled.json",
+    " M reports/r11/vba-references.json",
+    " M reports/r11/word-package-open.json",
+    " M reports/r11/word-runtime.json"
   ],
   "sourceFiles": [
     {
