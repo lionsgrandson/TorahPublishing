@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": {
+    "UserForm1_native_header": true,
+    "UserForm1_crlf_only": true,
+    "UserForm1_source_preserved": true,
+    "UserForm1_designer_preserved": true,
+    "UserForm2_native_header": true,
+    "UserForm2_crlf_only": true,
+    "UserForm2_source_preserved": true,
+    "UserForm2_designer_preserved": true,
+    "frmFileOrder_native_header": true,
+    "frmFileOrder_crlf_only": true,
+    "frmFileOrder_source_preserved": true,
+    "frmFileOrder_designer_preserved": true
+  }
+}

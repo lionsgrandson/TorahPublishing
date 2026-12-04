@@ -4,10 +4,10 @@ Public Sub ShowExtendedDocumentSummaryBox()
     On Error GoTo Failed
     Dim doc As Document
     Set doc = TPActiveDocument()
-    MsgBox TPDocumentSummary(doc), vbInformation, TP_PRODUCT
+    TPMessageBox TPDocumentSummary(doc), vbInformation, TP_PRODUCT
     Exit Sub
 Failed:
-    MsgBox Err.Description, vbExclamation, TP_PRODUCT
+    TPMessageBox Err.Description, vbExclamation, TP_PRODUCT
 End Sub
 Public Function TPDocumentSummary(ByVal doc As Document) As String
     Dim body As String, i As Long, code As Long, english As String, insideMarkers As Long

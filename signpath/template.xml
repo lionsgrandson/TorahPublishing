@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Advanced-tier review draft only. Foundation does not support VBA signing.
+     No service acceptance, configured account or supported hosted Word build is claimed. -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
     <office-oxml-file path="TorahPublishing.dotm">

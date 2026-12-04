@@ -5,18 +5,18 @@ Public Sub ConvertFootnotesToInlineParentheses()
     On Error GoTo Failed
     Set original = TPActiveDocument()
     If original.Footnotes.Count = 0 Then
-        MsgBox "This document has no footnotes.", vbInformation, TP_PRODUCT
+        TPMessageBox "This document has no footnotes.", vbInformation, TP_PRODUCT
         Exit Sub
     End If
-    If MsgBox("Convert " & original.Footnotes.Count & " footnotes into smaller inline parentheses?" & vbCrLf & _
+    If TPMessageBox("Convert " & original.Footnotes.Count & " footnotes into smaller inline parentheses?" & vbCrLf & _
         "This removes footnotes in a NEW UNSAVED COPY. Your open original stays unchanged." & vbCrLf & _
         "Multiline notes become inline text. Review all formatting and save the copy under a new name.", _
         vbOKCancel + vbExclamation + vbDefaultButton2, TP_PRODUCT) <> vbOK Then Exit Sub
     Set result = TPConvertCopy(original)
-    MsgBox "Converted in a new unsaved copy. Ctrl+Z restores its footnotes. Save with a new name after review.", vbInformation, TP_PRODUCT
+    TPMessageBox "Converted in a new unsaved copy. Ctrl+Z restores its footnotes. Save with a new name after review.", vbInformation, TP_PRODUCT
     Exit Sub
 Failed:
-    MsgBox "Conversion failed: " & Err.Description & vbCrLf & "The original document was not modified.", vbExclamation, TP_PRODUCT
+    TPMessageBox "Conversion failed: " & Err.Description & vbCrLf & "The original document was not modified.", vbExclamation, TP_PRODUCT
 End Sub
 Public Function TPConvertCopy(ByVal original As Document) As Document
     Dim result As Document, fn As Footnote, note As Range, insertion As Range, block As Range

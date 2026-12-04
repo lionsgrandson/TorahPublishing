@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import os
+import json
 import subprocess
 import sys
 from project import ROOT, digest, verify_template, source_manifest, write_json
@@ -24,7 +25,9 @@ def compile_exe(sources, output, payload, main=None, gui=True):
     output.parent.mkdir(parents=True, exist_ok=True)
     info = ROOT / 'build/generated' / ('BuildInfo-' + digest(payload) + '.cs')
     info.parent.mkdir(parents=True, exist_ok=True)
-    info.write_text('namespace TorahPublishingSetup {static class BuildInfo { public const string Hash="' + digest(payload) + '";}}\n', encoding='ascii')
+    release = json.loads((ROOT / 'RELEASE.json').read_text(encoding='utf-8'))
+    version = release['version'] + '.' + str(release['revision'])
+    info.write_text('namespace TorahPublishingSetup {static class BuildInfo { public const string Version="' + version + '"; public const string Hash="' + digest(payload) + '";}}\n', encoding='ascii')
     arguments = ['dotnet', str(csc), '/nologo', '/noconfig', '/nostdlib+',
                  '/target:' + ('winexe' if gui else 'exe'), '/platform:anycpu', '/optimize+',
                  '/deterministic+', '/pathmap:' + str(ROOT) + '=/_/TorahPublishing',

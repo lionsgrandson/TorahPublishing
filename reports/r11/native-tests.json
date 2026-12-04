@@ -1,0 +1,206 @@
+{
+  "architectureBits": 64,
+  "results": [
+    {
+      "test": "Win32 snapshot detects hidden Word process without WMI or tasklist",
+      "status": "PASS"
+    },
+    {
+      "test": "Hidden/preloaded Word with no visible window does not veto setup",
+      "status": "PASS"
+    },
+    {
+      "test": "Visible Word window blocks with actual process ID",
+      "status": "PASS"
+    },
+    {
+      "test": "Default Word startup folder resolved without COM",
+      "status": "PASS"
+    },
+    {
+      "test": "Custom startup folder including Hebrew and spaces honored",
+      "status": "PASS"
+    },
+    {
+      "test": "Configured policy folder takes precedence over user folder",
+      "status": "PASS"
+    },
+    {
+      "test": "Conflicting folder policies fail without guessing",
+      "status": "PASS"
+    },
+    {
+      "test": "Relative startup folder refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Unresolved environment variable refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Drive-relative startup folder refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Current-drive rooted startup folder refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Missing AppData refused",
+      "status": "PASS"
+    },
+    {
+      "test": "UNC share accepted as absolute",
+      "status": "PASS"
+    },
+    {
+      "test": "Device path refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Startup folder environment variables expanded",
+      "status": "PASS"
+    },
+    {
+      "test": "Single EXE contains exact validated Word payload",
+      "status": "PASS"
+    },
+    {
+      "test": "Private extracted payload removed after use",
+      "status": "PASS"
+    },
+    {
+      "test": "Clean native transaction with Hebrew/spaced paths",
+      "status": "PASS"
+    },
+    {
+      "test": "Repeated installation creates no backup",
+      "status": "PASS"
+    },
+    {
+      "test": "Checksum failure preserves installation",
+      "status": "PASS"
+    },
+    {
+      "test": "Upgrade creates verified backup",
+      "status": "PASS"
+    },
+    {
+      "test": "Downgrade refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Edited add-in preserved on update",
+      "status": "PASS"
+    },
+    {
+      "test": "Edited add-in preserved on removal",
+      "status": "PASS"
+    },
+    {
+      "test": "Exclusive install lock",
+      "status": "PASS"
+    },
+    {
+      "test": "Manifest target mismatch refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Legacy duplicate preserved and refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Abandoned upgrade restores payload and manifest",
+      "status": "PASS"
+    },
+    {
+      "test": "Removal keeps unrelated file and backups",
+      "status": "PASS"
+    },
+    {
+      "test": "Repeated removal harmless",
+      "status": "PASS"
+    },
+    {
+      "test": "Unmanaged add-in preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "Removal recovers interrupted clean installation",
+      "status": "PASS"
+    },
+    {
+      "test": "Recovery rejects backup outside backup folder",
+      "status": "PASS"
+    },
+    {
+      "test": "Fresh reinstall after removal",
+      "status": "PASS"
+    },
+    {
+      "test": "Locked payload update fails safely",
+      "status": "PASS"
+    },
+    {
+      "test": "Post-lock recovery preserves previous bytes",
+      "status": "PASS"
+    },
+    {
+      "test": "Native Install disabled until acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "test": "Native acknowledgement enables and disables Install",
+      "status": "PASS"
+    },
+    {
+      "test": "Complete read-only disclaimer present",
+      "status": "PASS"
+    },
+    {
+      "test": "CodeCrafter credit links entire domain",
+      "status": "PASS"
+    },
+    {
+      "test": "Native Cancel and Escape configured",
+      "status": "PASS"
+    },
+    {
+      "test": "Visible Uninstall option is available without accepting installation",
+      "status": "PASS"
+    },
+    {
+      "test": "Uninstall button enters removal mode and resets acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "test": "Removal action enabled only by its own confirmation",
+      "status": "PASS"
+    },
+    {
+      "test": "Switching back restores Install and resets confirmation",
+      "status": "PASS"
+    },
+    {
+      "test": "Removal requires explicit acknowledgement",
+      "status": "PASS"
+    },
+    {
+      "test": "Internet-marked payload refused without deleting stream",
+      "status": "PASS"
+    },
+    {
+      "test": "Unrecognized staged file cannot be overwritten",
+      "status": "PASS"
+    },
+    {
+      "test": "Manifest writes use fresh exclusive staging names",
+      "status": "PASS"
+    },
+    {
+      "test": "Downloaded EXE cannot lose Internet zone through payload extraction",
+      "status": "PASS"
+    }
+  ],
+  "isolatedFixtureDesktop": true
+}

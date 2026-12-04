@@ -16,7 +16,15 @@ No client documents, credentials, private correspondence or Office binaries are 
 - [Dependencies and assets](THIRD_PARTY_NOTICES.md)
 - [Release setup](RELEASING.md)
 
-Installer revision 10 fixes a source-packaging defect that dropped XML namespace
+Revision **1.1.0-r11-unsigned-rc** is an unsigned diagnostic candidate. It preserves
+the native standalone C# installer, embedded DOTM, all 15 VBA components, three
+complete forms and the unchanged Ribbon (25 buttons, one menu, one tab).
+It fixes Hebrew dialogs using MessageBoxW, mixed-font bracket resizing and
+language-dependent built-in heading lookup. Installation staging and downloaded
+container handling are hardened. See [release audit](reports/r11/AUDIT.md) and
+[verified signing options](SIGNING_OPTIONS.md) for actual evidence and blockers.
+
+Installer revision 10 fixed a source-packaging defect that dropped XML namespace
 declarations referenced by Word's markup compatibility attributes. Word rejected
 the previous source-built template as corrupt. The builder now preserves those
 namespaces and rejects undefined compatibility prefixes. Fresh builds retain the
@@ -31,9 +39,11 @@ DOTM in Word and testing the exact installer and macros after a Word restart.
 
 No certificate or signed release is claimed. SignPath confirmed that its free
 Foundation program can cover Windows executable signing, but not Word VBA signing.
-VBA signing requires their Advanced offering. Foundation acceptance and a supported
-GitHub-hosted Word build remain unresolved. Signing workflows stay disabled until
-these requirements are met; a local Word build is not presented as a hosted build.
+VBA signing requires their Advanced offering. The owner reports Foundation rejection
+for insufficient public reputation. Provider-specific commercial OV, Certum and
+Azure configurations are separate; none is enabled or approved. Supported hosted
+Word compilation and independent VBA verification remain unresolved. Signing
+preflight fails closed; a local Word build is not presented as a hosted build.
 An installer signature does not separately sign the embedded VBA project.
 
 The existing public website is [torahpublishing.com](https://torahpublishing.com/).

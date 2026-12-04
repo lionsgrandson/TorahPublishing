@@ -61,9 +61,9 @@ Private Sub btnMerge_Click()
     Next i
     Set result = TPMergePaths(paths)
     Unload Me
-    MsgBox "Documents combined into a new unsaved document. Review formatting before saving.", vbInformation, TP_PRODUCT
+    TPMessageBox "Documents combined into a new unsaved document. Review formatting before saving.", vbInformation, TP_PRODUCT
     Exit Sub
 Failed:
-    MsgBox "Merge failed: " & Err.Description & vbCrLf & "Correct the selection or close this window.", vbExclamation, TP_PRODUCT
+    TPMessageBox "Merge failed: " & Err.Description & vbCrLf & "Correct the selection or close this window.", vbExclamation, TP_PRODUCT
 End Sub
 

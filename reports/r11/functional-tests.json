@@ -1,0 +1,42 @@
+{
+  "unitTests": {
+    "status": "PASS",
+    "count": 15,
+    "command": "build/qa-venv/Scripts/python -m unittest discover -s tests -v"
+  },
+  "isolatedDependencyCheck": {
+    "status": "PASS",
+    "command": "build/qa-venv/Scripts/python -m pip check",
+    "requirements": "Hash-pinned requirements-build.lock; no system site-packages"
+  },
+  "hostPythonDependencyCheck": {
+    "status": "FAIL",
+    "scope": "Unrelated pre-existing shared Python environment; project validation uses the isolated pinned environment"
+  },
+  "nativeFixtures": {
+    "status": "PASS",
+    "count": 50
+  },
+  "exactReleaseAssembly": {
+    "status": "PASS",
+    "count": 12
+  },
+  "importChecks": {
+    "status": "PASS",
+    "count": 12
+  },
+  "namespaceChecks": {
+    "status": "PASS",
+    "count": 9
+  },
+  "packageChecks": {
+    "status": "PASS",
+    "count": 11
+  },
+  "signatureVerifierChecks": {
+    "status": "PASS",
+    "count": 5
+  },
+  "runtimeStatus": "NOT TESTED / INCOMPLETE",
+  "productionAcceptance": "BLOCKED"
+}

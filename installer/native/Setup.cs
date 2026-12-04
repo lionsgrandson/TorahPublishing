@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly:System.Reflection.AssemblyDescription("Word publishing tools for M.M. Publishing")]
 [assembly:System.Reflection.AssemblyProduct("TorahPublishingTools")]
 [assembly:System.Reflection.AssemblyCompany("CodeCrafter")]
-[assembly:System.Reflection.AssemblyVersion("1.1.0.10")]
-[assembly:System.Reflection.AssemblyFileVersion("1.1.0.10")]
+[assembly:System.Reflection.AssemblyVersion("1.1.0.11")]
+[assembly:System.Reflection.AssemblyFileVersion("1.1.0.11")]
 
 namespace TorahPublishingSetup {
 public class Manifest {
@@ -29,11 +29,24 @@ public class Journal {
 }
 public static class Engine {
     static JavaScriptSerializer json = new JavaScriptSerializer();
+    public static void SafePath(string path) {
+        string current=Path.GetFullPath(path);
+        while(!String.IsNullOrEmpty(current)) {
+            if((File.Exists(current) || Directory.Exists(current)) && (File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)
+                throw new IOException("Setup refuses redirected files or directories: "+current+". No template was changed.");
+            current=Path.GetDirectoryName(current);
+        }
+    }
     public static string Hash(string p) { using(var s=File.OpenRead(p)) using(var h=SHA256.Create()) return BitConverter.ToString(h.ComputeHash(s)).Replace("-", "").ToLowerInvariant(); }
     public static T Read<T>(string p) {return json.Deserialize<T>(File.ReadAllText(p));}
     public static void Write(string p,object value) {
-        File.WriteAllText(p+".new",json.Serialize(value),new System.Text.UTF8Encoding(false));
-        if(File.Exists(p)) File.Replace(p+".new",p,null); else File.Move(p+".new",p);
+        SafePath(p);string staged=p+"."+Guid.NewGuid().ToString("N")+".new";
+        try {
+            using(var file=new FileStream(staged,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+            using(var writer=new StreamWriter(file,new System.Text.UTF8Encoding(false)))writer.Write(json.Serialize(value));
+            SafePath(p);
+            if(File.Exists(p)) File.Replace(staged,p,null); else File.Move(staged,p);
+        }finally {if(File.Exists(staged))File.Delete(staged);}
     }
     public static string StateRoot { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MM Publishing", "TorahPublishing");} }
     public static void WordClosed() {
@@ -72,14 +85,22 @@ public static class Engine {
             throw new Exception("Installation manifest does not match this Word Startup folder. No template was changed.");
     }
     public static void Recover(string startup,string state) {
+        SafePath(startup);SafePath(state);SafePath(Path.Combine(state,"transaction.json"));SafePath(Path.Combine(state,"installed.json"));
         string jp=Path.Combine(state,"transaction.json"); if(!File.Exists(jp)) return;
         Journal j=Read<Journal>(jp); string target=Path.Combine(startup,"TorahPublishing.dotm");
+        SafePath(target);SafePath(target+".pending");
         if(!String.Equals(j.target,target,StringComparison.OrdinalIgnoreCase)) throw new Exception("Interrupted installation belongs to another Startup folder. Backups were retained.");
         if(File.Exists(target) && Hash(target)!=j.oldHash && Hash(target)!=j.newHash) throw new Exception("Recovery stopped to preserve an edited add-in.");
         if(j.hadTarget) {
             string root=Path.GetFullPath(Path.Combine(state,"backups"))+Path.DirectorySeparatorChar;
+            SafePath(j.backup);
             if(!Path.GetFullPath(j.backup).StartsWith(root,StringComparison.OrdinalIgnoreCase) || Hash(j.backup)!=j.oldHash) throw new Exception("Recovery backup validation failed.");
-            File.Copy(j.backup,target+".pending",true);
+            if(File.Exists(target+".pending")) {
+                string pendingHash=Hash(target+".pending");
+                if(pendingHash!=j.oldHash && pendingHash!=j.newHash)throw new IOException("Unrecognized staged file was preserved for review.");
+                File.Delete(target+".pending");
+            }
+            File.Copy(j.backup,target+".pending",false);
             if(File.Exists(target)) File.Replace(target+".pending",target,null); else File.Move(target+".pending",target);
         } else if(File.Exists(target)) File.Delete(target);
         string mp=Path.Combine(state,"installed.json");
@@ -87,6 +108,8 @@ public static class Engine {
         if(File.Exists(target+".pending")) File.Delete(target+".pending"); File.Delete(jp);
     }
     public static Manifest Install(string payload,string startup,string state,string version,string expected) {
+        SafePath(startup);SafePath(state);SafePath(Path.Combine(state,"install.lock"));
+        SafePath(Path.Combine(startup,"TorahPublishing.dotm"));SafePath(Path.Combine(startup,"TorahPublishing.dotm.pending"));
         if(File.Exists(Path.Combine(startup,"TorahPublishin.dotm"))) throw new Exception("A legacy TorahPublishin.dotm is still installed. Remove that pilot with its original tools before installing this release; the file was preserved.");
         Version current=new Version(version); CheckDownloaded(payload);
         if(Hash(payload)!=expected) throw new Exception("Package checksum mismatch. Download a fresh package from the sender.");
@@ -94,6 +117,7 @@ public static class Engine {
         using(var gate=new FileStream(Path.Combine(state,"install.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) {
             Directory.CreateDirectory(startup); Recover(startup,state);
             string target=Path.Combine(startup,"TorahPublishing.dotm"),mp=Path.Combine(state,"installed.json"),jp=Path.Combine(state,"transaction.json");
+            if(File.Exists(target+".pending"))throw new IOException("An unrecognized staged template exists. It was preserved; contact support.");
             Manifest prior=File.Exists(mp)?Read<Manifest>(mp):null;
             if(prior!=null) {Valid(prior,target);if(current<new Version(prior.version)) throw new Exception("Downgrades are not supported.");}
             bool had=File.Exists(target); string old="",backup="";
@@ -108,7 +132,7 @@ public static class Engine {
             }
             Write(jp,new Journal{target=target,hadTarget=had,oldHash=old,newHash=expected,backup=backup,priorManifest=prior});
             try {
-                File.Copy(payload,target+".pending",true);
+                File.Copy(payload,target+".pending",false);
                 if(Hash(target+".pending")!=expected) throw new Exception("Staged payload checksum failed.");
                 if(had) File.Replace(target+".pending",target,null);else File.Move(target+".pending",target);
                 if(Hash(target)!=expected) throw new Exception("Installed checksum failed.");
@@ -121,6 +145,7 @@ public static class Engine {
         }
     }
     public static string Remove(string state) {
+        SafePath(state);SafePath(Path.Combine(state,"install.lock"));SafePath(Path.Combine(state,"installed.json"));SafePath(Path.Combine(state,"transaction.json"));
         string mp=Path.Combine(state,"installed.json"),jp=Path.Combine(state,"transaction.json");if(!File.Exists(mp) && !File.Exists(jp)) return "No managed installation found.";
         using(var gate=new FileStream(Path.Combine(state,"install.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) {
             string target=File.Exists(mp)?Read<Manifest>(mp).target:Read<Journal>(jp).target;
@@ -183,6 +208,7 @@ public static class WindowsProcesses {
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool Process32FirstW(IntPtr snapshot,ref Entry entry);
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool Process32NextW(IntPtr snapshot,ref Entry entry);
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+    [DllImport("kernel32.dll")] static extern void SetLastError(uint error);
     delegate bool WindowCallback(IntPtr window,IntPtr param);
     [DllImport("user32.dll",SetLastError=true)] static extern bool EnumWindows(WindowCallback callback,IntPtr param);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
@@ -200,7 +226,12 @@ public static class WindowsProcesses {
     }
     public static HashSet<uint> VisibleProcesses() {
         var ids=new HashSet<uint>();
-        if(!EnumWindows((window,param)=>{uint id;if(IsWindowVisible(window) && GetWindowThreadProcessId(window,out id)!=0)ids.Add(id);return true;},IntPtr.Zero))throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        // .NET Framework does not clear native last-error before P/Invoke. An empty
+        // desktop can return zero without an error; do not reuse snapshot's ERROR_NO_MORE_FILES.
+        SetLastError(0);
+        if(!EnumWindows((window,param)=>{uint id;if(IsWindowVisible(window) && GetWindowThreadProcessId(window,out id)!=0)ids.Add(id);return true;},IntPtr.Zero)) {
+            int error=Marshal.GetLastWin32Error();if(error!=0)throw new System.ComponentModel.Win32Exception(error);
+        }
         return ids;
     }
 }
@@ -218,6 +249,9 @@ public static class SetupLog {
 public sealed class EmbeddedPayload:IDisposable {
     public string FilePath {get;private set;}string folder;
     public EmbeddedPayload() {
+        // Extraction must not discard the download provenance of the containing EXE.
+        // Keep the existing Internet-zone refusal; never remove a Zone.Identifier stream.
+        Engine.CheckDownloaded(System.Reflection.Assembly.GetExecutingAssembly().Location);
         folder=Path.Combine(Path.GetTempPath(),"TorahPublishing-setup-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);FilePath=Path.Combine(folder,"TorahPublishing.dotm");
         try {
             using(var output=new FileStream(FilePath,FileMode.CreateNew,FileAccess.Write,FileShare.None))PackageInfo.CopyPayload(output);
@@ -272,7 +306,7 @@ public class InstallerForm:Form {
 }
 static class Program {
     [STAThread] static int Main(string[] args) {
-        SetupLog.Add("Installer r10; Windows="+Environment.OSVersion+"; CLR="+Environment.Version+"; 64-bit="+Environment.Is64BitProcess);
+        SetupLog.Add("Installer r11; Windows="+Environment.OSVersion+"; CLR="+Environment.Version+"; 64-bit="+Environment.Is64BitProcess);
         bool remove=Array.IndexOf(args,"/uninstall")>=0,cli=Array.IndexOf(args,"/quiet")>=0;
         if(args.Length>0 && !cli && !(args.Length==1 && remove)) {MessageBox.Show("Open Setup.exe normally, or use /uninstall for removal.","TorahPublishing");return 1;}
         try {
@@ -301,9 +335,18 @@ static class Program {
         string startup=Engine.Startup();Engine.WordClosed();
         Directory.CreateDirectory(Engine.StateRoot);
         string self=System.Reflection.Assembly.GetExecutingAssembly().Location, tool=Path.Combine(Engine.StateRoot,"TorahPublishing-Setup.exe");
-        if(!String.Equals(self,tool,StringComparison.OrdinalIgnoreCase)) File.Copy(self,tool,true);
-        File.WriteAllText(Path.Combine(Engine.StateRoot,"Remove.cmd"),"@echo off\r\n\"%~dp0TorahPublishing-Setup.exe\" /uninstall\r\n");
         Manifest m=Engine.Install(payload.FilePath,startup,Engine.StateRoot,PackageInfo.Version,PackageInfo.Hash);SetupLog.Add("Installation successful: "+m.target+" SHA256="+m.sha256);
+        // Failed installation must not replace the previous removal program.
+        if(!String.Equals(self,tool,StringComparison.OrdinalIgnoreCase)) {
+            Engine.SafePath(tool);string staged=tool+"."+Guid.NewGuid().ToString("N")+".pending";
+            try {
+                File.Copy(self,staged,false);
+                if(Engine.Hash(staged)!=Engine.Hash(self))throw new IOException("Removal tool checksum failed.");
+                if(File.Exists(tool))File.Replace(staged,tool,null);else File.Move(staged,tool);
+            }finally {if(File.Exists(staged))File.Delete(staged);}
+        }
+        string removal=Path.Combine(Engine.StateRoot,"Remove.cmd");Engine.SafePath(removal);
+        if(!File.Exists(removal))File.WriteAllText(removal,"@echo off\r\n\"%~dp0TorahPublishing-Setup.exe\" /uninstall\r\n",new System.Text.UTF8Encoding(false));
         return "Installed TorahPublishing "+m.version+". Restart Word and open an ordinary document. Office macro policy still applies.\r\n\r\nRemove later with: "+Path.Combine(Engine.StateRoot,"Remove.cmd")+"\r\n\r\nDeveloped by CodeCrafter - https://mosheschwartzberg.com/";
         }
     }

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": {
+    "mc_prefixes_preserved": true,
+    "attached_template_removed": true,
+    "other_settings_preserved": true,
+    "repeat_cleanup_stable": true,
+    "previous_elementtree_corruption_rejected": true,
+    "undeclared_prefix_rejected": true,
+    "malformed_xml_rejected": true,
+    "nested_namespace_scopes_supported": true,
+    "out_of_scope_namespace_rejected": true
+  }
+}
