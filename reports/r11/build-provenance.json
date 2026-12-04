@@ -6,14 +6,8 @@
     "distribution": "unsigned-diagnostic-release-candidate",
     "productionApproved": false
   },
-  "sourceCommit": "9d29139e9bd62ade3d3e0b507b0f3ff8b8ccdc82",
-  "workingTreeStatus": [
-    " M .github/workflows/ci.yml",
-    " M reports/r11/AUDIT.md",
-    " M tools/write_release_report.py",
-    "?? reports/r11/unit-tests.json",
-    "?? tools/test_suite.py"
-  ],
+  "sourceCommit": "38a9dc4d8efd642452619760a8c2dad631a8932b",
+  "workingTreeStatus": [],
   "sourceFiles": [
     {
       "path": ".github/action-pins.json",
