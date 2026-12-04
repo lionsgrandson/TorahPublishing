@@ -6,10 +6,13 @@ from project import ROOT, verify_template, write_json
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--template', required=True, type=Path)
+parser.add_argument('--output-name', default='TorahPublishing-Setup.exe')
 args = parser.parse_args()
 verification = verify_template(args.template)
 sources = [ROOT / 'installer/native' / n for n in ('Setup.cs', 'PackageInfo.cs')]
-results = [compile_exe(sources, ROOT / 'build/reproducibility' / label / 'TorahPublishing-Setup.exe', args.template)
+if Path(args.output_name).name != args.output_name:
+    parser.error('--output-name must be a basename')
+results = [compile_exe(sources, ROOT / 'build/reproducibility' / label / args.output_name, args.template)
            for label in ('first', 'second')]
 assert results[0]['sha256'] == results[1]['sha256'], 'Compiler output is not reproducible.'
 report = {'status': 'PASS', 'sameExeSha256': results[0]['sha256'],

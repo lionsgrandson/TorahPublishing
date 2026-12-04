@@ -6,7 +6,7 @@ class NativeTests {
     static bool Fails(Action action) {try {action();return false;}catch{return true;}}
     static Manifest Install(string version,string p,string hash) {return Engine.Install(p,startup,state,version,hash);}
     [STAThread] static int Main(string[] args) {
-        root=Path.GetFullPath(args[0]);Directory.CreateDirectory(root);startup=Path.Combine(root,"startup עברית with spaces");state=Path.Combine(root,"state");Directory.CreateDirectory(startup);
+        root=Path.GetFullPath(args[0]);Directory.CreateDirectory(root);startup=Path.Combine(root,"startup Ãƒâ€”Ã‚Â¢Ãƒâ€”Ã¢â‚¬ËœÃƒâ€”Ã‚Â¨Ãƒâ€”Ã¢â€žÂ¢Ãƒâ€”Ã‚Âª with spaces");state=Path.Combine(root,"state");Directory.CreateDirectory(startup);
         p1=Path.Combine(root,"v1.bin");p2=Path.Combine(root,"v2.bin");File.WriteAllText(p1,"fixture one");File.WriteAllText(p2,"fixture two");h1=Engine.Hash(p1);h2=Engine.Hash(p2);string target=Path.Combine(startup,"TorahPublishing.dotm"),mp=Path.Combine(state,"installed.json");
         File.WriteAllText(Path.Combine(startup,"unrelated.txt"),"keep me");
         if(args.Length>2) {
@@ -14,7 +14,7 @@ class NativeTests {
             using(var mock=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(worker,"hidden"){UseShellExecute=false,CreateNoWindow=true})) {
                 try {System.Threading.Thread.Sleep(300);
                     Check("Win32 snapshot detects hidden Word process without WMI or tasklist",()=>WindowsProcesses.WordProcesses().Contains((uint)mock.Id));
-                    Check("Hidden/preloaded Word with no visible window does not veto setup",()=>!Fails(()=>Engine.WordClosed()));
+                    Check("Hidden/preloaded Word with no visible window does not veto setup",()=>{Engine.WordClosed();return true;});
                 }finally {if(!mock.HasExited)mock.Kill();mock.WaitForExit();}
             }
             using(var mock=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(worker,"visible"){UseShellExecute=false})) {
@@ -22,7 +22,7 @@ class NativeTests {
                     Check("Visible Word window blocks with actual process ID",()=>WindowsProcesses.WordProcesses().Contains((uint)mock.Id) && WindowsProcesses.VisibleProcesses().Contains((uint)mock.Id) && Fails(()=>Engine.WordClosed()));
                 }finally {if(!mock.HasExited)mock.Kill();mock.WaitForExit();}
             }
-            string custom=Path.Combine(root,"custom startup עברית"),policy=Path.Combine(root,"policy startup");
+            string custom=Path.Combine(root,"custom startup Ãƒâ€”Ã‚Â¢Ãƒâ€”Ã¢â‚¬ËœÃƒâ€”Ã‚Â¨Ãƒâ€”Ã¢â€žÂ¢Ãƒâ€”Ã‚Âª"),policy=Path.Combine(root,"policy startup");
             var settings=new Dictionary<string,object>();Func<string,string,object> read=(key,name)=>settings.ContainsKey(key)?settings[key]:null;
             string user="HKCU\\Software\\Microsoft\\Office\\16.0\\Word\\Options",up="HKCU\\Software\\Policies\\Microsoft\\Office\\16.0\\Word\\Options",mpolicy="HKLM\\Software\\Policies\\Microsoft\\Office\\16.0\\Word\\Options";
             Check("Default Word startup folder resolved without COM",()=>StartupFolders.Resolve(read,root,"16.0")==Path.Combine(root,"Microsoft","Word","STARTUP"));
@@ -88,6 +88,15 @@ class NativeTests {
         using(var form=new InstallerForm(true)) Check("Removal requires explicit acknowledgement",()=>form.RemoveMode && !form.Proceed.Enabled && form.Proceed.Text=="Uninstall");
         string zone=p1+":Zone.Identifier";using(var f=StreamsForTest.Open(zone))using(var w=new StreamWriter(f))w.Write("[ZoneTransfer]\r\nZoneId=3\r\n");
         Check("Internet-marked payload refused without deleting stream",()=>Fails(()=>Install("1.1.0",p1,h1)) && StreamsForTest.Exists(zone));
+        string stale=target+".pending";File.WriteAllText(stale,"unrelated staged file");
+        Check("Unrecognized staged file cannot be overwritten",()=>Fails(()=>Install("1.1.0",p2,h2)) && File.ReadAllText(stale)=="unrelated staged file" && Engine.Hash(target)==h1);
+        File.Delete(stale);
+        string existingNew=mp+".new";File.WriteAllText(existingNew,"unrelated old staging file");
+        Check("Manifest writes use fresh exclusive staging names",()=>{Engine.Write(mp,Engine.Read<Manifest>(mp));return File.ReadAllText(existingNew)=="unrelated old staging file";});
+        File.Delete(existingNew);
+        string self=System.Reflection.Assembly.GetExecutingAssembly().Location;
+        using(var f=StreamsForTest.Open(self+":Zone.Identifier"))using(var w=new StreamWriter(f))w.Write("[ZoneTransfer]\r\nZoneId=3\r\n");
+        Check("Downloaded EXE cannot lose Internet zone through payload extraction",()=>Fails(()=>{using(var e=new EmbeddedPayload()) {}}) && StreamsForTest.Exists(self+":Zone.Identifier"));
         string report=new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(new{architectureBits=IntPtr.Size*8,results=results});File.WriteAllText(args[1],report);
         foreach(var row in results) Console.WriteLine(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(row));
         return report.Contains("\"status\":\"FAIL\"")?1:0;

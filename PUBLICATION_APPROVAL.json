@@ -7,5 +7,10 @@
   "signpathMfaVerified": false,
   "signpathAccepted": false,
   "githubHostedVbaBuildApproved": false,
-  "approvalEvidence": "Publisher authorization conveyed to maintainer on 2026-11-30; private record retained outside repository."
+  "approvalEvidence": "Publisher authorization conveyed to maintainer on 2026-11-30; private record retained outside repository.",
+  "productionReleaseApproved": false,
+  "signingEnvironmentProtectionVerified": false,
+  "vbaSigningRouteApproved": false,
+  "signpathApplicationStatus": "rejected-insufficient-public-reputation",
+  "signpathStatusEvidence": "User report on 2026-12-04; no acceptance claimed."
 }

@@ -10,6 +10,15 @@
   signing, and the hosted Word build needed for Foundation signing is unresolved.
 - A local Microsoft 365 Word test does not establish compatibility with every older
   Office version, managed security policy or recipient profile.
-- Two legacy mixed-font bracket behaviors are retained from the original macros.
+- Revision 11 fixes mixed-font bracket shrinking/growing and bounds font sizes to
+  Word's valid range. See the exact runtime evidence for tested cases.
 - Static macro analyzers have reported a source/P-code mismatch. A decoder issue
   has been investigated, but no upstream/vendor or multi-engine clearance is claimed.
+- Word runtime tests require the user to handle any per-file macro security notice;
+  automation does not approve the notice or change Trust Center. Untested UI and
+  compatibility combinations remain NOT TESTED even when native compilation passes.
+- The damaged original heading Undo label could not be recovered from the reviewed
+  original template. It is now the accurate English operation label Apply TorahHeading1;
+  no missing Hebrew wording was guessed. Damaged comments are historical source text.
+- The owner reports SignPath Foundation rejection. Commercial routes no longer depend
+  on its acceptance; all signing profiles and production approval remain disabled.

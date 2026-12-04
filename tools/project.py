@@ -50,6 +50,14 @@ def source_code(text):
     return '\n'.join(line.rstrip() for line in text.replace('\r\n', '\n').splitlines() if line.strip())
 
 
+def comparable_code(text):
+    # VBE autocases identifiers across components when declarations are imported.
+    # VBA identifiers are case-insensitive; literal strings and comments are not
+    # normalized. Never case-fold the entire source (that could hide UI/data edits).
+    return re.sub(r'"(?:""|[^"])*"|\'[^\n]*|[A-Za-z_][A-Za-z_0-9]*',
+                  lambda match: match[0] if match[0].startswith(('"', "'")) else match[0].lower(), text)
+
+
 def source_modules():
     return {p.name: source_code(p.read_text(encoding='utf-8'))
             for folder in ('source/vba', 'source/forms')
@@ -130,8 +138,9 @@ def verify_template(path):
         parser.close()
     expected = source_modules()
     mode = 'individual-modules'
-    if actual != expected:
-        mismatches = sorted(n for n in actual.keys() | expected.keys() if actual.get(n) != expected.get(n))
+    if {n: comparable_code(c) for n, c in actual.items()} != {n: comparable_code(c) for n, c in expected.items()}:
+        mismatches = sorted(n for n in actual.keys() | expected.keys()
+                            if comparable_code(actual.get(n, '')) != comparable_code(expected.get(n, '')) or n not in actual or n not in expected)
         raise ValueError('Template VBA differs from repository source: ' + ', '.join(mismatches))
     with ZipFile(path) as z:
         if len(z.namelist()) != len(set(z.namelist())) or z.testzip() is not None:
@@ -233,11 +242,12 @@ def finalize_template(input_path, output_path):
 
 
 def source_manifest():
-    folders = ('source', 'installer', 'tools', 'tests', 'signpath', '.github')
+    folders = ('source', 'installer', 'tools', 'tests', 'signpath', 'signing', '.github')
     paths = [p for folder in folders for p in (ROOT / folder).rglob('*')
              if p.is_file() and '__pycache__' not in p.parts]
-    paths += [ROOT / p for p in ('VERSION', 'requirements-build.txt', 'requirements-build.lock', 'global.json')]
-    return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(paths) if p.exists()}
+    paths += [ROOT / p for p in ('VERSION', 'RELEASE.json', 'PUBLICATION_APPROVAL.json', 'CODE_SIGNING_POLICY.md', 'requirements-build.txt', 'requirements-build.lock', 'global.json')]
+    paths += list(ROOT.glob('*.md')) + list(ROOT.glob('*.json')) + [ROOT / 'LICENSE']
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(set(paths)) if p.exists()}
 
 
 def write_json(path, value):

@@ -1,5 +1,5 @@
 {
-  "status": "public-source-published-signpath-onboarding-pending",
+  "status": "foundation-application-rejected-user-reported-2026-12-04",
   "maintainer": "lionsgrandson",
   "github": {
     "repositoryVisibility": "public",
@@ -46,6 +46,10 @@
     "mfaEnrollment": "account-owner-action-required",
     "mfaVerified": false,
     "freeFoundationVbaSigningAvailable": false,
-    "githubHostedVbaBuildAccepted": false
-  }
+    "githubHostedVbaBuildAccepted": false,
+    "applicationAccepted": false,
+    "applicationStatus": "rejected-insufficient-public-reputation",
+    "templateConfigurationScope": "Advanced only; not Foundation"
+  },
+  "genericSigningEnvironment": "signing-production (not provisioned or verified)"
 }

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "wordVersion": "16.0",
+  "wordBuild": "16.0.20625",
+  "readOnly": true,
+  "format": 15,
+  "macrosExecuted": false,
+  "scope": "Final package opens in Word with macros forced disabled. No macro callback or UI rendering claim."
+}

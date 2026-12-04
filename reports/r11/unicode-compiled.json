@@ -1,0 +1,183 @@
+{
+  "status": "PASS",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "sourceVerification": {
+    "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "modules": 15,
+    "sourceVerified": true,
+    "designerResourcesVerified": true,
+    "buildMode": "individual-modules",
+    "designerComparison": "Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized."
+  },
+  "asciiVbaSource": true,
+  "compiledCitationWording": "\u05de\u05e8\u05d0\u05d4 \u05de\u05e7\u05d5\u05dd",
+  "unicodeDialogApi": "MessageBoxW with StrPtr and pointer-sized arguments",
+  "ribbonControls": [
+    {
+      "kind": "tab",
+      "id": "TorahPublishingTab",
+      "label": "TorahPublishing.com",
+      "callback": null
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal0_1",
+      "label": "Hebrew fnote",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_0",
+      "label": "(MRM STYLE)",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_1",
+      "label": "(+)",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_2",
+      "label": "undo (+-)",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_3",
+      "label": "(-)",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_4",
+      "label": "[MRM STYLE]",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_5",
+      "label": "[+]",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_6",
+      "label": "undo [+-]",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal1_7",
+      "label": "[-]",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal3_0",
+      "label": "\u05db\u05d5\u05ea\u05e8\u05ea \u05e1\u05d9\u05de\u05df",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal3_1",
+      "label": "\u05db\u05d5\u05ea\u05e8\u05ea \u05e8\u05d0\u05e9\u05d9",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal3_2",
+      "label": "\u05db\u05d5\u05ea\u05e8\u05ea \u05e1\u05e2\u05d9\u05e3",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal4_0",
+      "label": "less space",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal4_1",
+      "label": "more space",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal5_0",
+      "label": "ON",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal5_1",
+      "label": "OFF",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal6_0",
+      "label": "Erase Nikkud",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal6_1",
+      "label": "Erase Taamim",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal7_0",
+      "label": "select for gematria",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal8_0",
+      "label": "DOC Summary",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal8_1",
+      "label": "Merge Files",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "button",
+      "id": "TPOriginal9_0",
+      "label": "TorahPublishing.com",
+      "callback": "TPOriginalAction"
+    },
+    {
+      "kind": "menu",
+      "id": "TPToolsMenu",
+      "label": "More tools",
+      "callback": null
+    },
+    {
+      "kind": "button",
+      "id": "TPCombineButton",
+      "label": "Combine documents",
+      "callback": "TPCombine"
+    },
+    {
+      "kind": "button",
+      "id": "TPFootnotesButton",
+      "label": "Footnotes to inline copy",
+      "callback": "TPFootnotes"
+    },
+    {
+      "kind": "button",
+      "id": "TPUsage",
+      "label": "Usage help",
+      "callback": "TPHelp"
+    }
+  ],
+  "limitations": [
+    "Actual final-artifact dialog rendering requires runtime observation.",
+    "Other Office bitness and locales are NOT TESTED."
+  ]
+}

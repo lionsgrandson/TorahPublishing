@@ -13,10 +13,10 @@ Public Sub TPFootnotes(ByVal control As Office.IRibbonControl)
     ConvertFootnotesToInlineParentheses
 End Sub
 Public Sub TPAbout(ByVal control As Office.IRibbonControl)
-    MsgBox TP_PRODUCT & " " & TP_VERSION & vbCrLf & TP_PUBLISHER & vbCrLf & TP_EMAIL, vbInformation, "About " & TP_PRODUCT
+    TPMessageBox TP_PRODUCT & " " & TP_VERSION & vbCrLf & TP_PUBLISHER & vbCrLf & TP_EMAIL, vbInformation, "About " & TP_PRODUCT
 End Sub
 Public Sub TPHelp(ByVal control As Office.IRibbonControl)
-    MsgBox "Open an ordinary Word document, then use the TorahPublishing.com tab." & vbCrLf & _
+    TPMessageBox "Open an ordinary Word document, then use the TorahPublishing.com tab." & vbCrLf & _
         "Arrange files retains full paths and merges in the displayed order." & vbCrLf & _
         "Footnote conversion creates an unsaved copy; review it before saving." & vbCrLf & _
         "Merge styles, headers and sections may need review." & vbCrLf & _
@@ -31,7 +31,7 @@ Public Sub TPWebsite(ByVal control As Office.IRibbonControl)
     If Len(TP_WEBSITE) > 0 Then ThisDocument.FollowHyperlink Address:=TP_WEBSITE
     Exit Sub
 Failed:
-    MsgBox Err.Description, vbExclamation, TP_PRODUCT
+    TPMessageBox Err.Description, vbExclamation, TP_PRODUCT
 End Sub
 
 

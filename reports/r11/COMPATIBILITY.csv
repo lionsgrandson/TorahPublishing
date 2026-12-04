@@ -1,0 +1,289 @@
+windows,word,officeBits,displayLanguage,systemLocale,account,delivery,status,actualEvidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Word 2024,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 10,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,en-US,current non-elevated token,local files,PARTIAL,"Native compile, exact DOTM open with macros disabled, fixture installer lifecycle; macro runtime incomplete"
+Windows 11,Microsoft 365 desktop,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Microsoft 365 desktop,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Word 2024,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,32,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,English,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,en-US,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,current non-elevated token,ZIP extraction,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,local files,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,browser EXE download,NOT TESTED,No matching environment/runtime evidence
+Windows 11,Office LTSC 2024,64,Hebrew,he-IL,separate standard account,ZIP extraction,NOT TESTED,No matching environment/runtime evidence

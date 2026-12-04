@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "test": "Existing trusted SHA256/RFC3161 fixture accepted",
+      "status": "PASS"
+    },
+    {
+      "test": "Unexpected publisher refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Wrong certificate pin refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Wrong final artifact hash refused",
+      "status": "PASS"
+    },
+    {
+      "test": "Unsigned candidate refused",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Tests verifier behavior only. Fixture publisher is not the TorahPublishing signing identity."
+}

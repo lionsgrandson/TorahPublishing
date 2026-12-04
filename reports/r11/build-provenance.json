@@ -1,0 +1,1025 @@
+{
+  "release": {
+    "version": "1.1.0",
+    "revision": 11,
+    "release": "1.1.0-r11-unsigned-rc",
+    "distribution": "unsigned-diagnostic-release-candidate",
+    "productionApproved": false
+  },
+  "sourceCommit": "38a9dc4d8efd642452619760a8c2dad631a8932b",
+  "workingTreeStatus": [],
+  "sourceFiles": [
+    {
+      "path": ".github/action-pins.json",
+      "sha256": "f524ead2358442eb2da2688d77811de7be866f491dec1161f5cbffdefbb70c7d"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "sha256": "a5d4533b8e34891cfbbabe83c2bc07ffb2c571cc9870e8e542e1f783ea491046"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "92dfd1438dc6a37604e32112508a24ee0ad0fb702fb7dd16455137e38d8e2cc2"
+    },
+    {
+      "path": ".github/workflows/sign-release.yml",
+      "sha256": "1c31bedd7e801340738a5393ad58661f715709cf4e058e2af3d84d583b068036"
+    },
+    {
+      "path": "BUILDING.md",
+      "sha256": "6f189ea3cbbc45325167199f7ae292985573dc0da50b753eecdf12676b471691"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "32f182f998f676d1c63eafcd2df6272de7dd580f2b15afb06b0598ca659f7648"
+    },
+    {
+      "path": "CODE_SIGNING_POLICY.md",
+      "sha256": "a871894ef55eb16a563d907e29203db7f4aadb12d37cdbe6fbb6c2822c3d30ff"
+    },
+    {
+      "path": "global.json",
+      "sha256": "8105c3bb244bee2765383e189844b432700e96ed728792cc0d21b03567e0be32"
+    },
+    {
+      "path": "INSTALL_DOTM.md",
+      "sha256": "3e7efcf8482719220da255573eabd6a5cd1e9610cd066df2c9126345b38aa3bf"
+    },
+    {
+      "path": "INSTALLATION.md",
+      "sha256": "7038896364197c01d2568e393ef409291394c2c7456b310ceb45245fce320b8c"
+    },
+    {
+      "path": "installer/DISCLAIMER.txt",
+      "sha256": "8b672ef8a1a9df0b178c452f6b9abdd9275110ec0d120ec705027b9496d95bf9"
+    },
+    {
+      "path": "installer/native/app.manifest",
+      "sha256": "35fc5fc457d37b60db07b3e31d1d83e0669d0cba54a34e2d67fa524d8afbfd35"
+    },
+    {
+      "path": "installer/native/PackageInfo.cs",
+      "sha256": "0c6be1556cea8c0ada283e467f106535101f19c76198a098a89df766ecf6bb33"
+    },
+    {
+      "path": "installer/native/Setup.cs",
+      "sha256": "51c4105a16991c8241582d607be19a4ab48a5f0cf4772c5c82a2ec2e785e60de"
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "sha256": "dadc507dcd74fb2648370a78dc0bc26dd7b36568385e4dfb3d2c01d0c0696d98"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "229cbf13c5f6610b90e5b4233c3540b30cf534605ea6e1e29611b5f06a448d55"
+    },
+    {
+      "path": "LICENSE-PENDING.md",
+      "sha256": "7339cadb3dadbab8bc79773254bd91ac5bca83791112565b83bcc1dc4549bac5"
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "04d7416d481d8d724b0b556ed5fbdf9c7a8b71bc2970d633012e6219c1e0c01a"
+    },
+    {
+      "path": "PUBLICATION_APPROVAL.json",
+      "sha256": "cbbbdca8711975a839e74d1904aac17a210003c88a011da70ccb398f7ed14f53"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b0b833fa324164929d23a1e30babc6d6ee077465401289c1908b31031683bbe2"
+    },
+    {
+      "path": "RELEASE.json",
+      "sha256": "57867bdd2a99e988a38c19f141cf65b7795b63b6771ffda460ad7d470f8a913b"
+    },
+    {
+      "path": "RELEASING.md",
+      "sha256": "4634103dd4edea9c5c8649f3b14100dc3482dd9e296d9f022fa3b111c27f70f2"
+    },
+    {
+      "path": "requirements-build.lock",
+      "sha256": "58fa15332242d0efb8fde3b38c3eccd35ba303ed27c997e7dddde4ae6d3f1866"
+    },
+    {
+      "path": "requirements-build.txt",
+      "sha256": "c4c4bc0dadfd5eb5e1255613ed4f64316ba3e0017297db3869aac464b6a3aa05"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "cfffe0d7a94d4451c29e7cae8fb1e9a172f1dad96b54bc827c471251de94120e"
+    },
+    {
+      "path": "signing/providers.json",
+      "sha256": "48cb94ef437e3e4c42e11ca8b0995d2f04357eb1c5e2972c5f76356f68682c48"
+    },
+    {
+      "path": "SIGNING_OPTIONS.md",
+      "sha256": "25bf5aa18b2750b9ef866c7c38838649192c6ece94773dc5f41a70bd3dc308df"
+    },
+    {
+      "path": "signpath/account-setup.json",
+      "sha256": "11b1e297426e05b4fc782fb260b7d3337c6f5316a385c44a672c5c14ec53e8a3"
+    },
+    {
+      "path": "signpath/installer.xml",
+      "sha256": "d0e1a23f27fa10b779110146add31afcfec916593a9439ed7372ee56921ed101"
+    },
+    {
+      "path": "signpath/pipeline-policy.proposed.yml",
+      "sha256": "32a77d0e89e6d9fb126dc38b7432e03f6e71ed00120c766e78a51dbab84876bf"
+    },
+    {
+      "path": "signpath/template.xml",
+      "sha256": "f81b07ef1799cd91ff9b76b3d758c5a889d32f7dac47964d86900e3f0f6404fd"
+    },
+    {
+      "path": "source/assets/publisher-logo.png",
+      "sha256": "24d9ea7e4ba35497047988f899feb95ccc84f1d23811b9a8e4f0fdbc1b40f4fc"
+    },
+    {
+      "path": "source/forms/frmFileOrder.frm",
+      "sha256": "a925cb84a86ec9726166059cbeaa8e873b176812fb2d145d9f3c93a707da3ba2"
+    },
+    {
+      "path": "source/forms/frmFileOrder.frx",
+      "sha256": "80182faa743c6ce314d3d6f7bce492aa0dbd60ff7d795966f99bba929b2d0ec5"
+    },
+    {
+      "path": "source/forms/UserForm1.frm",
+      "sha256": "c96f30da09b8ce6c5a842a95c0a382698102416c7f958049e1752d70526016cb"
+    },
+    {
+      "path": "source/forms/UserForm1.frx",
+      "sha256": "063abc209efbcefbfacc5d07960f2dace6837f34f2475c89e224538242d60dd2"
+    },
+    {
+      "path": "source/forms/UserForm2.frm",
+      "sha256": "aabebcdc580aad558526a429dbe606c2c792d4ceb1cebec7ebb10756ef78b12d"
+    },
+    {
+      "path": "source/forms/UserForm2.frx",
+      "sha256": "2e57dfc1e5da588e5534a92fa8545e4ac84886765c862c21f398410fc03cabe8"
+    },
+    {
+      "path": "source/ribbon/customUI.xml",
+      "sha256": "b9620170f2dd859eb938e316e0c26965c3499d07bffb64d3ba874b4f09bcded0"
+    },
+    {
+      "path": "source/vba/DeliveryRibbon.bas",
+      "sha256": "ec07ff4ae8496d53e17a0040954667318e968ee689658c0cced4142b1ca269e0"
+    },
+    {
+      "path": "source/vba/Module1.bas",
+      "sha256": "a2780fbf10856d6c6a18d68d9bbff47ce51a413d23cc678f50646ffe7d6f9763"
+    },
+    {
+      "path": "source/vba/Module2.bas",
+      "sha256": "afbe831b950a049eb9f09d078179c14055c242b13265ce7f194ca9ec3da77999"
+    },
+    {
+      "path": "source/vba/Module3.bas",
+      "sha256": "1a8aa389f5207fbad8fb0d2dfba3354cba8299c7ecfc89e8d972ff0f99f72f7d"
+    },
+    {
+      "path": "source/vba/Module4.bas",
+      "sha256": "cdc6c74e544b55f05d2bd33d6e8a71f0a0dffc5c64cadd93d2dbef63a2db9310"
+    },
+    {
+      "path": "source/vba/Module5.bas",
+      "sha256": "bf1656159986885bcf80f9986b5f7c1309251e51f35f43788e424745a892a5aa"
+    },
+    {
+      "path": "source/vba/Module6.bas",
+      "sha256": "33fcf011cf4952111005f01dafaab032fe29bb95c03b9259172283804021ef18"
+    },
+    {
+      "path": "source/vba/NormalToolkit.bas",
+      "sha256": "07b28611e93f72bffdfcb31ccb80b521a4a76ee2c389417087379b52b972d88c"
+    },
+    {
+      "path": "source/vba/RibbonCallbacks.bas",
+      "sha256": "9a364015252f3b120cd84ec4aae89551bb2357cd661b728a3926c93eae3de8f1"
+    },
+    {
+      "path": "source/vba/ThisDocument.cls",
+      "sha256": "6d7b7fd22869872b04bcc106514b36a55fb7bf8d9fa8eceb59a213b2770db4ba"
+    },
+    {
+      "path": "source/vba/ToolkitConfig.bas",
+      "sha256": "007de01c1d941fa9f2f41b27210cf36362dbb42d16ed44d9985cb3b064e1c133"
+    },
+    {
+      "path": "source/vba/ToolkitCore.bas",
+      "sha256": "e59b488bdff6e29a3eff9008b2f0058cdbfac9c007937d9c4af2695808da6974"
+    },
+    {
+      "path": "SOURCE-PROVENANCE.json",
+      "sha256": "d0cf14d1704d90d83a5ac30e0d0d0a0e4ba7143bd95cec6be8d0de51ffe46ab0"
+    },
+    {
+      "path": "tests/delivery_native_installer.cs",
+      "sha256": "4fc9f5ef2b7e1c45a994b231ee14fb390972d40963329891a29d4d42923646ec"
+    },
+    {
+      "path": "tests/delivery_word_process_fixture.cs",
+      "sha256": "5e651e1895ae7292f5990be3c8a038170acac0ac50faa7ff7aa6c8fc8095634c"
+    },
+    {
+      "path": "tests/release_artifact.cs",
+      "sha256": "e2613892428435c75a1b0ff49d75a60335cbd1c5e6518af12e2a3ba2396a22c0"
+    },
+    {
+      "path": "tests/test_release_gate.py",
+      "sha256": "52de989cadd582a35b2e16cc44aa27b3c5ca4500b26116c60f4a27a4d563a4b3"
+    },
+    {
+      "path": "tests/test_template_namespace.py",
+      "sha256": "49ad358f96ba3fa152dba4578264ed92c31b1db0490bf935cc55f059659f826f"
+    },
+    {
+      "path": "tests/test_unicode.py",
+      "sha256": "737fa63e2ad5da404150137c54db5b9cd16d316a494692cf1fa5d7df259f6cec"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "55b57d40d38162d11d4ce1506c22c72cd0fc5f633a67806bf12bfced4a65b3ff"
+    },
+    {
+      "path": "tools/build_installer.py",
+      "sha256": "c7f2c843107f1e466f5e6f7a005e11e38aee0bf1d33667655a352d2187dd0cc5"
+    },
+    {
+      "path": "tools/build_word.py",
+      "sha256": "09ddadcba81adfb7f4c7ab6c785675d835abbffb5a0b45eed0332a7bd1230ee1"
+    },
+    {
+      "path": "tools/check_repository.py",
+      "sha256": "f1cd4d2995dafe7ce3ae4e609fbf082490c2fb545c6f5bdc74bb5e3ea7293ec3"
+    },
+    {
+      "path": "tools/dependencies.py",
+      "sha256": "49b6edf0b842d6785ce7de115cb08773eb984d9e7eaab7dc58fdda8896d03dd4"
+    },
+    {
+      "path": "tools/finalize.py",
+      "sha256": "fd5e53dc2a736cd737ec61879443ff253450923f037021f162262c906f106560"
+    },
+    {
+      "path": "tools/package_dotm.py",
+      "sha256": "fd0b34196b5e8c7628524de6a6769cfbbde608c4129812a29564cdf8e10a5199"
+    },
+    {
+      "path": "tools/project.py",
+      "sha256": "c74c715369f3091a3f150178fa22441529f1c28920b8f1824981c7a50a4ad486"
+    },
+    {
+      "path": "tools/release_gate.py",
+      "sha256": "63783e21d08de0602b8c9fa554fd2a0aae85402479f9ac158b0faeef282c2fe5"
+    },
+    {
+      "path": "tools/Sign-Installer.ps1",
+      "sha256": "061721b1f2e3260d73aa3f4b118d611a2afc5d2a74b8cdadcdd247056b9f3ec4"
+    },
+    {
+      "path": "tools/test_import_staging.py",
+      "sha256": "0df1848b7ee9956977d471a7190d2124d28bae4f8198ffda4f41b344b08f87d3"
+    },
+    {
+      "path": "tools/test_markup_namespaces.py",
+      "sha256": "8700dddd66dc7dcce85e4584484f5b2103a7abbd153968601021eda667d47907"
+    },
+    {
+      "path": "tools/test_native.py",
+      "sha256": "91ad2476ca1b226c72d3d206a7370d8e705815d330a178dd890210f8e7db1075"
+    },
+    {
+      "path": "tools/test_release_artifact.py",
+      "sha256": "681095bf7ddc7f160b6dd8107078e292fd206b630424f1a3b460119c92c3734c"
+    },
+    {
+      "path": "tools/test_reproducible_installer.py",
+      "sha256": "4aa95e65ab08410a8b55449b59132356335dc81fae8baa07957c5033bc1ea91d"
+    },
+    {
+      "path": "tools/test_signing_verification.ps1",
+      "sha256": "ccedd2f24fd18612adee58bd88b4809ceb758108d38d2c587d891aca8731d07c"
+    },
+    {
+      "path": "tools/test_suite.py",
+      "sha256": "f8ddd871af2fb7a51a88adba6b21814df47dba18898a7184c155299c9bd6db39"
+    },
+    {
+      "path": "tools/test_verification.py",
+      "sha256": "1463ea376b4245064f410cc85e98be9e8557edc260a13bf030e154aa80190671"
+    },
+    {
+      "path": "tools/Verify-Authenticode.ps1",
+      "sha256": "b75361d7542b00eb1308d0a26a561945e7f005a0bb44f10b27e2f09a30f6e910"
+    },
+    {
+      "path": "tools/word_runtime.py",
+      "sha256": "f55f56e899458f5b7ae69d7044ce7af530f66d2b8b10b1fd3b23ffc0ddca8efd"
+    },
+    {
+      "path": "tools/write_release_report.py",
+      "sha256": "cbe13673f226ffd7d84d442431752579c7a722c923b79c60c116ff7ec19b07b2"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+    }
+  ],
+  "sourceVerification": {
+    "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "modules": 15,
+    "sourceVerified": true,
+    "designerResourcesVerified": true,
+    "buildMode": "individual-modules",
+    "designerComparison": "Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized."
+  },
+  "exeSha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "installerBuild": {
+    "sdk": "10.0.402",
+    "sha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+    "payloadSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "compilerSha256": "6af1a88cd6c79d9483dfc278984f9ed508359ba8a04c01ccffab26996e9a6833",
+    "frameworkReferenceHashes": {
+      "mscorlib.dll": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9",
+      "System.Core.dll": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+      "System.dll": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+      "System.Drawing.dll": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611",
+      "System.Web.Extensions.dll": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+      "System.Windows.Forms.dll": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+    },
+    "templateVerification": {
+      "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+      "modules": 15,
+      "sourceVerified": true,
+      "designerResourcesVerified": true,
+      "buildMode": "individual-modules",
+      "designerComparison": "Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized."
+    },
+    "sourceFiles": [
+      {
+        "path": ".github/action-pins.json",
+        "sha256": "f524ead2358442eb2da2688d77811de7be866f491dec1161f5cbffdefbb70c7d"
+      },
+      {
+        "path": ".github/CODEOWNERS",
+        "sha256": "a5d4533b8e34891cfbbabe83c2bc07ffb2c571cc9870e8e542e1f783ea491046"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "16249eeb70b9dab13f3f93ad9a38219c37a7efee834bda24dd71316895a0a7be"
+      },
+      {
+        "path": ".github/workflows/sign-release.yml",
+        "sha256": "1c31bedd7e801340738a5393ad58661f715709cf4e058e2af3d84d583b068036"
+      },
+      {
+        "path": "BUILDING.md",
+        "sha256": "6f189ea3cbbc45325167199f7ae292985573dc0da50b753eecdf12676b471691"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "9bad0150debf0750429d9c55afbda8cfd9bd947d6ee7ccfe4e3256fddf177973"
+      },
+      {
+        "path": "CODE_SIGNING_POLICY.md",
+        "sha256": "a871894ef55eb16a563d907e29203db7f4aadb12d37cdbe6fbb6c2822c3d30ff"
+      },
+      {
+        "path": "global.json",
+        "sha256": "8105c3bb244bee2765383e189844b432700e96ed728792cc0d21b03567e0be32"
+      },
+      {
+        "path": "INSTALL_DOTM.md",
+        "sha256": "3e7efcf8482719220da255573eabd6a5cd1e9610cd066df2c9126345b38aa3bf"
+      },
+      {
+        "path": "INSTALLATION.md",
+        "sha256": "7038896364197c01d2568e393ef409291394c2c7456b310ceb45245fce320b8c"
+      },
+      {
+        "path": "installer/DISCLAIMER.txt",
+        "sha256": "8b672ef8a1a9df0b178c452f6b9abdd9275110ec0d120ec705027b9496d95bf9"
+      },
+      {
+        "path": "installer/native/app.manifest",
+        "sha256": "35fc5fc457d37b60db07b3e31d1d83e0669d0cba54a34e2d67fa524d8afbfd35"
+      },
+      {
+        "path": "installer/native/PackageInfo.cs",
+        "sha256": "0c6be1556cea8c0ada283e467f106535101f19c76198a098a89df766ecf6bb33"
+      },
+      {
+        "path": "installer/native/Setup.cs",
+        "sha256": "51c4105a16991c8241582d607be19a4ab48a5f0cf4772c5c82a2ec2e785e60de"
+      },
+      {
+        "path": "KNOWN_ISSUES.md",
+        "sha256": "dadc507dcd74fb2648370a78dc0bc26dd7b36568385e4dfb3d2c01d0c0696d98"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "229cbf13c5f6610b90e5b4233c3540b30cf534605ea6e1e29611b5f06a448d55"
+      },
+      {
+        "path": "LICENSE-PENDING.md",
+        "sha256": "7339cadb3dadbab8bc79773254bd91ac5bca83791112565b83bcc1dc4549bac5"
+      },
+      {
+        "path": "PRIVACY.md",
+        "sha256": "04d7416d481d8d724b0b556ed5fbdf9c7a8b71bc2970d633012e6219c1e0c01a"
+      },
+      {
+        "path": "PUBLICATION_APPROVAL.json",
+        "sha256": "cbbbdca8711975a839e74d1904aac17a210003c88a011da70ccb398f7ed14f53"
+      },
+      {
+        "path": "README.md",
+        "sha256": "b0b833fa324164929d23a1e30babc6d6ee077465401289c1908b31031683bbe2"
+      },
+      {
+        "path": "RELEASE.json",
+        "sha256": "57867bdd2a99e988a38c19f141cf65b7795b63b6771ffda460ad7d470f8a913b"
+      },
+      {
+        "path": "RELEASING.md",
+        "sha256": "4634103dd4edea9c5c8649f3b14100dc3482dd9e296d9f022fa3b111c27f70f2"
+      },
+      {
+        "path": "requirements-build.lock",
+        "sha256": "58fa15332242d0efb8fde3b38c3eccd35ba303ed27c997e7dddde4ae6d3f1866"
+      },
+      {
+        "path": "requirements-build.txt",
+        "sha256": "c4c4bc0dadfd5eb5e1255613ed4f64316ba3e0017297db3869aac464b6a3aa05"
+      },
+      {
+        "path": "SECURITY.md",
+        "sha256": "cfffe0d7a94d4451c29e7cae8fb1e9a172f1dad96b54bc827c471251de94120e"
+      },
+      {
+        "path": "signing/providers.json",
+        "sha256": "48cb94ef437e3e4c42e11ca8b0995d2f04357eb1c5e2972c5f76356f68682c48"
+      },
+      {
+        "path": "SIGNING_OPTIONS.md",
+        "sha256": "25bf5aa18b2750b9ef866c7c38838649192c6ece94773dc5f41a70bd3dc308df"
+      },
+      {
+        "path": "signpath/account-setup.json",
+        "sha256": "11b1e297426e05b4fc782fb260b7d3337c6f5316a385c44a672c5c14ec53e8a3"
+      },
+      {
+        "path": "signpath/installer.xml",
+        "sha256": "d0e1a23f27fa10b779110146add31afcfec916593a9439ed7372ee56921ed101"
+      },
+      {
+        "path": "signpath/pipeline-policy.proposed.yml",
+        "sha256": "32a77d0e89e6d9fb126dc38b7432e03f6e71ed00120c766e78a51dbab84876bf"
+      },
+      {
+        "path": "signpath/template.xml",
+        "sha256": "f81b07ef1799cd91ff9b76b3d758c5a889d32f7dac47964d86900e3f0f6404fd"
+      },
+      {
+        "path": "source/assets/publisher-logo.png",
+        "sha256": "24d9ea7e4ba35497047988f899feb95ccc84f1d23811b9a8e4f0fdbc1b40f4fc"
+      },
+      {
+        "path": "source/forms/frmFileOrder.frm",
+        "sha256": "a925cb84a86ec9726166059cbeaa8e873b176812fb2d145d9f3c93a707da3ba2"
+      },
+      {
+        "path": "source/forms/frmFileOrder.frx",
+        "sha256": "80182faa743c6ce314d3d6f7bce492aa0dbd60ff7d795966f99bba929b2d0ec5"
+      },
+      {
+        "path": "source/forms/UserForm1.frm",
+        "sha256": "c96f30da09b8ce6c5a842a95c0a382698102416c7f958049e1752d70526016cb"
+      },
+      {
+        "path": "source/forms/UserForm1.frx",
+        "sha256": "063abc209efbcefbfacc5d07960f2dace6837f34f2475c89e224538242d60dd2"
+      },
+      {
+        "path": "source/forms/UserForm2.frm",
+        "sha256": "aabebcdc580aad558526a429dbe606c2c792d4ceb1cebec7ebb10756ef78b12d"
+      },
+      {
+        "path": "source/forms/UserForm2.frx",
+        "sha256": "2e57dfc1e5da588e5534a92fa8545e4ac84886765c862c21f398410fc03cabe8"
+      },
+      {
+        "path": "source/ribbon/customUI.xml",
+        "sha256": "b9620170f2dd859eb938e316e0c26965c3499d07bffb64d3ba874b4f09bcded0"
+      },
+      {
+        "path": "source/vba/DeliveryRibbon.bas",
+        "sha256": "ec07ff4ae8496d53e17a0040954667318e968ee689658c0cced4142b1ca269e0"
+      },
+      {
+        "path": "source/vba/Module1.bas",
+        "sha256": "a2780fbf10856d6c6a18d68d9bbff47ce51a413d23cc678f50646ffe7d6f9763"
+      },
+      {
+        "path": "source/vba/Module2.bas",
+        "sha256": "afbe831b950a049eb9f09d078179c14055c242b13265ce7f194ca9ec3da77999"
+      },
+      {
+        "path": "source/vba/Module3.bas",
+        "sha256": "1a8aa389f5207fbad8fb0d2dfba3354cba8299c7ecfc89e8d972ff0f99f72f7d"
+      },
+      {
+        "path": "source/vba/Module4.bas",
+        "sha256": "cdc6c74e544b55f05d2bd33d6e8a71f0a0dffc5c64cadd93d2dbef63a2db9310"
+      },
+      {
+        "path": "source/vba/Module5.bas",
+        "sha256": "bf1656159986885bcf80f9986b5f7c1309251e51f35f43788e424745a892a5aa"
+      },
+      {
+        "path": "source/vba/Module6.bas",
+        "sha256": "33fcf011cf4952111005f01dafaab032fe29bb95c03b9259172283804021ef18"
+      },
+      {
+        "path": "source/vba/NormalToolkit.bas",
+        "sha256": "07b28611e93f72bffdfcb31ccb80b521a4a76ee2c389417087379b52b972d88c"
+      },
+      {
+        "path": "source/vba/RibbonCallbacks.bas",
+        "sha256": "9a364015252f3b120cd84ec4aae89551bb2357cd661b728a3926c93eae3de8f1"
+      },
+      {
+        "path": "source/vba/ThisDocument.cls",
+        "sha256": "6d7b7fd22869872b04bcc106514b36a55fb7bf8d9fa8eceb59a213b2770db4ba"
+      },
+      {
+        "path": "source/vba/ToolkitConfig.bas",
+        "sha256": "007de01c1d941fa9f2f41b27210cf36362dbb42d16ed44d9985cb3b064e1c133"
+      },
+      {
+        "path": "source/vba/ToolkitCore.bas",
+        "sha256": "e59b488bdff6e29a3eff9008b2f0058cdbfac9c007937d9c4af2695808da6974"
+      },
+      {
+        "path": "SOURCE-PROVENANCE.json",
+        "sha256": "d0cf14d1704d90d83a5ac30e0d0d0a0e4ba7143bd95cec6be8d0de51ffe46ab0"
+      },
+      {
+        "path": "tests/delivery_native_installer.cs",
+        "sha256": "4fc9f5ef2b7e1c45a994b231ee14fb390972d40963329891a29d4d42923646ec"
+      },
+      {
+        "path": "tests/delivery_word_process_fixture.cs",
+        "sha256": "5e651e1895ae7292f5990be3c8a038170acac0ac50faa7ff7aa6c8fc8095634c"
+      },
+      {
+        "path": "tests/release_artifact.cs",
+        "sha256": "e2613892428435c75a1b0ff49d75a60335cbd1c5e6518af12e2a3ba2396a22c0"
+      },
+      {
+        "path": "tests/test_release_gate.py",
+        "sha256": "52de989cadd582a35b2e16cc44aa27b3c5ca4500b26116c60f4a27a4d563a4b3"
+      },
+      {
+        "path": "tests/test_template_namespace.py",
+        "sha256": "49ad358f96ba3fa152dba4578264ed92c31b1db0490bf935cc55f059659f826f"
+      },
+      {
+        "path": "tests/test_unicode.py",
+        "sha256": "737fa63e2ad5da404150137c54db5b9cd16d316a494692cf1fa5d7df259f6cec"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "55b57d40d38162d11d4ce1506c22c72cd0fc5f633a67806bf12bfced4a65b3ff"
+      },
+      {
+        "path": "tools/build_installer.py",
+        "sha256": "c7f2c843107f1e466f5e6f7a005e11e38aee0bf1d33667655a352d2187dd0cc5"
+      },
+      {
+        "path": "tools/build_word.py",
+        "sha256": "09ddadcba81adfb7f4c7ab6c785675d835abbffb5a0b45eed0332a7bd1230ee1"
+      },
+      {
+        "path": "tools/check_repository.py",
+        "sha256": "f1cd4d2995dafe7ce3ae4e609fbf082490c2fb545c6f5bdc74bb5e3ea7293ec3"
+      },
+      {
+        "path": "tools/dependencies.py",
+        "sha256": "49b6edf0b842d6785ce7de115cb08773eb984d9e7eaab7dc58fdda8896d03dd4"
+      },
+      {
+        "path": "tools/finalize.py",
+        "sha256": "fd5e53dc2a736cd737ec61879443ff253450923f037021f162262c906f106560"
+      },
+      {
+        "path": "tools/package_dotm.py",
+        "sha256": "fd0b34196b5e8c7628524de6a6769cfbbde608c4129812a29564cdf8e10a5199"
+      },
+      {
+        "path": "tools/project.py",
+        "sha256": "c74c715369f3091a3f150178fa22441529f1c28920b8f1824981c7a50a4ad486"
+      },
+      {
+        "path": "tools/release_gate.py",
+        "sha256": "63783e21d08de0602b8c9fa554fd2a0aae85402479f9ac158b0faeef282c2fe5"
+      },
+      {
+        "path": "tools/Sign-Installer.ps1",
+        "sha256": "061721b1f2e3260d73aa3f4b118d611a2afc5d2a74b8cdadcdd247056b9f3ec4"
+      },
+      {
+        "path": "tools/test_import_staging.py",
+        "sha256": "0df1848b7ee9956977d471a7190d2124d28bae4f8198ffda4f41b344b08f87d3"
+      },
+      {
+        "path": "tools/test_markup_namespaces.py",
+        "sha256": "8700dddd66dc7dcce85e4584484f5b2103a7abbd153968601021eda667d47907"
+      },
+      {
+        "path": "tools/test_native.py",
+        "sha256": "91ad2476ca1b226c72d3d206a7370d8e705815d330a178dd890210f8e7db1075"
+      },
+      {
+        "path": "tools/test_release_artifact.py",
+        "sha256": "681095bf7ddc7f160b6dd8107078e292fd206b630424f1a3b460119c92c3734c"
+      },
+      {
+        "path": "tools/test_reproducible_installer.py",
+        "sha256": "4aa95e65ab08410a8b55449b59132356335dc81fae8baa07957c5033bc1ea91d"
+      },
+      {
+        "path": "tools/test_signing_verification.ps1",
+        "sha256": "ccedd2f24fd18612adee58bd88b4809ceb758108d38d2c587d891aca8731d07c"
+      },
+      {
+        "path": "tools/test_verification.py",
+        "sha256": "1463ea376b4245064f410cc85e98be9e8557edc260a13bf030e154aa80190671"
+      },
+      {
+        "path": "tools/Verify-Authenticode.ps1",
+        "sha256": "b75361d7542b00eb1308d0a26a561945e7f005a0bb44f10b27e2f09a30f6e910"
+      },
+      {
+        "path": "tools/word_runtime.py",
+        "sha256": "f55f56e899458f5b7ae69d7044ce7af530f66d2b8b10b1fd3b23ffc0ddca8efd"
+      },
+      {
+        "path": "tools/write_release_report.py",
+        "sha256": "3e6b362c11062b5e441b91e1d58c91f5aa219b83ffdfde0e6355e61bf46f432c"
+      },
+      {
+        "path": "VERSION",
+        "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+      }
+    ],
+    "signed": false
+  },
+  "templateBuild": {
+    "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "modules": 15,
+    "sourceVerified": true,
+    "designerResourcesVerified": true,
+    "buildMode": "individual-modules",
+    "designerComparison": "Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized.",
+    "nativeCompileObservation": {
+      "nativeCompileVerified": true,
+      "workingTemplateSha256": "09f41bc0d457f336c9b9f6b9e98600f4b81dc7e54c70018de2c9b3b22d79b1ac",
+      "wordVersion": "16.0",
+      "wordBuild": "16.0.20625",
+      "method": "Observed enabled Debug > Compile TemplateProject, executed and then observed disabled after updating settings-preserving source in the owned blank-source-built template."
+    },
+    "nativeCompileEvidenceRequired": false,
+    "sourceFiles": [
+      {
+        "path": ".github/action-pins.json",
+        "sha256": "f524ead2358442eb2da2688d77811de7be866f491dec1161f5cbffdefbb70c7d"
+      },
+      {
+        "path": ".github/CODEOWNERS",
+        "sha256": "a5d4533b8e34891cfbbabe83c2bc07ffb2c571cc9870e8e542e1f783ea491046"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "16249eeb70b9dab13f3f93ad9a38219c37a7efee834bda24dd71316895a0a7be"
+      },
+      {
+        "path": ".github/workflows/sign-release.yml",
+        "sha256": "1c31bedd7e801340738a5393ad58661f715709cf4e058e2af3d84d583b068036"
+      },
+      {
+        "path": "BUILDING.md",
+        "sha256": "6f189ea3cbbc45325167199f7ae292985573dc0da50b753eecdf12676b471691"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "9bad0150debf0750429d9c55afbda8cfd9bd947d6ee7ccfe4e3256fddf177973"
+      },
+      {
+        "path": "CODE_SIGNING_POLICY.md",
+        "sha256": "a871894ef55eb16a563d907e29203db7f4aadb12d37cdbe6fbb6c2822c3d30ff"
+      },
+      {
+        "path": "global.json",
+        "sha256": "8105c3bb244bee2765383e189844b432700e96ed728792cc0d21b03567e0be32"
+      },
+      {
+        "path": "INSTALL_DOTM.md",
+        "sha256": "3e7efcf8482719220da255573eabd6a5cd1e9610cd066df2c9126345b38aa3bf"
+      },
+      {
+        "path": "INSTALLATION.md",
+        "sha256": "7038896364197c01d2568e393ef409291394c2c7456b310ceb45245fce320b8c"
+      },
+      {
+        "path": "installer/DISCLAIMER.txt",
+        "sha256": "8b672ef8a1a9df0b178c452f6b9abdd9275110ec0d120ec705027b9496d95bf9"
+      },
+      {
+        "path": "installer/native/app.manifest",
+        "sha256": "35fc5fc457d37b60db07b3e31d1d83e0669d0cba54a34e2d67fa524d8afbfd35"
+      },
+      {
+        "path": "installer/native/PackageInfo.cs",
+        "sha256": "0c6be1556cea8c0ada283e467f106535101f19c76198a098a89df766ecf6bb33"
+      },
+      {
+        "path": "installer/native/Setup.cs",
+        "sha256": "51c4105a16991c8241582d607be19a4ab48a5f0cf4772c5c82a2ec2e785e60de"
+      },
+      {
+        "path": "KNOWN_ISSUES.md",
+        "sha256": "dadc507dcd74fb2648370a78dc0bc26dd7b36568385e4dfb3d2c01d0c0696d98"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "229cbf13c5f6610b90e5b4233c3540b30cf534605ea6e1e29611b5f06a448d55"
+      },
+      {
+        "path": "LICENSE-PENDING.md",
+        "sha256": "7339cadb3dadbab8bc79773254bd91ac5bca83791112565b83bcc1dc4549bac5"
+      },
+      {
+        "path": "PRIVACY.md",
+        "sha256": "04d7416d481d8d724b0b556ed5fbdf9c7a8b71bc2970d633012e6219c1e0c01a"
+      },
+      {
+        "path": "PUBLICATION_APPROVAL.json",
+        "sha256": "cbbbdca8711975a839e74d1904aac17a210003c88a011da70ccb398f7ed14f53"
+      },
+      {
+        "path": "README.md",
+        "sha256": "b0b833fa324164929d23a1e30babc6d6ee077465401289c1908b31031683bbe2"
+      },
+      {
+        "path": "RELEASE.json",
+        "sha256": "57867bdd2a99e988a38c19f141cf65b7795b63b6771ffda460ad7d470f8a913b"
+      },
+      {
+        "path": "RELEASING.md",
+        "sha256": "4634103dd4edea9c5c8649f3b14100dc3482dd9e296d9f022fa3b111c27f70f2"
+      },
+      {
+        "path": "requirements-build.lock",
+        "sha256": "58fa15332242d0efb8fde3b38c3eccd35ba303ed27c997e7dddde4ae6d3f1866"
+      },
+      {
+        "path": "requirements-build.txt",
+        "sha256": "c4c4bc0dadfd5eb5e1255613ed4f64316ba3e0017297db3869aac464b6a3aa05"
+      },
+      {
+        "path": "SECURITY.md",
+        "sha256": "cfffe0d7a94d4451c29e7cae8fb1e9a172f1dad96b54bc827c471251de94120e"
+      },
+      {
+        "path": "signing/providers.json",
+        "sha256": "48cb94ef437e3e4c42e11ca8b0995d2f04357eb1c5e2972c5f76356f68682c48"
+      },
+      {
+        "path": "SIGNING_OPTIONS.md",
+        "sha256": "25bf5aa18b2750b9ef866c7c38838649192c6ece94773dc5f41a70bd3dc308df"
+      },
+      {
+        "path": "signpath/account-setup.json",
+        "sha256": "11b1e297426e05b4fc782fb260b7d3337c6f5316a385c44a672c5c14ec53e8a3"
+      },
+      {
+        "path": "signpath/installer.xml",
+        "sha256": "d0e1a23f27fa10b779110146add31afcfec916593a9439ed7372ee56921ed101"
+      },
+      {
+        "path": "signpath/pipeline-policy.proposed.yml",
+        "sha256": "32a77d0e89e6d9fb126dc38b7432e03f6e71ed00120c766e78a51dbab84876bf"
+      },
+      {
+        "path": "signpath/template.xml",
+        "sha256": "f81b07ef1799cd91ff9b76b3d758c5a889d32f7dac47964d86900e3f0f6404fd"
+      },
+      {
+        "path": "source/assets/publisher-logo.png",
+        "sha256": "24d9ea7e4ba35497047988f899feb95ccc84f1d23811b9a8e4f0fdbc1b40f4fc"
+      },
+      {
+        "path": "source/forms/frmFileOrder.frm",
+        "sha256": "a925cb84a86ec9726166059cbeaa8e873b176812fb2d145d9f3c93a707da3ba2"
+      },
+      {
+        "path": "source/forms/frmFileOrder.frx",
+        "sha256": "80182faa743c6ce314d3d6f7bce492aa0dbd60ff7d795966f99bba929b2d0ec5"
+      },
+      {
+        "path": "source/forms/UserForm1.frm",
+        "sha256": "c96f30da09b8ce6c5a842a95c0a382698102416c7f958049e1752d70526016cb"
+      },
+      {
+        "path": "source/forms/UserForm1.frx",
+        "sha256": "063abc209efbcefbfacc5d07960f2dace6837f34f2475c89e224538242d60dd2"
+      },
+      {
+        "path": "source/forms/UserForm2.frm",
+        "sha256": "aabebcdc580aad558526a429dbe606c2c792d4ceb1cebec7ebb10756ef78b12d"
+      },
+      {
+        "path": "source/forms/UserForm2.frx",
+        "sha256": "2e57dfc1e5da588e5534a92fa8545e4ac84886765c862c21f398410fc03cabe8"
+      },
+      {
+        "path": "source/ribbon/customUI.xml",
+        "sha256": "b9620170f2dd859eb938e316e0c26965c3499d07bffb64d3ba874b4f09bcded0"
+      },
+      {
+        "path": "source/vba/DeliveryRibbon.bas",
+        "sha256": "ec07ff4ae8496d53e17a0040954667318e968ee689658c0cced4142b1ca269e0"
+      },
+      {
+        "path": "source/vba/Module1.bas",
+        "sha256": "a2780fbf10856d6c6a18d68d9bbff47ce51a413d23cc678f50646ffe7d6f9763"
+      },
+      {
+        "path": "source/vba/Module2.bas",
+        "sha256": "afbe831b950a049eb9f09d078179c14055c242b13265ce7f194ca9ec3da77999"
+      },
+      {
+        "path": "source/vba/Module3.bas",
+        "sha256": "1a8aa389f5207fbad8fb0d2dfba3354cba8299c7ecfc89e8d972ff0f99f72f7d"
+      },
+      {
+        "path": "source/vba/Module4.bas",
+        "sha256": "cdc6c74e544b55f05d2bd33d6e8a71f0a0dffc5c64cadd93d2dbef63a2db9310"
+      },
+      {
+        "path": "source/vba/Module5.bas",
+        "sha256": "bf1656159986885bcf80f9986b5f7c1309251e51f35f43788e424745a892a5aa"
+      },
+      {
+        "path": "source/vba/Module6.bas",
+        "sha256": "33fcf011cf4952111005f01dafaab032fe29bb95c03b9259172283804021ef18"
+      },
+      {
+        "path": "source/vba/NormalToolkit.bas",
+        "sha256": "07b28611e93f72bffdfcb31ccb80b521a4a76ee2c389417087379b52b972d88c"
+      },
+      {
+        "path": "source/vba/RibbonCallbacks.bas",
+        "sha256": "9a364015252f3b120cd84ec4aae89551bb2357cd661b728a3926c93eae3de8f1"
+      },
+      {
+        "path": "source/vba/ThisDocument.cls",
+        "sha256": "6d7b7fd22869872b04bcc106514b36a55fb7bf8d9fa8eceb59a213b2770db4ba"
+      },
+      {
+        "path": "source/vba/ToolkitConfig.bas",
+        "sha256": "007de01c1d941fa9f2f41b27210cf36362dbb42d16ed44d9985cb3b064e1c133"
+      },
+      {
+        "path": "source/vba/ToolkitCore.bas",
+        "sha256": "e59b488bdff6e29a3eff9008b2f0058cdbfac9c007937d9c4af2695808da6974"
+      },
+      {
+        "path": "SOURCE-PROVENANCE.json",
+        "sha256": "d0cf14d1704d90d83a5ac30e0d0d0a0e4ba7143bd95cec6be8d0de51ffe46ab0"
+      },
+      {
+        "path": "tests/delivery_native_installer.cs",
+        "sha256": "4fc9f5ef2b7e1c45a994b231ee14fb390972d40963329891a29d4d42923646ec"
+      },
+      {
+        "path": "tests/delivery_word_process_fixture.cs",
+        "sha256": "5e651e1895ae7292f5990be3c8a038170acac0ac50faa7ff7aa6c8fc8095634c"
+      },
+      {
+        "path": "tests/release_artifact.cs",
+        "sha256": "e2613892428435c75a1b0ff49d75a60335cbd1c5e6518af12e2a3ba2396a22c0"
+      },
+      {
+        "path": "tests/test_release_gate.py",
+        "sha256": "52de989cadd582a35b2e16cc44aa27b3c5ca4500b26116c60f4a27a4d563a4b3"
+      },
+      {
+        "path": "tests/test_template_namespace.py",
+        "sha256": "49ad358f96ba3fa152dba4578264ed92c31b1db0490bf935cc55f059659f826f"
+      },
+      {
+        "path": "tests/test_unicode.py",
+        "sha256": "737fa63e2ad5da404150137c54db5b9cd16d316a494692cf1fa5d7df259f6cec"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "55b57d40d38162d11d4ce1506c22c72cd0fc5f633a67806bf12bfced4a65b3ff"
+      },
+      {
+        "path": "tools/build_installer.py",
+        "sha256": "c7f2c843107f1e466f5e6f7a005e11e38aee0bf1d33667655a352d2187dd0cc5"
+      },
+      {
+        "path": "tools/build_word.py",
+        "sha256": "09ddadcba81adfb7f4c7ab6c785675d835abbffb5a0b45eed0332a7bd1230ee1"
+      },
+      {
+        "path": "tools/check_repository.py",
+        "sha256": "f1cd4d2995dafe7ce3ae4e609fbf082490c2fb545c6f5bdc74bb5e3ea7293ec3"
+      },
+      {
+        "path": "tools/dependencies.py",
+        "sha256": "49b6edf0b842d6785ce7de115cb08773eb984d9e7eaab7dc58fdda8896d03dd4"
+      },
+      {
+        "path": "tools/finalize.py",
+        "sha256": "fd5e53dc2a736cd737ec61879443ff253450923f037021f162262c906f106560"
+      },
+      {
+        "path": "tools/package_dotm.py",
+        "sha256": "fd0b34196b5e8c7628524de6a6769cfbbde608c4129812a29564cdf8e10a5199"
+      },
+      {
+        "path": "tools/project.py",
+        "sha256": "c74c715369f3091a3f150178fa22441529f1c28920b8f1824981c7a50a4ad486"
+      },
+      {
+        "path": "tools/release_gate.py",
+        "sha256": "63783e21d08de0602b8c9fa554fd2a0aae85402479f9ac158b0faeef282c2fe5"
+      },
+      {
+        "path": "tools/Sign-Installer.ps1",
+        "sha256": "061721b1f2e3260d73aa3f4b118d611a2afc5d2a74b8cdadcdd247056b9f3ec4"
+      },
+      {
+        "path": "tools/test_import_staging.py",
+        "sha256": "0df1848b7ee9956977d471a7190d2124d28bae4f8198ffda4f41b344b08f87d3"
+      },
+      {
+        "path": "tools/test_markup_namespaces.py",
+        "sha256": "8700dddd66dc7dcce85e4584484f5b2103a7abbd153968601021eda667d47907"
+      },
+      {
+        "path": "tools/test_native.py",
+        "sha256": "91ad2476ca1b226c72d3d206a7370d8e705815d330a178dd890210f8e7db1075"
+      },
+      {
+        "path": "tools/test_release_artifact.py",
+        "sha256": "681095bf7ddc7f160b6dd8107078e292fd206b630424f1a3b460119c92c3734c"
+      },
+      {
+        "path": "tools/test_reproducible_installer.py",
+        "sha256": "4aa95e65ab08410a8b55449b59132356335dc81fae8baa07957c5033bc1ea91d"
+      },
+      {
+        "path": "tools/test_signing_verification.ps1",
+        "sha256": "ccedd2f24fd18612adee58bd88b4809ceb758108d38d2c587d891aca8731d07c"
+      },
+      {
+        "path": "tools/test_verification.py",
+        "sha256": "1463ea376b4245064f410cc85e98be9e8557edc260a13bf030e154aa80190671"
+      },
+      {
+        "path": "tools/Verify-Authenticode.ps1",
+        "sha256": "b75361d7542b00eb1308d0a26a561945e7f005a0bb44f10b27e2f09a30f6e910"
+      },
+      {
+        "path": "tools/word_runtime.py",
+        "sha256": "f55f56e899458f5b7ae69d7044ce7af530f66d2b8b10b1fd3b23ffc0ddca8efd"
+      },
+      {
+        "path": "tools/write_release_report.py",
+        "sha256": "3e6b362c11062b5e441b91e1d58c91f5aa219b83ffdfde0e6355e61bf46f432c"
+      },
+      {
+        "path": "VERSION",
+        "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+      }
+    ],
+    "bitReproducibleWordVba": false,
+    "limitations": "Word regenerates VBA caches and identifiers. Source/resource equivalence is verified; bit-for-bit reproducibility of the Word compiler is not claimed."
+  },
+  "reproducibleScope": "Fixed-input EXE rebuilt twice with identical output basename and bytes. Word VBA bit reproducibility is not claimed.",
+  "limitations": [
+    "Local licensed Word compilation is not an approved hosted build.",
+    "Commit identifies reviewed source; report-only follow-up commits may occur without changing artifact bytes."
+  ]
+}

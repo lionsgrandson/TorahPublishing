@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "providers": {
+    "signpath-foundation": {
+      "enabled": false,
+      "identityVerified": false,
+      "mfaVerified": false,
+      "buildRouteApproved": false,
+      "expectedSubject": null,
+      "expectedCertificateSha256": null,
+      "adapter": "signpath-reviewed-hosted-workflow",
+      "vbaSupported": false,
+      "status": "rejected-insufficient-public-reputation-user-reported-2026-12-04"
+    },
+    "commercial-ov": {
+      "enabled": false,
+      "identityVerified": false,
+      "mfaVerified": false,
+      "buildRouteApproved": false,
+      "expectedSubject": null,
+      "expectedCertificateSha256": null,
+      "adapter": "windows-certificate-store",
+      "vbaSupported": null
+    },
+    "certum-oss": {
+      "enabled": false,
+      "identityVerified": false,
+      "mfaVerified": false,
+      "buildRouteApproved": false,
+      "expectedSubject": null,
+      "expectedCertificateSha256": null,
+      "adapter": "windows-certificate-store",
+      "vbaSupported": null
+    },
+    "azure-artifact-signing": {
+      "enabled": false,
+      "identityVerified": false,
+      "mfaVerified": false,
+      "buildRouteApproved": false,
+      "expectedSubject": null,
+      "expectedCertificateSha256": null,
+      "adapter": "signtool-dlib",
+      "vbaSupported": null
+    },
+    "other": {
+      "enabled": false,
+      "identityVerified": false,
+      "mfaVerified": false,
+      "buildRouteApproved": false,
+      "expectedSubject": null,
+      "expectedCertificateSha256": null,
+      "adapter": "external-reviewed-signing",
+      "vbaSupported": null
+    }
+  }
+}

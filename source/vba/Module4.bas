@@ -6,11 +6,11 @@ Public Sub VisualExplorerCombineDocuments()
     Set paths = TPPickDocuments("Combine in file-picker order; use Arrange files for exact ordering")
     If paths.Count = 0 Then Exit Sub
     Set result = TPMergePaths(paths)
-    MsgBox "Combined " & paths.Count & " files into a new unsaved document." & vbCrLf & _
+    TPMessageBox "Combined " & paths.Count & " files into a new unsaved document." & vbCrLf & _
         "Review formatting, sections, headers and footers before saving.", vbInformation, TP_PRODUCT
     Exit Sub
 Failed:
-    MsgBox "Merge failed: " & Err.Description & vbCrLf & "Source files were not saved or changed.", vbExclamation, TP_PRODUCT
+    TPMessageBox "Merge failed: " & Err.Description & vbCrLf & "Source files were not saved or changed.", vbExclamation, TP_PRODUCT
 End Sub
 
 

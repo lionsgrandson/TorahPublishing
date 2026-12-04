@@ -25,8 +25,12 @@ def stage_imports(folder):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prepare-manual', action='store_true')
+    parser.add_argument('--output', type=Path, default=ROOT / 'build/WordSourceWorking.dotm')
+    parser.add_argument('--compile', action='store_true', help='Execute the native VBE Compile command in an authorized build profile.')
     args = parser.parse_args()
-    output = ROOT / 'build/WordSourceWorking.dotm'
+    if args.prepare_manual and args.compile:
+        parser.error('--compile requires programmatic source import; manually compile staged imports in VBE.')
+    output = args.output.resolve()
     output.parent.mkdir(exist_ok=True)
     if output.exists():
         raise SystemExit('Working file exists; use a new checkout/build directory or retain it separately.')
@@ -81,6 +85,23 @@ def main():
             if any(reference.IsBroken for reference in project.References):
                 raise RuntimeError('Broken VBA reference; do not release this build.')
             doc.SaveAs2(str(output), 15)
+            if args.compile:
+                word.VBE.ActiveVBProject = project
+                control = word.VBE.CommandBars.FindControl(1, 578)
+                if control is None:
+                    raise RuntimeError('Native VBE Compile command is unavailable.')
+                if control.Enabled:
+                    control.Execute()
+                if control.Enabled:
+                    raise RuntimeError('Native VBE compilation did not complete.')
+                doc.Save()
+                from project import digest
+                write_json(ROOT / 'build/native-compile-evidence.json', {
+                    'nativeCompileVerified': True, 'workingTemplateSha256': digest(output),
+                    'wordVersion': word.Version, 'wordBuild': word.Build,
+                    'method': 'Native VBE Compile command returned disabled; no broken references.'})
+                report.update(status='COMPILED', nativeCompileVerified=True, workingFile=str(output))
+                return 0
             word.Visible = True
             leave_open = True
             report.update(status='NATIVE_COMPILE_REQUIRED', workingFile=str(output),

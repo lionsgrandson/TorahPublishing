@@ -1,0 +1,15 @@
+{
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "referenceRecords": [
+    "REFERENCE name: stdole",
+    "REFERENCE registered lib id: *\\G{00020430-0000-0000-C000-000000000046}#2.0#0#C:\\Windows\\System32\\stdole2.tlb#OLE Automation",
+    "REFERENCE name: Office",
+    "REFERENCE registered lib id: *\\G{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}#2.0#0#C:\\Program Files\\Common Files\\Microsoft Shared\\OFFICE16\\MSO.DLL#Microsoft Office 16.0 Object Library",
+    "REFERENCE name: MSForms",
+    "REFERENCE original lib id: *\\G{0D452EE1-E08F-101A-852E-02608C4D0BB4}#2.0#0#C:\\WINDOWS\\system32\\FM20.DLL#Microsoft Forms 2.0 Object Library",
+    "REFERENCE control twiddled lib id: *\\G{00000000-0000-0000-0000-000000000000}#0.0#0##",
+    "REFERENCE control name record extended: MSForms"
+  ],
+  "projectReferences": [],
+  "limitation": "Offline compiled reference records; successful native compile observed separately. No cross-version reference resolution is claimed."
+}
