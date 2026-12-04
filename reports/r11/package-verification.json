@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": {
+    "source_and_designers_match": true,
+    "external_link_refused": true,
+    "changed_ribbon_refused": true,
+    "deflated_ribbon_resources_refused": true,
+    "prefixed_ribbon_image_relationships_refused": true,
+    "changed_designer_refused": true,
+    "reviewed_alignment_padding_accepted": true,
+    "deterministic_ooxml_assembly": true,
+    "personal_document_properties_omitted": true,
+    "ribbon_images_use_word_compatible_default_namespace": true,
+    "ribbon_resources_stored_without_compression": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "modules": 15,
+  "analysis": [
+    [
+      "AutoExec",
+      "btnUp_Click",
+      "Runs when the file is opened and ActiveX objects trigger events"
+    ],
+    [
+      "Suspicious",
+      "Open",
+      "May open a file"
+    ],
+    [
+      "Suspicious",
+      "Create",
+      "May execute file or a system command through WMI"
+    ],
+    [
+      "Suspicious",
+      "CreateObject",
+      "May create an OLE object"
+    ],
+    [
+      "Suspicious",
+      "Windows",
+      "May enumerate application windows (if combined with Shell.Application object)"
+    ],
+    [
+      "Suspicious",
+      "Lib",
+      "May run code from a DLL"
+    ],
+    [
+      "Suspicious",
+      "Chr",
+      "May attempt to obfuscate specific strings (use option --deobf to deobfuscate)"
+    ],
+    [
+      "Suspicious",
+      "ChrW",
+      "May attempt to obfuscate specific strings (use option --deobf to deobfuscate)"
+    ],
+    [
+      "Suspicious",
+      "Hex Strings",
+      "Hex-encoded strings were detected, may be used to obfuscate strings (option --decode to see all)"
+    ],
+    [
+      "Suspicious",
+      "Base64 Strings",
+      "Base64-encoded strings were detected, may be used to obfuscate strings (option --decode to see all)"
+    ],
+    [
+      "IOC",
+      "https://www.torahpublishing.com",
+      "URL"
+    ],
+    [
+      "Suspicious",
+      "VBA Stomping",
+      "VBA Stomping was detected: the VBA source code and P-code are different, this may have been used to hide malicious code"
+    ]
+  ],
+  "vbaStompingDetected": true,
+  "limitation": "Stock warnings retained. No full P-code semantic equivalence or multi-engine clearance claimed."
+}

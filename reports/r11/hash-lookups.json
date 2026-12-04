@@ -1,0 +1,14 @@
+[
+  {
+    "sha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+    "httpStatus": 401,
+    "status": "NOT AVAILABLE",
+    "artifactUploaded": false
+  },
+  {
+    "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "httpStatus": 401,
+    "status": "NOT AVAILABLE",
+    "artifactUploaded": false
+  }
+]

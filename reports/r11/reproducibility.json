@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "sameExeSha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+  "templateVerification": {
+    "sha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+    "modules": 15,
+    "sourceVerified": true,
+    "designerResourcesVerified": true,
+    "buildMode": "individual-modules",
+    "designerComparison": "Exact meaningful bytes; only hash-bound MS-OFORMS padding is canonicalized."
+  },
+  "builds": [
+    {
+      "sdk": "10.0.402",
+      "sha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+      "payloadSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+      "compilerSha256": "6af1a88cd6c79d9483dfc278984f9ed508359ba8a04c01ccffab26996e9a6833",
+      "frameworkReferenceHashes": {
+        "mscorlib.dll": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9",
+        "System.Core.dll": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+        "System.dll": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+        "System.Drawing.dll": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611",
+        "System.Web.Extensions.dll": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+        "System.Windows.Forms.dll": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+      }
+    },
+    {
+      "sdk": "10.0.402",
+      "sha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+      "payloadSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+      "compilerSha256": "6af1a88cd6c79d9483dfc278984f9ed508359ba8a04c01ccffab26996e9a6833",
+      "frameworkReferenceHashes": {
+        "mscorlib.dll": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9",
+        "System.Core.dll": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+        "System.dll": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+        "System.Drawing.dll": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611",
+        "System.Web.Extensions.dll": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+        "System.Windows.Forms.dll": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+      }
+    }
+  ],
+  "scope": "Two deterministic installer compilations of a fixed template, not a bit-reproducible Word compilation."
+}

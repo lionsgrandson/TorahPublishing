@@ -25,6 +25,8 @@ results = []
 word = win32com.client.DispatchEx('Word.Application')
 word.AutomationSecurity = 2  # Respect normal UI policy; do not lower to ForceEnable.
 word.Visible = True
+prior_highlight = word.Options.DefaultHighlightColorIndex
+prior_screen = word.ScreenUpdating
 addin = None
 report = dict(templateSha256=digest(artifact), wordVersion=word.Version, wordBuild=word.Build,
               sourceVerification=verification, results=results, mode=args.dialog or 'nonmodal')
@@ -130,7 +132,10 @@ try:
         doc.Range(3,3).Select();run('NormalToolkit.InsertEnglishFootnote')
         check('English footnote uses LTR and left alignment',doc.Footnotes(2).Range.ParagraphFormat.ReadingOrder==1 and doc.Footnotes(2).Range.ParagraphFormat.Alignment==0)
         doc.Footnotes(2).Range.Text='second'
-        doc.Content.Select();run('NormalToolkit.HighlightFootnoteMarkers');run('NormalToolkit.UnhighlightFootnoteMarkers')
+        doc.Content.Select();word.Options.DefaultHighlightColorIndex=6
+        run('NormalToolkit.HighlightFootnoteMarkers');run('NormalToolkit.UnhighlightFootnoteMarkers')
+        check('Footnote tools preserve user highlight preference',word.Options.DefaultHighlightColorIndex==6)
+        word.Options.DefaultHighlightColorIndex=prior_highlight
         check('Footnote highlight controls preserve note count',doc.Footnotes.Count==2)
         summary=run('Module2.TPDocumentSummary',doc)
         check('Document summary reports footnotes and English', 'Total Footnotes: 2' in summary and 'Contains English Letters: Yes' in summary)
@@ -163,6 +168,8 @@ finally:
     try:
         for doc in list(word.Documents):doc.Close(0)
         if addin is not None:addin.Installed=False
+        word.Options.DefaultHighlightColorIndex=prior_highlight
+        word.ScreenUpdating=prior_screen
         word.Quit(0)
     except Exception: pass
     word=addin=None;gc.collect()

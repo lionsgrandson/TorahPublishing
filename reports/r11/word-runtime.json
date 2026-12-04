@@ -1,0 +1,7 @@
+{
+  "status": "NOT TESTED / INCOMPLETE",
+  "reason": "Runtime harness is awaiting human handling of the normal Word reopen/macro notice. Prior harness-context attempts did not complete; no runtime success is inferred.",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "priorAttemptArtifactSha256": "6e8db74d730cbff57382c0e2e9121e8ab2e217567aace1e7957f4d3bc475ba1d",
+  "priorAttemptChecks": []
+}

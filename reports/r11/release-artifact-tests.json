@@ -1,0 +1,55 @@
+{
+  "releaseExeSha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "scope": "Exact release assembly transaction engine and resource checks in disposable fixture paths; not a recipient install or Word macro execution.",
+  "results": [
+    {
+      "test": "Exact release PE resource matches standalone DOTM",
+      "status": "PASS"
+    },
+    {
+      "test": "Exact release metadata and managed version agree",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly fresh installation",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly repeat installation is idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly preserves edited template on update",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly preserves edited template on removal",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly rejects incorrect payload hash",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly uninstall retains Normal.dotm",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly reinstallation",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly locked template update is safe",
+      "status": "PASS"
+    },
+    {
+      "test": "Exact r10 DOTM upgraded by final release engine with intact backup",
+      "status": "PASS"
+    },
+    {
+      "test": "Final assembly rejects downgrade to r10",
+      "status": "PASS"
+    }
+  ]
+}

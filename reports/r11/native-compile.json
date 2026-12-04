@@ -1,0 +1,7 @@
+{
+  "nativeCompileVerified": true,
+  "workingTemplateSha256": "09f41bc0d457f336c9b9f6b9e98600f4b81dc7e54c70018de2c9b3b22d79b1ac",
+  "wordVersion": "16.0",
+  "wordBuild": "16.0.20625",
+  "method": "Observed enabled Debug > Compile TemplateProject, executed and then observed disabled after updating settings-preserving source in the owned blank-source-built template."
+}

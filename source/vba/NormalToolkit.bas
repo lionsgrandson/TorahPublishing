@@ -130,6 +130,8 @@ Sub ConvertEnglishToHebrewPerfect()
     End If
 End Sub
 Sub IncreaseLeadingByOnePoint()
+    Dim priorScreen As Boolean
+    priorScreen = Application.ScreenUpdating
     Dim selectedParagraph As Paragraph
     
     ' Check if there is an active selection
@@ -163,9 +165,11 @@ Sub IncreaseLeadingByOnePoint()
     Next selectedParagraph
     
     On Error GoTo 0 ' Reset error handling
-    Application.ScreenUpdating = True
+    Application.ScreenUpdating = priorScreen
 End Sub
 Sub DecreaseLeadingByOnePoint()
+    Dim priorScreen As Boolean
+    priorScreen = Application.ScreenUpdating
     Dim selectedParagraph As Paragraph
     
     ' Check if there is an active selection
@@ -206,9 +210,13 @@ Sub DecreaseLeadingByOnePoint()
     Next selectedParagraph
     
     On Error GoTo 0 ' Reset error handling
-    Application.ScreenUpdating = True
+    Application.ScreenUpdating = priorScreen
 End Sub
 Sub HighlightFootnoteMarkers()
+    Dim priorHighlight As WdColorIndex
+    priorHighlight = Options.DefaultHighlightColorIndex
+    Dim priorScreen As Boolean
+    priorScreen = Application.ScreenUpdating
     Dim fnote As Footnote
     Dim docStory As Range
     
@@ -247,9 +255,12 @@ Sub HighlightFootnoteMarkers()
     Next docStory
     On Error GoTo 0
     
-    Application.ScreenUpdating = True
+    Options.DefaultHighlightColorIndex = priorHighlight
+    Application.ScreenUpdating = priorScreen
 End Sub
 Sub UnhighlightFootnoteMarkers()
+    Dim priorScreen As Boolean
+    priorScreen = Application.ScreenUpdating
     Dim fnote As Footnote
     Dim docStory As Range
     
@@ -289,7 +300,7 @@ Sub UnhighlightFootnoteMarkers()
     Next docStory
     On Error GoTo 0
     
-    Application.ScreenUpdating = True
+    Application.ScreenUpdating = priorScreen
 End Sub
 Sub OpenMyWebsite()
     Dim targetURL As String

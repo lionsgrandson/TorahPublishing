@@ -1,0 +1,40 @@
+{
+  "scanner": "Microsoft Defender",
+  "definitions": {
+    "Enabled": true,
+    "Engine": "1.1.26100.4",
+    "Product": "4.18.26100.4",
+    "Definitions": "1.463.599.0",
+    "DefinitionDate": "2026-12-04T06:33:05.0000000+02:00",
+    "Realtime": true
+  },
+  "exactArtifactScans": [
+    {
+      "Scanner": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MpCmdRun.exe",
+      "ExitCode": 0,
+      "Utc": "2026-12-04T15:39:55.3561487Z",
+      "Sha256": "A99E1CD6F6ECDC84739F3A4B746FD1CDFEB9BB21417B0E568F78B59F807B1EAB",
+      "Unchanged": true,
+      "Result": "Scan starting...\nScan finished.\nScanning [workspace]\\out\\r11\\TorahPublishing-Word-Add-in-Setup-UNSIGNED-RC.exe found no threats."
+    },
+    {
+      "Scanner": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MpCmdRun.exe",
+      "ExitCode": 0,
+      "Utc": "2026-12-04T15:39:55.4891265Z",
+      "Sha256": "741AD0A9A31EDEC86896CB3832FB55A2D75E29BC66040F78458A6EF0CDA26C85",
+      "Unchanged": true,
+      "Result": "Scan starting...\nScan finished.\nScanning [workspace]\\out\\r11\\TorahPublishing.dotm found no threats."
+    }
+  ],
+  "externalUploads": false,
+  "multiEngineStatus": "NOT TESTED; existing-result API requires authentication (HTTP 401).",
+  "historicalDetection": {
+    "name": "Trojan:Win32/Yomal!rfn",
+    "threatId": 2147927549,
+    "date": "2026-11-30",
+    "artifact": "obsolete out/TorahPublishing-Setup.exe",
+    "sha256": "UNKNOWN at detection time",
+    "definitionVersion": "UNKNOWN at detection time",
+    "status": "UNRESOLVED; not attributed to r11"
+  }
+}

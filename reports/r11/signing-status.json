@@ -1,0 +1,18 @@
+{
+  "release": "1.1.0-r11-unsigned-rc",
+  "exeSha256": "a99e1cd6f6ecdc84739f3a4b746fd1cdfeb9bb21417b0e568f78b59f807b1eab",
+  "templateSha256": "741ad0a9a31edec86896cb3832fb55a2d75e29bc66040f78458a6ef0cda26c85",
+  "authenticode": "NOT SIGNED: Windows SDK SignTool reported No signature found",
+  "vbaSignature": "NOT SIGNED; no signing operation performed",
+  "publisherCertificate": null,
+  "productionApproved": false,
+  "providerAccepted": false,
+  "verifierTests": 5,
+  "verifierTestScope": "Separate existing Python Software Foundation binary; not TorahPublishing trust",
+  "remaining": [
+    "Approved signing identity/certificate and provider build route",
+    "Independent VBA signature/verification route",
+    "Exact signed-artifact Word and recipient acceptance",
+    "Required production and environment approvals"
+  ]
+}
