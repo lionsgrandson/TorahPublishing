@@ -10,6 +10,13 @@ from project import ROOT, source_modules, manual_bundle, digest, source_manifest
 def check():
     modules = source_modules()
     assert len(modules) == 15, 'Unexpected VBA module inventory.'
+    release = json.loads((ROOT / 'RELEASE.json').read_text(encoding='utf-8'))
+    version = release['version'] + '.' + str(release['revision'])
+    setup = (ROOT / 'installer/native/Setup.cs').read_text(encoding='utf-8')
+    assert 'AssemblyVersion("' + version + '")' in setup
+    assert 'AssemblyFileVersion("' + version + '")' in setup
+    assert ET.parse(ROOT / 'installer/native/app.manifest').getroot().find('{urn:schemas-microsoft-com:asm.v1}assemblyIdentity').get('version') == version
+    assert (ROOT / 'VERSION').read_text().strip() == release['version']
     manual_bundle()  # Fails if consolidation would be ambiguous.
     provenance = json.loads((ROOT / 'SOURCE-PROVENANCE.json').read_text(encoding='utf-8'))
     for name, expected in provenance['formResourceSha256'].items():

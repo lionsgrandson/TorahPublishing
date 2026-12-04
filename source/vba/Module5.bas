@@ -20,6 +20,6 @@ Failed:
     detail = Err.Description
     On Error Resume Next
     Unload frmFileOrder
-    MsgBox detail, vbExclamation, TP_PRODUCT
+    TPMessageBox detail, vbExclamation, TP_PRODUCT
 End Sub
 

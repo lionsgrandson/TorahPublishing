@@ -23,7 +23,7 @@ jobs:
       - run: python tools/check_repository.py
       - run: python tools/test_import_staging.py
       - run: python tools/test_markup_namespaces.py
-      - run: python -m unittest discover -s tests -p 'test_template_namespace.py'
+      - run: python -m unittest discover -s tests -v
       - run: python tools/test_native.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

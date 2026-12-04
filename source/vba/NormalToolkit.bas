@@ -6,96 +6,19 @@ Sub newsiman()
 '
     Application.Keyboard (1037)
     Selection.TypeText Text:=(ChrW(1505) & ChrW(1497) & ChrW(1502) & ChrW(1503))
-    Selection.Style = ActiveDocument.Styles("Heading 1")
+    Selection.Style = ActiveDocument.Styles(wdStyleHeading1)
     Selection.ParagraphFormat.Alignment = wdAlignParagraphCenter
     Selection.TypeParagraph
     Selection.TypeText Text:=(ChrW(1499) & ChrW(1493) & ChrW(1514) & ChrW(1512) & ChrW(1514) & " " & ChrW(1505) & ChrW(1497) & ChrW(1502) & ChrW(1503))
-    Selection.Style = ActiveDocument.Styles("Heading 2")
+    Selection.Style = ActiveDocument.Styles(wdStyleHeading2)
     Selection.ParagraphFormat.Alignment = wdAlignParagraphCenter
 End Sub
 
 Sub ShrinkParenthesesBilingualSilent()
-
-    Dim searchRange As Range
-    Dim foundRange As Range
-
-    ' Initialize search within the entire document content
-    Set searchRange = ActiveDocument.Content
-    searchRange.Find.ClearFormatting
-
-    With searchRange.Find
-        .Text = "\(*\)"
-        .MatchWildcards = True
-        .Forward = True
-        .Wrap = wdFindStop
-
-        ' Run search loop
-        Do While .Execute
-            
-            ' Isolate the exact found text block to its own Range object
-            Set foundRange = searchRange.Duplicate
-            
-            ' Safely shift sizes DOWN by 1 point on the isolated text block
-            With foundRange.Font
-                If .Size <> wdUndefined Then
-                    .Size = .Size - 1
-                End If
-                
-                If .SizeBi <> wdUndefined Then
-                    .SizeBi = .SizeBi - 1
-                End If
-            End With
-
-            ' Reset search pointer exactly past the end of this match to prevent errors
-            searchRange.start = foundRange.End
-            searchRange.End = ActiveDocument.Content.End
-        Loop
-    End With
-
+    TPAdjustBracketSizes "\(*\)", -1
 End Sub
 Sub GrowParenthesesBilingualSilent()
-
-    Dim docRange As Range
-    Dim searchRange As Range
-    Dim charIndex As Long
-
-    ' Set the primary range to the entire document
-    Set docRange = ActiveDocument.Content
-    
-    ' Create a duplicate range for the find operation
-    Set searchRange = docRange.Duplicate
-
-    ' Clear existing formatting from previous searches
-    searchRange.Find.ClearFormatting
-
-    With searchRange.Find
-        .Text = "\(*\)"
-        .MatchWildcards = True
-        .Forward = True
-        .Wrap = wdFindStop
-
-        ' Loop through all matches found in the document
-        Do While .Execute
-            
-            ' Loop through each character in the match to prevent Error 5843
-            For charIndex = 1 To searchRange.Characters.Count
-                With searchRange.Characters(charIndex).Font
-                    ' Safe check: Only increase if the individual font size is readable
-                    If .Size <> wdUndefined Then
-                        .Size = .Size + 1
-                    End If
-                    
-                    If .SizeBi <> wdUndefined Then
-                        .SizeBi = .SizeBi + 1
-                    End If
-                End With
-            Next charIndex
-
-            ' Collapse the duplicate range to its end to continue searching forward
-            searchRange.Collapse wdCollapseEnd
-        Loop
-    End With
-
+    TPAdjustBracketSizes "\(*\)", 1
 End Sub
 Sub MatchParenthesesToPreviousWord()
     Dim rng As Range
@@ -211,7 +134,7 @@ Sub IncreaseLeadingByOnePoint()
     
     ' Check if there is an active selection
     If Selection.Type = wdSelectionIP Then
-        MsgBox "Please select some text first.", vbExclamation, "No Selection"
+        TPMessageBox "Please select some text first.", vbExclamation, "No Selection"
         Exit Sub
     End If
     
@@ -247,7 +170,7 @@ Sub DecreaseLeadingByOnePoint()
     
     ' Check if there is an active selection
     If Selection.Type = wdSelectionIP Then
-        MsgBox "Please select some text first.", vbExclamation, "No Selection"
+        TPMessageBox "Please select some text first.", vbExclamation, "No Selection"
         Exit Sub
     End If
     
@@ -385,7 +308,7 @@ Sub CalculateSelectedGematria()
     
     ' Check if there is an active text selection
     If Selection.Type = wdSelectionIP Then
-        MsgBox "Please select some Hebrew text first.", vbExclamation, "No Selection"
+        TPMessageBox "Please select some Hebrew text first.", vbExclamation, "No Selection"
         Exit Sub
     End If
     
@@ -401,9 +324,9 @@ Sub CalculateSelectedGematria()
     
     ' Display the final calculation
     If totalValue > 0 Then
-        MsgBox "The numerical value of the selected text is: " & totalValue, vbInformation, "Calculation Result"
+        TPMessageBox "The numerical value of the selected text is: " & totalValue, vbInformation, "Calculation Result"
     Else
-        MsgBox "No valid Hebrew letters were recognized in the selection.", vbExclamation, "Error"
+        TPMessageBox "No valid Hebrew letters were recognized in the selection.", vbExclamation, "Error"
     End If
 End Sub
 
@@ -460,58 +383,10 @@ Function EncodeURL(str As String) As String
     EncodeURL = result
 End Function
 Sub ShrinkSquareBracketsBilingualSilent()
-    Dim rng As Range
-    Set rng = ActiveDocument.Content
-    
-    ' Clear existing formatting from previous searches
-    rng.Find.ClearFormatting
-    
-    With rng.Find
-        ' Wildcard pattern updated to look for literal [ and ]
-        .Text = "\[*\]"
-        .MatchWildcards = True
-        .Forward = True
-        .Wrap = wdFindStop
-        
-        ' Loop through all matches found in the document
-        Do While .Execute
-            ' Shrink regular text (English/Latin scripts)
-            rng.Font.Size = rng.Font.Size - 1
-            
-            ' Shrink complex scripts text (Hebrew/Right-to-Left scripts)
-            rng.Font.SizeBi = rng.Font.SizeBi - 1
-            
-            ' Collapse the range to the end of the current match to continue searching
-            rng.Collapse wdCollapseEnd
-        Loop
-    End With
+    TPAdjustBracketSizes "\[*\]", -1
 End Sub
 Sub IncreaseSquareBracketsBilingualSilent()
-    Dim rng As Range
-    Set rng = ActiveDocument.Content
-    
-    ' Clear existing formatting from previous searches
-    rng.Find.ClearFormatting
-    
-    With rng.Find
-        ' Wildcard pattern to look for literal [ and ]
-        .Text = "\[*\]"
-        .MatchWildcards = True
-        .Forward = True
-        .Wrap = wdFindStop
-        
-        ' Loop through all matches found in the document
-        Do While .Execute
-            ' Increase regular text (English/Latin scripts) by 1 point
-            rng.Font.Size = rng.Font.Size + 1
-            
-            ' Increase complex scripts text (Hebrew/Right-to-Left scripts) by 1 point
-            rng.Font.SizeBi = rng.Font.SizeBi + 1
-            
-            ' Collapse the range to the end of the current match to continue searching
-            rng.Collapse wdCollapseEnd
-        Loop
-    End With
+    TPAdjustBracketSizes "\[*\]", 1
 End Sub
 
 Sub MatchSquareBracketsToPreviousWord()
@@ -595,8 +470,8 @@ Sub InsertEnglishFootnote()
         myFootnote.Range.Select
         Selection.Collapse Direction:=wdCollapseStart
         
-        ' 4. Send a physical keyboard stroke to move the cursor to the right of the marker
-        SendKeys "{RIGHT}"
+        'The footnote text range already starts after the reference marker.
+        Selection.Collapse Direction:=wdCollapseEnd
     End If
 End Sub
 Sub ApplyCitationStyleToParentheses()
@@ -605,7 +480,7 @@ Sub ApplyCitationStyleToParentheses()
     
     ' ????? ??????? "???? ????" ??????? ???? ??????? ??? ????? ????? ????
     Dim styleName As String
-    styleName = ChrW(1502) & ChrW(1512) & ChrW(1488) & ChrW(1492) & " " & ChrW(1502) & ChrW(1511) & ChrW(1493) & ChrW(1501)
+    styleName = TPCitationStyleName()
     
     Dim charStyle As Style
     On Error Resume Next
@@ -643,9 +518,9 @@ Sub ApplyCitationStyleToParentheses()
     
     ' ????? ???? ?????? ????? ???????
     Dim msg As String
-    msg = "Style changes to the " & ChrW(1502) & ChrW(1512) & ChrW(1488) & ChrW(1492) & " " & ChrW(1502) & ChrW(1511) & ChrW(1493) & ChrW(1501) & " can be made in the Style section located in the Home Tab."
+    msg = TPCitationCompletionMessage()
     
-    MsgBox msg, vbInformation, "Process Completed"
+    TPMessageBox msg, vbInformation, "Process Completed"
 End Sub
 Sub ApplyCitationStyleToSquareBrackets()
     Dim doc As Document
@@ -653,8 +528,7 @@ Sub ApplyCitationStyleToSquareBrackets()
     
     ' ????? ?? ?????? "???? ?????? []" ??????? ???? ?? ?????? ????? ????? ?-VBA
     Dim styleName As String
-    styleName = ChrW(1502) & ChrW(1512) & ChrW(1488) & ChrW(1492) & " " & _
-                ChrW(1502) & ChrW(1511) & ChrW(1493) & ChrW(1501) & " []"
+    styleName = TPCitationStyleName() & " []"
     
     Dim charStyle As Style
     On Error Resume Next
@@ -695,7 +569,7 @@ Sub ApplyCitationStyleToSquareBrackets()
     msg = "The macro has finished applying the style to all square brackets [ ]." & vbCrLf & _
           "You can modify the '" & styleName & "' style directly from the Home tab."
           
-    MsgBox msg, vbInformation, "Process Completed"
+    TPMessageBox msg, vbInformation, "Process Completed"
 End Sub
 
 Sub RemoveNikudFromSelection()
@@ -709,7 +583,7 @@ Sub RemoveNikudFromSelection()
     
     ' ?? ?? ???? ????, ?????? ?? ???? ??? ????? ??????
     If selRange.start = selRange.End Then
-        MsgBox (ChrW(1488) & ChrW(1504) & ChrW(1488) & " " & ChrW(1489) & ChrW(1495) & ChrW(1512) & ChrW(1493) & " " & ChrW(1511) & ChrW(1493) & ChrW(1491) & ChrW(1501) & " " & ChrW(1488) & ChrW(1514) & " " & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1513) & ChrW(1502) & ChrW(1502) & ChrW(1504) & ChrW(1493) & " " & ChrW(1489) & ChrW(1512) & ChrW(1510) & ChrW(1493) & ChrW(1504) & ChrW(1499) & ChrW(1501) & " " & ChrW(1500) & ChrW(1492) & ChrW(1505) & ChrW(1497) & ChrW(1512) & " " & ChrW(1504) & ChrW(1497) & ChrW(1511) & ChrW(1493) & ChrW(1491) & "."), vbExclamation, (ChrW(1500) & ChrW(1488) & " " & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & " " & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496))
+        TPMessageBox (ChrW(1488) & ChrW(1504) & ChrW(1488) & " " & ChrW(1489) & ChrW(1495) & ChrW(1512) & ChrW(1493) & " " & ChrW(1511) & ChrW(1493) & ChrW(1491) & ChrW(1501) & " " & ChrW(1488) & ChrW(1514) & " " & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1513) & ChrW(1502) & ChrW(1502) & ChrW(1504) & ChrW(1493) & " " & ChrW(1489) & ChrW(1512) & ChrW(1510) & ChrW(1493) & ChrW(1504) & ChrW(1499) & ChrW(1501) & " " & ChrW(1500) & ChrW(1492) & ChrW(1505) & ChrW(1497) & ChrW(1512) & " " & ChrW(1504) & ChrW(1497) & ChrW(1511) & ChrW(1493) & ChrW(1491) & "."), vbExclamation, (ChrW(1500) & ChrW(1488) & " " & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & " " & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496))
         Exit Sub
     End If
     
@@ -733,7 +607,7 @@ Sub RemoveNikudFromSelection()
     undoObj.EndCustomRecord
     
     Application.ScreenUpdating = True
-    MsgBox (ChrW(1492) & ChrW(1504) & ChrW(1497) & ChrW(1511) & ChrW(1493) & ChrW(1491) & " " & ChrW(1492) & ChrW(1493) & ChrW(1505) & ChrW(1512) & " " & ChrW(1489) & ChrW(1492) & ChrW(1510) & ChrW(1500) & ChrW(1495) & ChrW(1492) & " " & ChrW(1502) & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1492) & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & "! " & ChrW(1504) & ChrW(1497) & ChrW(1514) & ChrW(1503) & " " & ChrW(1500) & ChrW(1489) & ChrW(1496) & ChrW(1500) & " " & ChrW(1489) & ChrW(1488) & ChrW(1502) & ChrW(1510) & ChrW(1506) & ChrW(1493) & ChrW(1514) & " Ctrl+Z."), vbInformation, (ChrW(1505) & ChrW(1497) & ChrW(1493) & ChrW(1501))
+    TPMessageBox (ChrW(1492) & ChrW(1504) & ChrW(1497) & ChrW(1511) & ChrW(1493) & ChrW(1491) & " " & ChrW(1492) & ChrW(1493) & ChrW(1505) & ChrW(1512) & " " & ChrW(1489) & ChrW(1492) & ChrW(1510) & ChrW(1500) & ChrW(1495) & ChrW(1492) & " " & ChrW(1502) & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1492) & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & "! " & ChrW(1504) & ChrW(1497) & ChrW(1514) & ChrW(1503) & " " & ChrW(1500) & ChrW(1489) & ChrW(1496) & ChrW(1500) & " " & ChrW(1489) & ChrW(1488) & ChrW(1502) & ChrW(1510) & ChrW(1506) & ChrW(1493) & ChrW(1514) & " Ctrl+Z."), vbInformation, (ChrW(1505) & ChrW(1497) & ChrW(1493) & ChrW(1501))
 End Sub
 Sub RemoveCantellationMarksFromSelection()
     Dim i As Long
@@ -746,7 +620,7 @@ Sub RemoveCantellationMarksFromSelection()
     
     ' ?? ?? ???? ????, ?????? ?? ????
     If selRange.start = selRange.End Then
-        MsgBox (ChrW(1488) & ChrW(1504) & ChrW(1488) & " " & ChrW(1489) & ChrW(1495) & ChrW(1512) & ChrW(1493) & " " & ChrW(1511) & ChrW(1493) & ChrW(1491) & ChrW(1501) & " " & ChrW(1488) & ChrW(1514) & " " & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1513) & ChrW(1502) & ChrW(1502) & ChrW(1504) & ChrW(1493) & " " & ChrW(1489) & ChrW(1512) & ChrW(1510) & ChrW(1493) & ChrW(1504) & ChrW(1499) & ChrW(1501) & " " & ChrW(1500) & ChrW(1492) & ChrW(1505) & ChrW(1497) & ChrW(1512) & " " & ChrW(1496) & ChrW(1506) & ChrW(1502) & ChrW(1497) & " " & ChrW(1502) & ChrW(1511) & ChrW(1512) & ChrW(1488) & "."), vbExclamation, (ChrW(1500) & ChrW(1488) & " " & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & " " & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496))
+        TPMessageBox (ChrW(1488) & ChrW(1504) & ChrW(1488) & " " & ChrW(1489) & ChrW(1495) & ChrW(1512) & ChrW(1493) & " " & ChrW(1511) & ChrW(1493) & ChrW(1491) & ChrW(1501) & " " & ChrW(1488) & ChrW(1514) & " " & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1513) & ChrW(1502) & ChrW(1502) & ChrW(1504) & ChrW(1493) & " " & ChrW(1489) & ChrW(1512) & ChrW(1510) & ChrW(1493) & ChrW(1504) & ChrW(1499) & ChrW(1501) & " " & ChrW(1500) & ChrW(1492) & ChrW(1505) & ChrW(1497) & ChrW(1512) & " " & ChrW(1496) & ChrW(1506) & ChrW(1502) & ChrW(1497) & " " & ChrW(1502) & ChrW(1511) & ChrW(1512) & ChrW(1488) & "."), vbExclamation, (ChrW(1500) & ChrW(1488) & " " & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & " " & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496))
         Exit Sub
     End If
     
@@ -771,7 +645,7 @@ Sub RemoveCantellationMarksFromSelection()
     undoObj.EndCustomRecord
     
     Application.ScreenUpdating = True
-    MsgBox (ChrW(1496) & ChrW(1506) & ChrW(1502) & ChrW(1497) & " " & ChrW(1492) & ChrW(1502) & ChrW(1511) & ChrW(1512) & ChrW(1488) & " " & ChrW(1492) & ChrW(1493) & ChrW(1505) & ChrW(1512) & ChrW(1493) & " " & ChrW(1489) & ChrW(1492) & ChrW(1510) & ChrW(1500) & ChrW(1495) & ChrW(1492) & " " & ChrW(1502) & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1492) & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & "! " & ChrW(1504) & ChrW(1497) & ChrW(1514) & ChrW(1503) & " " & ChrW(1500) & ChrW(1489) & ChrW(1496) & ChrW(1500) & " " & ChrW(1489) & ChrW(1488) & ChrW(1502) & ChrW(1510) & ChrW(1506) & ChrW(1493) & ChrW(1514) & " Ctrl+Z."), vbInformation, (ChrW(1505) & ChrW(1497) & ChrW(1493) & ChrW(1501))
+    TPMessageBox (ChrW(1496) & ChrW(1506) & ChrW(1502) & ChrW(1497) & " " & ChrW(1492) & ChrW(1502) & ChrW(1511) & ChrW(1512) & ChrW(1488) & " " & ChrW(1492) & ChrW(1493) & ChrW(1505) & ChrW(1512) & ChrW(1493) & " " & ChrW(1489) & ChrW(1492) & ChrW(1510) & ChrW(1500) & ChrW(1495) & ChrW(1492) & " " & ChrW(1502) & ChrW(1492) & ChrW(1496) & ChrW(1511) & ChrW(1505) & ChrW(1496) & " " & ChrW(1492) & ChrW(1504) & ChrW(1489) & ChrW(1495) & ChrW(1512) & "! " & ChrW(1504) & ChrW(1497) & ChrW(1514) & ChrW(1503) & " " & ChrW(1500) & ChrW(1489) & ChrW(1496) & ChrW(1500) & " " & ChrW(1489) & ChrW(1488) & ChrW(1502) & ChrW(1510) & ChrW(1506) & ChrW(1493) & ChrW(1514) & " Ctrl+Z."), vbInformation, (ChrW(1505) & ChrW(1497) & ChrW(1493) & ChrW(1501))
 End Sub
 Sub CreateAndApplyTorahHeadingToCurrentParagraph()
     Dim doc As Document
@@ -787,7 +661,7 @@ Sub CreateAndApplyTorahHeadingToCurrentParagraph()
     
     ' ????? ????? ????? (Undo) ??? ???? ?? ??????
     Set undoObj = Application.UndoRecord
-    undoObj.StartCustomRecord "???? ????? ????? ????"
+    undoObj.StartCustomRecord "Apply TorahHeading1"
     
     ' 1. ????? ??? ?????? ??? ???? ?????
     On Error Resume Next
